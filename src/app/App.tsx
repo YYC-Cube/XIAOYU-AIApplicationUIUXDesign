@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { NavigationProvider } from '@/contexts/NavigationContext';
+import { NavigationProvider } from '../contexts/NavigationContext';
 import { Header } from './components/layout/Header';
 import { WelcomeSection } from './components/layout/WelcomeSection';
 import { SectionTitle } from './components/layout/SectionTitle';
@@ -24,14 +24,14 @@ import { GrowthSystemPage } from './components/pages/GrowthSystemPage';
 import { BadgesPage } from './components/pages/BadgesPage';
 import { CultureDetailPage } from './components/pages/CultureDetailPage';
 import { CharacterSystemPage } from './components/pages/CharacterSystemPage';
-import { characterManager } from '@/services/character';
+import { characterManager } from '../services/character';
 import { 
   mockUserData, 
   mockGrowthData, 
   mockCultureItems, 
   mockLearningProgress,
   mockRecommendations 
-} from '@/data/mockData';
+} from '../data/mockData';
 
 function App() {
   const [currentPage, setCurrentPage] = useState('home');

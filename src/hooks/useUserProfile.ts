@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { userInformationManager, UserInformation } from '@/services/userProfile/userInformationManager';
+import { userInformationManager, UserInformation } from '../services/userProfile/userInformationManager';
 
 export function useUserProfile(userId: string) {
   const [userInfo, setUserInfo] = useState<UserInformation | null>(null);

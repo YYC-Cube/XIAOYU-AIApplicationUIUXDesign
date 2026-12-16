@@ -1,7 +1,7 @@
 import React from 'react';
 import { Card } from '../foundation/Card';
 import { Button } from '../foundation/Button';
-import { characterManager } from '@/services/character';
+import { characterManager } from '../../../services/character';
 
 export interface NewHomePageProps {
   onNavigate: (page: string) => void;

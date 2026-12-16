@@ -1,5 +1,5 @@
 import { userService, UserInfo } from '../api/userService';
-import { GrowthStage } from '@/types';
+import { GrowthStage } from '../../types';
 
 export interface UserInformation {
   basicInfo: {

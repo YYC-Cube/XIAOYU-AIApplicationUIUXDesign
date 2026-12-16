@@ -7,7 +7,7 @@
  * @version 1.0.0
  */
 
-import type { CharacterConfig, Child, BirthdayInfo, ThemeConfig, ExpressionConfig, ExpressionTrigger } from '@/types';
+import type { CharacterConfig, Child, BirthdayInfo, ThemeConfig, ExpressionConfig, ExpressionTrigger } from '../../types';
 
 export class CharacterManager {
   private static instance: CharacterManager;

@@ -6,7 +6,7 @@
  * @version 1.0.0
  */
 
-import type { CharacterConfig, Child, ThemeConfig, ExpressionConfig, PersonalityConfig, VoiceSettings, CharacterImages } from '@/types';
+import type { CharacterConfig, Child, ThemeConfig, ExpressionConfig, PersonalityConfig, VoiceSettings, CharacterImages } from '../../types';
 
 export interface ValidationError {
   field: string;

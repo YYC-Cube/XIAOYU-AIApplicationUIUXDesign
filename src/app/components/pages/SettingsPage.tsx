@@ -3,10 +3,10 @@ import { PageNavigation } from '../layout/PageNavigation';
 import { Button } from '../foundation/Button';
 import { Card } from '../foundation/Card';
 import { AvatarCustomizer } from '../business/AvatarCustomizer';
-import { useUserProfile } from '@/hooks/useUserProfile';
-import { UserInformation } from '@/services/userProfile/userInformationManager';
-import { GlobalAvatar } from '@/services/avatar/avatarSystem';
-import { characterManager } from '@/services/character';
+import { useUserProfile } from '../../../hooks/useUserProfile';
+import { UserInformation } from '../../../services/userProfile/userInformationManager';
+import { GlobalAvatar } from '../../../services/avatar/avatarSystem';
+import { characterManager } from '../../../services/character';
 
 export interface SettingsPageProps {
   userId: string;

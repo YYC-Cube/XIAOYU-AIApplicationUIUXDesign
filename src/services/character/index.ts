@@ -8,7 +8,7 @@
 
 export { CharacterManager, characterManager } from './CharacterManager';
 export { CharacterInfoValidator, characterValidator } from './CharacterInfoValidator';
-export type { CharacterConfig, Child, ThemeConfig, ExpressionConfig } from '@/types';
+export type { CharacterConfig, Child, ThemeConfig, ExpressionConfig } from '../../types';
 
 /**
  * 使用示例：
