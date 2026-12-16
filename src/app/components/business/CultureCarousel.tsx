@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { useTheme } from '../../contexts/ThemeContext';
 
 interface CultureItemData {
   id: string;
@@ -27,6 +28,10 @@ export const CultureCarousel: React.FC<CultureCarouselProps> = ({
   className = '',
 }) => {
   const [current, setCurrent] = useState(0);
+  const { theme } = useTheme();
+  const isCyber = theme === 'cyberpunk';
+  const isAurora = theme === 'aurora';
+  const cardClass = isCyber ? 'cyber-card' : isAurora ? 'aurora-card' : 'glass-card';
 
   useEffect(() => {
     if (!autoplay || items.length <= 1) return;
@@ -40,7 +45,7 @@ export const CultureCarousel: React.FC<CultureCarouselProps> = ({
   const item = items[current];
 
   return (
-    <div className={`glass-card overflow-hidden ${className}`} style={{ borderRadius: 20 }}>
+    <div className={`${cardClass} overflow-hidden ${className}`} style={{ borderRadius: isCyber ? 8 : 20 }}>
       <div className="relative h-72 overflow-hidden">
         <AnimatePresence mode="wait">
           <motion.img
