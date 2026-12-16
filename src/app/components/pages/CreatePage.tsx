@@ -7,6 +7,7 @@ import { useTheme } from '../../contexts/ThemeContext';
 export const CreatePage: React.FC = () => {
   const { isDark, theme } = useTheme();
   const isCyber = theme === 'cyberpunk';
+  const isAurora = theme === 'aurora';
   const tools = [
     { id: 1, name: '绘画创作', icon: '🎨', description: '发挥想象，创作美丽画作' },
     { id: 2, name: '手工制作', icon: '✂️', description: '动手制作，培养创造力' },
@@ -60,14 +61,14 @@ export const CreatePage: React.FC = () => {
             {recentWorks.map((work) => (
               <Card key={work.id} className="cursor-pointer hover:shadow-xl transition-shadow">
                 <div className={`aspect-video rounded-lg mb-4 flex items-center justify-center text-6xl ${
-                  isCyber ? 'bg-gradient-to-br from-cyan-900/20 to-blue-900/20' : isDark ? 'bg-white/5' : 'bg-gradient-to-br from-purple-100 to-pink-100'
+                  isCyber ? 'bg-gradient-to-br from-cyan-900/20 to-blue-900/20' : isAurora ? 'bg-gradient-to-br from-emerald-900/20 to-teal-900/20' : isDark ? 'bg-white/5' : 'bg-gradient-to-br from-purple-100 to-pink-100'
                 }`}>
                   {work.thumbnail}
                 </div>
                 <h4 className={`mb-2 ${isDark ? 'text-white/90' : ''}`}>{work.title}</h4>
                 <div className={`flex items-center justify-between text-sm ${isDark ? 'text-white/50' : 'text-gray-500'}`}>
                   <span className={`px-2 py-1 rounded text-xs ${
-                    isCyber ? 'bg-cyan-500/15 text-cyan-400' : 'bg-blue-100 text-blue-700'
+                    isCyber ? 'bg-cyan-500/15 text-cyan-400' : isAurora ? 'bg-emerald-500/15 text-emerald-400' : 'bg-blue-100 text-blue-700'
                   }`}>
                     {work.type}
                   </span>

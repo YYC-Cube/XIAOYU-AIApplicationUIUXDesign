@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { PageNavigation } from '../layout/PageNavigation';
 import { Heart, Users, Clock, MapPin, Award, BookOpen } from 'lucide-react';
+import { useTheme } from '../../contexts/ThemeContext';
 
 interface Activity {
   id: string;
@@ -20,6 +21,10 @@ interface Activity {
 }
 
 export const PublicWelfarePage: React.FC = () => {
+  const { theme, isDark } = useTheme();
+  const isCyber = theme === 'cyberpunk';
+  const isAurora = theme === 'aurora';
+
   const [activeTab, setActiveTab] = useState<'ongoing' | 'history'>('ongoing');
   
   const [activities] = useState<Activity[]>([
@@ -81,15 +86,15 @@ export const PublicWelfarePage: React.FC = () => {
       <PageNavigation title="公益活动中心" icon="🌱" />
 
       {/* Tabs */}
-      <div className="bg-white shadow-sm sticky top-[64px] z-10">
+      <div className={`${isCyber ? 'cyber-header' : isAurora ? 'aurora-header' : 'glass-header'} sticky top-[64px] z-10`}>
         <div className="container mx-auto px-4">
           <div className="flex gap-4">
             <button
               onClick={() => setActiveTab('ongoing')}
               className={`flex items-center gap-2 px-4 py-3 border-b-2 transition-all ${
                 activeTab === 'ongoing'
-                  ? 'border-green-500 text-green-600'
-                  : 'border-transparent text-gray-500'
+                  ? isCyber ? 'border-cyan-400 text-cyan-400' : isAurora ? 'border-emerald-400 text-emerald-400' : 'border-green-500 text-green-600'
+                  : isDark ? 'border-transparent text-white/50' : 'border-transparent text-gray-500'
               }`}
             >
               <Heart className="w-4 h-4" fill={activeTab === 'ongoing' ? 'currentColor' : 'none'} />
@@ -99,8 +104,8 @@ export const PublicWelfarePage: React.FC = () => {
               onClick={() => setActiveTab('history')}
               className={`flex items-center gap-2 px-4 py-3 border-b-2 transition-all ${
                 activeTab === 'history'
-                  ? 'border-purple-500 text-purple-600'
-                  : 'border-transparent text-gray-500'
+                  ? isCyber ? 'border-purple-400 text-purple-400' : isAurora ? 'border-teal-400 text-teal-400' : 'border-purple-500 text-purple-600'
+                  : isDark ? 'border-transparent text-white/50' : 'border-transparent text-gray-500'
               }`}
             >
               <Award className="w-4 h-4" />
@@ -118,7 +123,7 @@ export const PublicWelfarePage: React.FC = () => {
             {ongoingActivities.map((activity) => (
               <div
                 key={activity.id}
-                className={`bg-gradient-to-br ${activity.gradientFrom} ${activity.gradientTo} rounded-2xl p-5 shadow-md hover:shadow-xl transition-all`}
+                className={`${isCyber ? 'cyber-card' : isAurora ? 'aurora-card' : 'glass-card'} p-5`}
               >
                 {/* Icon and Title */}
                 <div className="flex items-start gap-3 mb-3">
@@ -126,39 +131,37 @@ export const PublicWelfarePage: React.FC = () => {
                     {activity.icon}
                   </div>
                   <div className="flex-1">
-                    <div className="flex items-start justify-between gap-2 mb-1">
-                      <h3 className="text-gray-900 flex-1">{activity.title}</h3>
-                    </div>
+                    <h3 className={`flex-1 ${isDark ? 'text-white/90' : 'text-gray-900'}`}>{activity.title}</h3>
                   </div>
                 </div>
 
                 {/* Description */}
-                <p className="text-gray-700 text-sm mb-4 leading-relaxed">
+                <p className={`text-sm mb-4 leading-relaxed ${isDark ? 'text-white/60' : 'text-gray-700'}`}>
                   {activity.description}
                 </p>
 
                 {/* Stats */}
                 <div className="flex flex-wrap gap-3 mb-4">
-                  <div className="flex items-center gap-1.5 text-sm text-green-700">
+                  <div className={`flex items-center gap-1.5 text-sm ${isCyber ? 'text-cyan-400' : isAurora ? 'text-emerald-400' : 'text-green-700'}`}>
                     <Users className="w-4 h-4" />
                     <span>已有 {activity.participants?.toLocaleString()} 名同学参与</span>
                   </div>
                   {activity.deadline && (
-                    <div className="flex items-center gap-1.5 text-sm text-red-600">
+                    <div className={`flex items-center gap-1.5 text-sm ${isDark ? 'text-red-400' : 'text-red-600'}`}>
                       <Clock className="w-4 h-4" />
                       <span>仅剩 {activity.deadline}</span>
-                    </div>
-                  )}
-                  {activity.status && (
-                    <div className="flex items-center gap-1.5 text-sm text-blue-700">
-                      <Award className="w-4 h-4" />
-                      <span>{activity.status}</span>
                     </div>
                   )}
                 </div>
 
                 {/* Action Button */}
-                <button className={`w-full ${activity.buttonColor} text-white py-3 rounded-xl hover:shadow-lg transition-all`}>
+                <button className={`w-full text-white py-3 rounded-xl hover:shadow-lg transition-all ${
+                  isCyber
+                    ? 'bg-gradient-to-r from-cyan-500 to-blue-600 shadow-cyan-500/20'
+                    : isAurora
+                      ? 'bg-gradient-to-r from-emerald-500 to-teal-500 shadow-emerald-500/20'
+                      : activity.buttonColor
+                }`}>
                   {activity.buttonText}
                 </button>
               </div>
@@ -172,7 +175,7 @@ export const PublicWelfarePage: React.FC = () => {
             {historyActivities.map((activity) => (
               <div
                 key={activity.id}
-                className={`bg-gradient-to-br ${activity.gradientFrom} ${activity.gradientTo} rounded-2xl p-5 shadow-md hover:shadow-xl transition-all opacity-90`}
+                className={`${isCyber ? 'cyber-card' : isAurora ? 'aurora-card' : 'glass-card'} p-5 opacity-90`}
               >
                 {/* Icon and Title */}
                 <div className="flex items-start gap-3 mb-3">
@@ -181,8 +184,8 @@ export const PublicWelfarePage: React.FC = () => {
                   </div>
                   <div className="flex-1">
                     <div className="flex items-start justify-between gap-2 mb-1">
-                      <h3 className="text-gray-900 flex-1">{activity.title}</h3>
-                      <span className="px-2 py-1 bg-gray-500 text-white text-xs rounded-full">
+                      <h3 className={`flex-1 ${isDark ? 'text-white/90' : 'text-gray-900'}`}>{activity.title}</h3>
+                      <span className={`px-2 py-1 text-white text-xs rounded-full ${isDark ? 'bg-white/20' : 'bg-gray-500'}`}>
                         已结束
                       </span>
                     </div>
@@ -190,18 +193,18 @@ export const PublicWelfarePage: React.FC = () => {
                 </div>
 
                 {/* Description */}
-                <p className="text-gray-700 text-sm mb-4 leading-relaxed">
+                <p className={`text-sm mb-4 leading-relaxed ${isDark ? 'text-white/60' : 'text-gray-700'}`}>
                   {activity.description}
                 </p>
 
                 {/* Stats */}
                 <div className="flex flex-wrap gap-3 mb-4">
-                  <div className="flex items-center gap-1.5 text-sm text-purple-700">
+                  <div className={`flex items-center gap-1.5 text-sm ${isDark ? 'text-purple-400' : 'text-purple-700'}`}>
                     <Users className="w-4 h-4" />
                     <span>共 {activity.participants?.toLocaleString()} 名同学参与</span>
                   </div>
                   {activity.points && (
-                    <div className="flex items-center gap-1.5 text-sm text-orange-600">
+                    <div className={`flex items-center gap-1.5 text-sm ${isDark ? 'text-orange-400' : 'text-orange-600'}`}>
                       <Award className="w-4 h-4" />
                       <span>你获得了 {activity.points} 爱心积分</span>
                     </div>
@@ -209,7 +212,7 @@ export const PublicWelfarePage: React.FC = () => {
                 </div>
 
                 {/* Action Button */}
-                <button className="w-full bg-gray-400 text-white py-3 rounded-xl hover:bg-gray-500 transition-all">
+                <button className={`w-full py-3 rounded-xl transition-all ${isDark ? 'bg-white/15 text-white/60 hover:bg-white/20' : 'bg-gray-400 text-white hover:bg-gray-500'}`}>
                   {activity.buttonText}
                 </button>
               </div>
@@ -218,15 +221,17 @@ export const PublicWelfarePage: React.FC = () => {
             {/* More History Items */}
             <div className="text-center py-8">
               <div className="text-5xl mb-3">🏆</div>
-              <p className="text-gray-500 text-sm">你已参与 5 项公益活动</p>
-              <p className="text-gray-400 text-xs mt-1">累计获得 500 爱心积分</p>
+              <p className={`text-sm ${isDark ? 'text-white/50' : 'text-gray-500'}`}>你已参与 5 项公益活动</p>
+              <p className={`text-xs mt-1 ${isDark ? 'text-white/30' : 'text-gray-400'}`}>累计获得 500 爱心积分</p>
             </div>
           </div>
         )}
       </div>
 
       {/* Floating Action Info */}
-      <div className="fixed bottom-20 right-4 bg-gradient-to-br from-red-500 to-pink-500 text-white px-4 py-2 rounded-full shadow-lg flex items-center gap-2 text-sm">
+      <div className={`fixed bottom-20 right-4 px-4 py-2 rounded-full shadow-lg flex items-center gap-2 text-sm text-white ${
+        isCyber ? 'bg-gradient-to-br from-cyan-500 to-blue-600' : isAurora ? 'bg-gradient-to-br from-emerald-500 to-teal-500' : 'bg-gradient-to-br from-red-500 to-pink-500'
+      }`}>
         <Heart className="w-4 h-4" fill="white" />
         <span>爱心值: 500</span>
       </div>

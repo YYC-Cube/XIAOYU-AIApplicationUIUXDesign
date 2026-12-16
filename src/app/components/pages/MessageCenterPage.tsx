@@ -3,6 +3,7 @@ import { PageNavigation } from '../layout/PageNavigation';
 import { Card } from '../foundation/Card';
 import { Badge } from '../foundation/Badge';
 import { Bell, Archive } from 'lucide-react';
+import { useTheme } from '../../contexts/ThemeContext';
 
 interface Message {
   id: string;
@@ -21,6 +22,10 @@ interface Message {
 }
 
 export const MessageCenterPage: React.FC = () => {
+  const { theme, isDark } = useTheme();
+  const isCyber = theme === 'cyberpunk';
+  const isAurora = theme === 'aurora';
+
   const [messages] = useState<Message[]>([
     // 作业反馈消息
     {
@@ -131,16 +136,16 @@ export const MessageCenterPage: React.FC = () => {
   return (
     <div className="min-h-screen pb-20">
       {/* Header */}
-      <div className="bg-white shadow-sm sticky top-0 z-10">
+      <div className={`${isCyber ? 'cyber-header' : isAurora ? 'aurora-header' : 'glass-header'} sticky top-0 z-10`}>
         <div className="container mx-auto px-4 py-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <div className="w-8 h-8 bg-blue-500 rounded-lg flex items-center justify-center">
+              <div className={`w-8 h-8 rounded-lg flex items-center justify-center ${isCyber ? 'bg-cyan-500' : isAurora ? 'bg-emerald-500' : 'bg-blue-500'}`}>
                 <Bell className="w-5 h-5 text-white" />
               </div>
-              <h1 className="text-gray-900">消息中心</h1>
+              <h1 className={isDark ? 'text-white/90' : 'text-gray-900'}>消息中心</h1>
             </div>
-            <button className="flex items-center gap-1 text-blue-600 text-sm">
+            <button className={`flex items-center gap-1 text-sm ${isCyber ? 'text-cyan-400' : isAurora ? 'text-emerald-400' : 'text-blue-600'}`}>
               <Archive className="w-4 h-4" />
               <span>全部标为已读</span>
             </button>
@@ -154,7 +159,7 @@ export const MessageCenterPage: React.FC = () => {
         <div className="mb-6">
           <div className="flex items-center gap-2 mb-3">
             <span className="text-2xl">{getTypeIcon('homework')}</span>
-            <h3 className="text-gray-900">
+            <h3 className={isDark ? 'text-white/90' : 'text-gray-900'}>
               作业反馈 ({unreadCount} 条未读)
             </h3>
           </div>
@@ -162,22 +167,22 @@ export const MessageCenterPage: React.FC = () => {
           {groupedMessages.homework?.map((message) => (
             <div
               key={message.id}
-              className={`${message.categoryBg} rounded-xl p-4 mb-3 transition-all hover:shadow-md cursor-pointer ${
-                message.read ? '' : 'border-2 border-yellow-300'
+              className={`${isCyber ? 'cyber-card' : isAurora ? 'aurora-card' : 'glass-card'} p-4 mb-3 transition-all cursor-pointer ${
+                message.read ? '' : isCyber ? 'border-2 border-cyan-400/40' : isAurora ? 'border-2 border-emerald-400/40' : 'border-2 border-yellow-300'
               }`}
             >
               <div className="flex items-start gap-3">
                 <div className="text-2xl flex-shrink-0">{message.icon}</div>
                 <div className="flex-1">
                   <div className="flex items-start justify-between gap-2 mb-1">
-                    <h4 className={`${message.categoryColor} flex-1`}>
+                    <h4 className={`flex-1 ${isDark ? 'text-white/85' : message.categoryColor}`}>
                       {message.title}
                     </h4>
-                    <span className="text-xs text-gray-500 flex-shrink-0">
+                    <span className={`text-xs flex-shrink-0 ${isDark ? 'text-white/40' : 'text-gray-500'}`}>
                       {message.timestamp.toLocaleString()}
                     </span>
                   </div>
-                  <p className="text-gray-600 text-sm">{message.content}</p>
+                  <p className={`text-sm ${isDark ? 'text-white/60' : 'text-gray-600'}`}>{message.content}</p>
                 </div>
               </div>
             </div>
@@ -188,30 +193,30 @@ export const MessageCenterPage: React.FC = () => {
         <div className="mb-6">
           <div className="flex items-center gap-2 mb-3">
             <span className="text-2xl">{getTypeIcon('system')}</span>
-            <h3 className="text-gray-900">
-              系统通知 ({unreadCount} 条未读)
+            <h3 className={isDark ? 'text-white/90' : 'text-gray-900'}>
+              系统通知 ({systemCount} 条未读)
             </h3>
           </div>
 
           {groupedMessages.system?.map((message) => (
             <div
               key={message.id}
-              className={`${message.categoryBg} rounded-xl p-4 mb-3 transition-all hover:shadow-md cursor-pointer ${
-                message.read ? '' : 'border-2 border-purple-300'
+              className={`${isCyber ? 'cyber-card' : isAurora ? 'aurora-card' : 'glass-card'} p-4 mb-3 transition-all cursor-pointer ${
+                message.read ? '' : isCyber ? 'border-2 border-cyan-400/40' : isAurora ? 'border-2 border-emerald-400/40' : 'border-2 border-purple-300'
               }`}
             >
               <div className="flex items-start gap-3">
                 <div className="text-2xl flex-shrink-0">{message.icon}</div>
                 <div className="flex-1">
                   <div className="flex items-start justify-between gap-2 mb-1">
-                    <h4 className={`${message.categoryColor} flex-1`}>
+                    <h4 className={`flex-1 ${isDark ? 'text-white/85' : message.categoryColor}`}>
                       {message.title}
                     </h4>
-                    <span className="text-xs text-gray-500 flex-shrink-0">
+                    <span className={`text-xs flex-shrink-0 ${isDark ? 'text-white/40' : 'text-gray-500'}`}>
                       {message.timestamp.toLocaleString()}
                     </span>
                   </div>
-                  <p className="text-gray-600 text-sm">{message.content}</p>
+                  <p className={`text-sm ${isDark ? 'text-white/60' : 'text-gray-600'}`}>{message.content}</p>
                 </div>
               </div>
             </div>
@@ -222,28 +227,28 @@ export const MessageCenterPage: React.FC = () => {
         <div className="mb-6">
           <div className="flex items-center gap-2 mb-3">
             <span className="text-2xl">{getTypeIcon('activity')}</span>
-            <h3 className="text-gray-900">
-              活动通知 ({unreadCount} 条未读)
+            <h3 className={isDark ? 'text-white/90' : 'text-gray-900'}>
+              活动通知 ({activityCount} 条未读)
             </h3>
           </div>
 
           {groupedMessages.activity?.map((message) => (
             <div
               key={message.id}
-              className={`${message.categoryBg} rounded-xl p-4 mb-3 transition-all hover:shadow-md cursor-pointer`}
+              className={`${isCyber ? 'cyber-card' : isAurora ? 'aurora-card' : 'glass-card'} p-4 mb-3 transition-all cursor-pointer`}
             >
               <div className="flex items-start gap-3">
                 <div className="text-2xl flex-shrink-0">{message.icon}</div>
                 <div className="flex-1">
                   <div className="flex items-start justify-between gap-2 mb-1">
-                    <h4 className={`${message.categoryColor} flex-1`}>
+                    <h4 className={`flex-1 ${isDark ? 'text-white/85' : message.categoryColor}`}>
                       {message.title}
                     </h4>
-                    <span className="text-xs text-gray-500 flex-shrink-0">
+                    <span className={`text-xs flex-shrink-0 ${isDark ? 'text-white/40' : 'text-gray-500'}`}>
                       {message.timestamp.toLocaleString()}
                     </span>
                   </div>
-                  <p className="text-gray-600 text-sm">{message.content}</p>
+                  <p className={`text-sm ${isDark ? 'text-white/60' : 'text-gray-600'}`}>{message.content}</p>
                 </div>
               </div>
             </div>

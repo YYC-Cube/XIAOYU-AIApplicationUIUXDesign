@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { PageNavigation } from '../layout/PageNavigation';
 import { Book, Users, Clock, Star, Play, Heart, Award, ChevronRight, Filter, Search } from 'lucide-react';
+import { useTheme } from '../../contexts/ThemeContext';
 
 interface Course {
   id: string;
@@ -34,6 +35,10 @@ interface CategoryFilter {
 }
 
 export const PublicClassPage: React.FC = () => {
+  const { theme, isDark } = useTheme();
+  const isCyber = theme === 'cyberpunk';
+  const isAurora = theme === 'aurora';
+
   const [activeTab, setActiveTab] = useState<'all' | 'enrolled' | 'favorites'>('all');
   const [searchQuery, setSearchQuery] = useState('');
   const [showFilters, setShowFilters] = useState(true);
@@ -207,6 +212,14 @@ export const PublicClassPage: React.FC = () => {
   };
 
   const getLevelColor = (level: string) => {
+    if (isDark) {
+      switch (level) {
+        case 'beginner': return isCyber ? 'bg-green-500/20 text-green-400' : 'bg-green-500/20 text-green-300';
+        case 'intermediate': return isCyber ? 'bg-blue-500/20 text-blue-400' : 'bg-blue-500/20 text-blue-300';
+        case 'advanced': return isCyber ? 'bg-purple-500/20 text-purple-400' : 'bg-purple-500/20 text-purple-300';
+        default: return isCyber ? 'bg-green-500/20 text-green-400' : 'bg-green-500/20 text-green-300';
+      }
+    }
     switch (level) {
       case 'beginner':
         return 'bg-green-100 text-green-700';
@@ -228,22 +241,28 @@ export const PublicClassPage: React.FC = () => {
       <PageNavigation title="精品网课" icon="📚" />
 
       {/* Search Bar */}
-      <div className="bg-white shadow-sm sticky top-[64px] z-10">
+      <div className={`${isCyber ? 'cyber-header' : isAurora ? 'aurora-header' : 'glass-header'} sticky top-[64px] z-10`}>
         <div className="container mx-auto px-4 py-3">
           <div className="flex items-center gap-2">
             <div className="relative flex-1">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
+              <Search className={`absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 ${isDark ? 'text-white/40' : 'text-gray-400'}`} />
               <input
                 type="text"
                 placeholder="搜索课程..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-10 pr-4 py-3 bg-gray-50 rounded-xl border-none outline-none focus:ring-2 focus:ring-purple-300 transition-shadow"
+                className={`w-full pl-10 pr-4 py-3 rounded-xl border-none outline-none transition-shadow ${
+                  isDark
+                    ? 'bg-white/8 text-white/90 placeholder:text-white/30 focus:ring-2 focus:ring-cyan-400/30'
+                    : 'bg-gray-50 focus:ring-2 focus:ring-purple-300'
+                }`}
               />
             </div>
             <button 
               onClick={() => setShowFilters(!showFilters)}
-              className="px-4 py-3 text-purple-600 bg-purple-50 rounded-xl hover:bg-purple-100 transition-colors flex items-center gap-1"
+              className={`px-4 py-3 rounded-xl transition-colors flex items-center gap-1 ${
+                isCyber ? 'text-cyan-400 bg-cyan-500/10 hover:bg-cyan-500/20' : isAurora ? 'text-emerald-400 bg-emerald-500/10 hover:bg-emerald-500/20' : 'text-purple-600 bg-purple-50 hover:bg-purple-100'
+              }`}
             >
               <Filter className="w-4 h-4" />
               <span className="hidden sm:inline">筛选</span>
@@ -253,15 +272,15 @@ export const PublicClassPage: React.FC = () => {
       </div>
 
       {/* Tabs */}
-      <div className="bg-white shadow-sm sticky top-[128px] z-10">
+      <div className={`${isCyber ? 'cyber-header' : isAurora ? 'aurora-header' : 'glass-header'} sticky top-[128px] z-10`}>
         <div className="container mx-auto px-4">
           <div className="flex gap-4">
             <button
               onClick={() => setActiveTab('all')}
               className={`flex items-center gap-2 px-4 py-3 border-b-2 transition-all ${
                 activeTab === 'all'
-                  ? 'border-purple-500 text-purple-600'
-                  : 'border-transparent text-gray-500'
+                  ? isCyber ? 'border-cyan-400 text-cyan-400' : isAurora ? 'border-emerald-400 text-emerald-400' : 'border-purple-500 text-purple-600'
+                  : isDark ? 'border-transparent text-white/50' : 'border-transparent text-gray-500'
               }`}
             >
               <Book className="w-4 h-4" />
@@ -271,8 +290,8 @@ export const PublicClassPage: React.FC = () => {
               onClick={() => setActiveTab('enrolled')}
               className={`flex items-center gap-2 px-4 py-3 border-b-2 transition-all ${
                 activeTab === 'enrolled'
-                  ? 'border-blue-500 text-blue-600'
-                  : 'border-transparent text-gray-500'
+                  ? isCyber ? 'border-blue-400 text-blue-400' : isAurora ? 'border-teal-400 text-teal-400' : 'border-blue-500 text-blue-600'
+                  : isDark ? 'border-transparent text-white/50' : 'border-transparent text-gray-500'
               }`}
             >
               <Play className="w-4 h-4" />
@@ -282,8 +301,8 @@ export const PublicClassPage: React.FC = () => {
               onClick={() => setActiveTab('favorites')}
               className={`flex items-center gap-2 px-4 py-3 border-b-2 transition-all ${
                 activeTab === 'favorites'
-                  ? 'border-pink-500 text-pink-600'
-                  : 'border-transparent text-gray-500'
+                  ? isCyber ? 'border-pink-400 text-pink-400' : isAurora ? 'border-rose-400 text-rose-400' : 'border-pink-500 text-pink-600'
+                  : isDark ? 'border-transparent text-white/50' : 'border-transparent text-gray-500'
               }`}
             >
               <Heart className="w-4 h-4" />
@@ -295,7 +314,7 @@ export const PublicClassPage: React.FC = () => {
 
       {/* Category Pills */}
       {showFilters && (
-        <div className="bg-white shadow-sm sticky top-[188px] z-10 border-t border-gray-100">
+        <div className={`${isCyber ? 'cyber-header' : isAurora ? 'aurora-header' : 'glass-header'} sticky top-[188px] z-10 ${isDark ? 'border-t border-white/5' : 'border-t border-gray-100'}`}>
           <div className="container mx-auto px-4 py-3">
             <div className="flex gap-2 overflow-x-auto no-scrollbar">
               {categories.map((category) => (
@@ -304,8 +323,14 @@ export const PublicClassPage: React.FC = () => {
                   onClick={() => handleCategoryClick(category.id)}
                   className={`flex items-center gap-1.5 px-4 py-2 rounded-full whitespace-nowrap transition-all ${
                     category.isActive
-                      ? 'bg-gradient-to-r from-purple-500 to-pink-500 text-white shadow-md'
-                      : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
+                      ? isCyber
+                        ? 'bg-gradient-to-r from-cyan-500 to-blue-600 text-white shadow-md shadow-cyan-500/25'
+                        : isAurora
+                          ? 'bg-gradient-to-r from-emerald-500 to-teal-500 text-white shadow-md'
+                          : 'bg-gradient-to-r from-purple-500 to-pink-500 text-white shadow-md'
+                      : isDark
+                        ? 'bg-white/8 text-white/70 hover:bg-white/12'
+                        : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
                   }`}
                 >
                   <span className="text-base">{category.icon}</span>
@@ -326,10 +351,16 @@ export const PublicClassPage: React.FC = () => {
             <div className="mb-6">
               <div className="flex items-center gap-2 mb-3">
                 <span className="text-xl">⭐</span>
-                <h3 className="text-gray-900">热门推荐</h3>
+                <h3 className={isDark ? 'text-white/90' : 'text-gray-900'}>热门推荐</h3>
               </div>
 
-              <div className="bg-gradient-to-br from-purple-500 via-pink-500 to-orange-400 rounded-2xl p-6 text-white relative overflow-hidden shadow-xl">
+              <div className={`rounded-2xl p-6 text-white relative overflow-hidden shadow-xl ${
+                isCyber
+                  ? 'bg-gradient-to-br from-cyan-600 via-blue-600 to-purple-700'
+                  : isAurora
+                    ? 'bg-gradient-to-br from-emerald-500 via-teal-500 to-cyan-600'
+                    : 'bg-gradient-to-br from-purple-500 via-pink-500 to-orange-400'
+              }`}>
                 <div className="relative z-10">
                   <div className="flex items-center gap-2 mb-3">
                     <span className="text-4xl">{courses[0].thumbnail}</span>
@@ -379,30 +410,30 @@ export const PublicClassPage: React.FC = () => {
             <div>
               <div className="flex items-center gap-2 mb-3">
                 <span className="text-xl">📚</span>
-                <h3 className="text-gray-900">精选课程</h3>
+                <h3 className={isDark ? 'text-white/90' : 'text-gray-900'}>精选课程</h3>
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {courses.slice(1).map((course) => (
                   <div
                     key={course.id}
-                    className={`bg-gradient-to-br ${course.gradientFrom} ${course.gradientTo} rounded-2xl p-5 shadow-md hover:shadow-xl transition-all cursor-pointer`}
+                    className={`${isCyber ? 'cyber-card' : isAurora ? 'aurora-card' : 'glass-card'} p-5 cursor-pointer`}
                   >
                     {/* Header */}
                     <div className="flex items-start gap-3 mb-3">
-                      <div className="w-16 h-16 bg-white rounded-xl flex items-center justify-center text-3xl shadow-md flex-shrink-0">
+                      <div className={`w-16 h-16 rounded-xl flex items-center justify-center text-3xl shadow-md flex-shrink-0 ${isDark ? 'bg-white/10' : 'bg-white'}`}>
                         {course.thumbnail}
                       </div>
                       <div className="flex-1 min-w-0">
                         <div className="flex items-start justify-between gap-2 mb-2">
-                          <h4 className="text-gray-900 flex-1 line-clamp-2">{course.title}</h4>
+                          <h4 className={`flex-1 line-clamp-2 ${isDark ? 'text-white/90' : 'text-gray-900'}`}>{course.title}</h4>
                         </div>
                         <div className="flex items-center gap-2 flex-wrap">
-                          <span className={`px-2 py-0.5 ${course.categoryBg} ${course.categoryColor} rounded-full text-xs flex items-center gap-1`}>
+                          <span className={`px-2 py-0.5 rounded-full text-xs flex items-center gap-1 ${isDark ? 'bg-white/10 text-white/60' : course.categoryBg + ' ' + course.categoryColor}`}>
                             <span>{course.categoryIcon}</span>
                             <span>{course.category}</span>
                           </span>
-                          <span className={`px-2 py-0.5 ${getLevelColor(course.level)} rounded-full text-xs`}>
+                          <span className={`px-2 py-0.5 rounded-full text-xs ${getLevelColor(course.level)}`}>
                             {getLevelLabel(course.level)}
                           </span>
                           {course.isFree && (
@@ -420,14 +451,14 @@ export const PublicClassPage: React.FC = () => {
                     </div>
 
                     {/* Description */}
-                    <p className="text-gray-700 text-sm mb-3 line-clamp-2 leading-relaxed">
+                    <p className={`text-sm mb-3 line-clamp-2 leading-relaxed ${isDark ? 'text-white/60' : 'text-gray-700'}`}>
                       {course.description}
                     </p>
 
                     {/* Tags */}
                     <div className="flex gap-2 mb-3 flex-wrap">
                       {course.tags.map((tag, index) => (
-                        <span key={index} className="px-2 py-1 bg-white/60 text-gray-700 rounded-lg text-xs">
+                        <span key={index} className={`px-2 py-1 rounded-lg text-xs ${isDark ? 'bg-white/8 text-white/60' : 'bg-white/60 text-gray-700'}`}>
                           #{tag}
                         </span>
                       ))}
@@ -435,28 +466,34 @@ export const PublicClassPage: React.FC = () => {
 
                     {/* Stats */}
                     <div className="flex flex-wrap gap-3 mb-3">
-                      <div className="flex items-center gap-1.5 text-sm text-gray-700">
+                      <div className={`flex items-center gap-1.5 text-sm ${isDark ? 'text-white/60' : 'text-gray-700'}`}>
                         <Users className="w-4 h-4" />
                         <span>{course.students.toLocaleString()}</span>
                       </div>
-                      <div className="flex items-center gap-1.5 text-sm text-gray-700">
+                      <div className={`flex items-center gap-1.5 text-sm ${isDark ? 'text-white/60' : 'text-gray-700'}`}>
                         <Clock className="w-4 h-4" />
                         <span>{course.duration}</span>
                       </div>
-                      <div className="flex items-center gap-1.5 text-sm text-gray-700">
+                      <div className={`flex items-center gap-1.5 text-sm ${isDark ? 'text-yellow-400' : 'text-gray-700'}`}>
                         <Star className="w-4 h-4" fill="currentColor" />
                         <span>{course.rating}</span>
                       </div>
                     </div>
 
                     {/* Instructor */}
-                    <div className="flex items-center gap-2 mb-4 text-sm text-gray-700">
+                    <div className={`flex items-center gap-2 mb-4 text-sm ${isDark ? 'text-white/60' : 'text-gray-700'}`}>
                       <span className="text-lg">{course.instructorAvatar}</span>
                       <span>{course.instructor} 老师</span>
                     </div>
 
                     {/* Action Button */}
-                    <button className="w-full bg-gradient-to-r from-purple-500 to-pink-500 text-white py-3 rounded-xl hover:shadow-lg transition-all flex items-center justify-center gap-2">
+                    <button className={`w-full text-white py-3 rounded-xl hover:shadow-lg transition-all flex items-center justify-center gap-2 ${
+                      isCyber
+                        ? 'bg-gradient-to-r from-cyan-500 to-blue-600'
+                        : isAurora
+                          ? 'bg-gradient-to-r from-emerald-500 to-teal-500'
+                          : 'bg-gradient-to-r from-purple-500 to-pink-500'
+                    }`}>
                       <Play className="w-4 h-4" fill="currentColor" />
                       <span>开始学习</span>
                       <ChevronRight className="w-4 h-4" />
@@ -469,8 +506,10 @@ export const PublicClassPage: React.FC = () => {
             {/* Load More */}
             <div className="text-center py-8">
               <div className="text-5xl mb-3">📖</div>
-              <p className="text-gray-500 text-sm mb-4">更多精彩课程即将上线</p>
-              <button className="px-6 py-2.5 bg-purple-100 text-purple-600 rounded-xl hover:bg-purple-200 transition-all">
+              <p className={`text-sm mb-4 ${isDark ? 'text-white/50' : 'text-gray-500'}`}>更多精彩课程即将上线</p>
+              <button className={`px-6 py-2.5 rounded-xl transition-all ${
+                isCyber ? 'bg-cyan-500/15 text-cyan-400 hover:bg-cyan-500/25' : isAurora ? 'bg-emerald-500/15 text-emerald-400 hover:bg-emerald-500/25' : 'bg-purple-100 text-purple-600 hover:bg-purple-200'
+              }`}>
                 查看更多课程
               </button>
             </div>
@@ -482,27 +521,27 @@ export const PublicClassPage: React.FC = () => {
           <div className="space-y-4">
             <div className="flex items-center gap-2 mb-4">
               <span className="text-xl">📚</span>
-              <h3 className="text-gray-900">我的学习</h3>
+              <h3 className={isDark ? 'text-white/90' : 'text-gray-900'}>我的学习</h3>
             </div>
 
             {enrolledCourses.map((course) => (
               <div
                 key={course.id}
-                className={`bg-gradient-to-br ${course.gradientFrom} ${course.gradientTo} rounded-2xl p-5 shadow-md hover:shadow-xl transition-all`}
+                className={`${isCyber ? 'cyber-card' : isAurora ? 'aurora-card' : 'glass-card'} p-5`}
               >
                 {/* Header */}
                 <div className="flex items-start gap-3 mb-3">
-                  <div className="w-16 h-16 bg-white rounded-xl flex items-center justify-center text-3xl shadow-md flex-shrink-0">
+                  <div className={`w-16 h-16 rounded-xl flex items-center justify-center text-3xl shadow-md flex-shrink-0 ${isDark ? 'bg-white/10' : 'bg-white'}`}>
                     {course.thumbnail}
                   </div>
                   <div className="flex-1 min-w-0">
-                    <h4 className="text-gray-900 mb-2">{course.title}</h4>
+                    <h4 className={`mb-2 ${isDark ? 'text-white/90' : 'text-gray-900'}`}>{course.title}</h4>
                     <div className="flex items-center gap-2">
-                      <span className={`px-2 py-0.5 ${course.categoryBg} ${course.categoryColor} rounded-full text-xs flex items-center gap-1`}>
+                      <span className={`px-2 py-0.5 rounded-full text-xs flex items-center gap-1 ${isDark ? 'bg-white/10 text-white/60' : course.categoryBg + ' ' + course.categoryColor}`}>
                         <span>{course.categoryIcon}</span>
                         <span>{course.category}</span>
                       </span>
-                      <span className="text-sm text-gray-600">{course.instructor} 老师</span>
+                      <span className={`text-sm ${isDark ? 'text-white/50' : 'text-gray-600'}`}>{course.instructor} 老师</span>
                     </div>
                   </div>
                 </div>
@@ -510,19 +549,27 @@ export const PublicClassPage: React.FC = () => {
                 {/* Progress */}
                 <div className="mb-4">
                   <div className="flex justify-between items-center mb-2">
-                    <span className="text-sm text-gray-700">学习进度</span>
-                    <span className="text-sm font-medium text-purple-600">{course.progress}%</span>
+                    <span className={`text-sm ${isDark ? 'text-white/60' : 'text-gray-700'}`}>学习进度</span>
+                    <span className={`text-sm ${isCyber ? 'text-cyan-400' : isAurora ? 'text-emerald-400' : 'text-purple-600'}`} style={{ fontWeight: 500 }}>{course.progress}%</span>
                   </div>
-                  <div className="w-full bg-white/60 rounded-full h-2">
+                  <div className={`w-full rounded-full h-2 ${isDark ? 'bg-white/10' : 'bg-white/60'}`}>
                     <div
-                      className="bg-gradient-to-r from-purple-500 to-pink-500 h-2 rounded-full transition-all"
+                      className={`h-2 rounded-full transition-all ${
+                        isCyber ? 'bg-gradient-to-r from-cyan-400 to-blue-500' : isAurora ? 'bg-gradient-to-r from-emerald-400 to-teal-500' : 'bg-gradient-to-r from-purple-500 to-pink-500'
+                      }`}
                       style={{ width: `${course.progress}%` }}
                     ></div>
                   </div>
                 </div>
 
                 {/* Action Button */}
-                <button className="w-full bg-gradient-to-r from-purple-500 to-pink-500 text-white py-3 rounded-xl hover:shadow-lg transition-all flex items-center justify-center gap-2">
+                <button className={`w-full text-white py-3 rounded-xl hover:shadow-lg transition-all flex items-center justify-center gap-2 ${
+                  isCyber
+                    ? 'bg-gradient-to-r from-cyan-500 to-blue-600'
+                    : isAurora
+                      ? 'bg-gradient-to-r from-emerald-500 to-teal-500'
+                      : 'bg-gradient-to-r from-purple-500 to-pink-500'
+                }`}>
                   <Play className="w-4 h-4" fill="currentColor" />
                   <span>继续学习</span>
                   <ChevronRight className="w-4 h-4" />
@@ -533,10 +580,12 @@ export const PublicClassPage: React.FC = () => {
             {enrolledCourses.length === 0 && (
               <div className="text-center py-16">
                 <div className="text-6xl mb-4">📚</div>
-                <p className="text-gray-500 mb-6">还没有开始学习课程</p>
+                <p className={`mb-6 ${isDark ? 'text-white/50' : 'text-gray-500'}`}>还没有开始学习课程</p>
                 <button
                   onClick={() => setActiveTab('all')}
-                  className="px-6 py-2.5 bg-gradient-to-r from-purple-500 to-pink-500 text-white rounded-xl hover:shadow-lg transition-all"
+                  className={`px-6 py-2.5 text-white rounded-xl hover:shadow-lg transition-all ${
+                    isCyber ? 'bg-gradient-to-r from-cyan-500 to-blue-600' : isAurora ? 'bg-gradient-to-r from-emerald-500 to-teal-500' : 'bg-gradient-to-r from-purple-500 to-pink-500'
+                  }`}
                 >
                   去选课
                 </button>
@@ -549,10 +598,12 @@ export const PublicClassPage: React.FC = () => {
         {activeTab === 'favorites' && (
           <div className="text-center py-16">
             <div className="text-6xl mb-4">❤️</div>
-            <p className="text-gray-500 mb-6">还没有收藏课程</p>
+            <p className={`mb-6 ${isDark ? 'text-white/50' : 'text-gray-500'}`}>还没有收藏课程</p>
             <button
               onClick={() => setActiveTab('all')}
-              className="px-6 py-2.5 bg-gradient-to-r from-pink-500 to-red-500 text-white rounded-xl hover:shadow-lg transition-all"
+              className={`px-6 py-2.5 text-white rounded-xl hover:shadow-lg transition-all ${
+                isCyber ? 'bg-gradient-to-r from-pink-500 to-red-500' : isAurora ? 'bg-gradient-to-r from-rose-500 to-pink-500' : 'bg-gradient-to-r from-pink-500 to-red-500'
+              }`}
             >
               去发现课程
             </button>
@@ -562,7 +613,9 @@ export const PublicClassPage: React.FC = () => {
 
       {/* Floating Stats */}
       <div className="fixed bottom-20 right-4 space-y-2">
-        <div className="bg-gradient-to-br from-purple-500 to-pink-500 text-white px-4 py-2 rounded-full shadow-lg flex items-center gap-2 text-sm">
+        <div className={`px-4 py-2 rounded-full shadow-lg flex items-center gap-2 text-sm text-white ${
+          isCyber ? 'bg-gradient-to-br from-cyan-500 to-blue-600' : isAurora ? 'bg-gradient-to-br from-emerald-500 to-teal-500' : 'bg-gradient-to-br from-purple-500 to-pink-500'
+        }`}>
           <Award className="w-4 h-4" />
           <span>学习积分: 1250</span>
         </div>
