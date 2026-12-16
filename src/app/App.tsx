@@ -21,6 +21,8 @@ import { PublicWelfarePage } from './components/pages/PublicWelfarePage';
 import { PublicClassPage } from './components/pages/PublicClassPage';
 import { GrowthRecordPage } from './components/pages/GrowthRecordPage';
 import { GrowthSystemPage } from './components/pages/GrowthSystemPage';
+import { BadgesPage } from './components/pages/BadgesPage';
+import { CultureDetailPage } from './components/pages/CultureDetailPage';
 import { characterManager } from '@/services/character';
 import { 
   mockUserData, 
@@ -32,8 +34,12 @@ import {
 
 function App() {
   const [currentPage, setCurrentPage] = useState('home');
+  const [selectedCultureId, setSelectedCultureId] = useState<string>('culture-longmen');
 
-  const handleNavigate = (page: string) => {
+  const handleNavigate = (page: string, data?: any) => {
+    if (page === 'culture_detail' && data?.cultureId) {
+      setSelectedCultureId(data.cultureId);
+    }
     setCurrentPage(page);
   };
 
@@ -224,7 +230,7 @@ function App() {
           <main className="container mx-auto px-4 py-8 max-w-6xl">
             <div className="mb-8">
               <h1 className="text-gray-900 mb-2">学习中心</h1>
-              <p className="text-gray-600">持续学习，不断进步，成就更好的自己</p>
+              <p className="text-gray-600">持续学��，不断进步，成就更好的自己</p>
             </div>
             
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -326,6 +332,16 @@ function App() {
         {/* 沫语成长守护体系 */}
         {currentPage === 'growth_system' && (
           <GrowthSystemPage onBack={() => handleNavigate('home')} />
+        )}
+        
+        {/* 成就徽章页面 */}
+        {currentPage === 'badges' && (
+          <BadgesPage />
+        )}
+        
+        {/* 文化详情页面 */}
+        {currentPage === 'culture_detail' && (
+          <CultureDetailPage cultureId={selectedCultureId} />
         )}
         
         {/* 全局底部导航栏 - 除首页外所有页面显示 */}
