@@ -29,7 +29,7 @@
  */
 
 import React, { useMemo } from 'react';
-import type { Badge, BadgeRarity } from '@/types/badge';
+import type { Badge, BadgeRarity } from '../../../types/badge';
 import { Card } from '../foundation/Card';
 import { Progress } from '../foundation/Progress';
 

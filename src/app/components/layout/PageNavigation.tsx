@@ -5,7 +5,7 @@
 
 import React from 'react';
 import { ArrowLeft, Home } from 'lucide-react';
-import { useNavigation } from '@/contexts/NavigationContext';
+import { useNavigation } from '../../contexts/NavigationContext';
 
 export interface PageNavigationProps {
   /** 页面标题 */

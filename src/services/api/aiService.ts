@@ -1,6 +1,6 @@
 import { BaseAPIService } from './baseService';
 import { API_PATHS } from './config';
-import { ChatMessage } from '@/types';
+import { ChatMessage } from '../../types';
 
 export interface TextMessageRequest {
   userId: string;

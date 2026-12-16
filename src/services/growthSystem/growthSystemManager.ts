@@ -14,7 +14,7 @@ import {
   CulturalSuggestion,
   AnnualSummary,
   DevelopmentDimension
-} from '@/types/growth-system';
+} from '../../types/growth-system';
 
 import {
   SYSTEM_CONFIG,

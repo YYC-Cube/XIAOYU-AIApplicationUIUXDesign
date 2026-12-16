@@ -1,5 +1,5 @@
 // Mock Data for Xiaoyu AI Application
-import { UserData, GrowthRecord, CultureItem, LearningProgressData, Recommendation } from '@/types';
+import { UserData, GrowthRecord, CultureItem, LearningProgressData, Recommendation } from '../types';
 
 export const mockUserData: UserData = {
   id: '1',

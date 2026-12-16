@@ -1,6 +1,6 @@
 import { BaseAPIService } from './baseService';
 import { API_PATHS } from './config';
-import { UserData, GrowthRecord } from '@/types';
+import { UserData, GrowthRecord } from '../../types';
 
 export interface UserInfo extends UserData {
   preferences: UserPreferences;

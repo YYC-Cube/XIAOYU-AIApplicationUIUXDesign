@@ -4,7 +4,7 @@
  * 映射Python系统的配置数据
  */
 
-import { GrowthStage, AgeStageConfig, CulturalElement, DevelopmentDimension } from '@/types/growth-system';
+import { GrowthStage, AgeStageConfig, CulturalElement, DevelopmentDimension } from '../../types/growth-system';
 
 /**
  * 核心配置
