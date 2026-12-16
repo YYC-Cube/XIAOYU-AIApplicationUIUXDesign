@@ -146,6 +146,16 @@ export const NewHomePage: React.FC<NewHomePageProps> = ({ onNavigate }) => {
               <div className="grid grid-cols-5 gap-3">
                 <Card 
                   className="text-center cursor-pointer hover:shadow-lg transition-all hover:scale-105"
+                  onClick={() => onNavigate('video')}
+                >
+                  <div className="w-12 h-12 bg-pink-100 rounded-xl flex items-center justify-center mx-auto mb-2">
+                    🎬
+                  </div>
+                  <p className="text-sm font-medium text-gray-700">视频工坊</p>
+                </Card>
+                
+                <Card 
+                  className="text-center cursor-pointer hover:shadow-lg transition-all hover:scale-105"
                   onClick={() => onNavigate('audiobook')}
                 >
                   <div className="w-12 h-12 bg-orange-100 rounded-xl flex items-center justify-center mx-auto mb-2">
@@ -183,7 +193,10 @@ export const NewHomePage: React.FC<NewHomePageProps> = ({ onNavigate }) => {
                   </div>
                   <p className="text-sm font-medium text-gray-700">消息中心</p>
                 </Card>
-                
+              </div>
+              
+              {/* 第二排 - 5个模块 */}
+              <div className="grid grid-cols-5 gap-3">
                 <Card 
                   className="text-center cursor-pointer hover:shadow-lg transition-all hover:scale-105"
                   onClick={() => onNavigate('create')}
@@ -193,10 +206,7 @@ export const NewHomePage: React.FC<NewHomePageProps> = ({ onNavigate }) => {
                   </div>
                   <p className="text-sm font-medium text-gray-700">创意制作</p>
                 </Card>
-              </div>
-              
-              {/* 第二排 - 4个模块 */}
-              <div className="grid grid-cols-5 gap-3">
+                
                 <Card 
                   className="text-center cursor-pointer hover:shadow-lg transition-all hover:scale-105"
                   onClick={() => onNavigate('schedule')}
