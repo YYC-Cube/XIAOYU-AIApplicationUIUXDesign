@@ -16,7 +16,7 @@ class PythonIntegration {
     }, null, 2);
   }
   
-  async syncPythonConfig(): Promise<any> {
+  async syncPythonConfig(): Promise<Record<string, unknown>> {
     return {
       ageStages: {
         0: 'Newborn',

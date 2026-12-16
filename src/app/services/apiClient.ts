@@ -1,10 +1,10 @@
-export interface APIResponse<T = any> {
+export interface APIResponse<T = unknown> {
   success: boolean;
   data?: T;
   error?: {
     code: string;
     message: string;
-    details?: any;
+    details?: unknown;
   };
   timestamp: number;
 }
@@ -13,8 +13,8 @@ export interface APIRequest {
   method: 'GET' | 'POST' | 'PUT' | 'DELETE' | 'PATCH';
   url: string;
   headers?: Record<string, string>;
-  params?: Record<string, any>;
-  body?: any;
+  params?: Record<string, string | number | boolean>;
+  body?: unknown;
 }
 
 export class APIClient {
@@ -74,15 +74,15 @@ export class APIClient {
     }
   }
   
-  get<T>(url: string, params?: Record<string, any>): Promise<APIResponse<T>> {
+  get<T>(url: string, params?: Record<string, string | number | boolean>): Promise<APIResponse<T>> {
     return this.request<T>({ method: 'GET', url, params });
   }
   
-  post<T>(url: string, body?: any): Promise<APIResponse<T>> {
+  post<T>(url: string, body?: unknown): Promise<APIResponse<T>> {
     return this.request<T>({ method: 'POST', url, body });
   }
   
-  put<T>(url: string, body?: any): Promise<APIResponse<T>> {
+  put<T>(url: string, body?: unknown): Promise<APIResponse<T>> {
     return this.request<T>({ method: 'PUT', url, body });
   }
   

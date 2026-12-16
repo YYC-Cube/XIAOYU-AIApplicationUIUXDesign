@@ -29,7 +29,7 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({ userId, onNavigate }
       <div className="flex items-center justify-center min-h-screen">
         <div className="text-center">
           <div className="animate-spin text-4xl mb-4">⏳</div>
-          <p className="text-gray-600">加载设置中...</p>
+          <p className={isDark ? 'text-white/60' : 'text-gray-600'}>加载设置中...</p>
         </div>
       </div>
     );
@@ -38,7 +38,7 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({ userId, onNavigate }
   if (!userInfo) {
     return (
       <div className="flex items-center justify-center min-h-screen">
-        <p className="text-gray-600">无法加载用户信息</p>
+        <p className={isDark ? 'text-white/60' : 'text-gray-600'}>无法加载用户信息</p>
       </div>
     );
   }

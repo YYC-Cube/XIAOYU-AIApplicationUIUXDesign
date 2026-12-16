@@ -4,6 +4,7 @@ import {
   Button, Input, Select, Tag, Space, Modal, message,
   ConfigProvider, theme as antdTheme
 } from 'antd';
+import type { DataNode } from 'antd/es/tree';
 import {
   HeartOutlined, TrophyOutlined, BookOutlined,
   TeamOutlined, CrownOutlined, SearchOutlined,
@@ -47,7 +48,7 @@ const GrowthTreePage: React.FC<{ onNavigate?: (page: string, data?: Record<strin
   });
   const [selectedNode, setSelectedNode] = useState<GrowthNode | null>(null);
   const [showRecordForm, setShowRecordForm] = useState(false);
-  const [treeData, setTreeData] = useState<Record<string, unknown>[]>([]);
+  const [treeData, setTreeData] = useState<DataNode[]>([]);
   const [aiInsights, setAiInsights] = useState<{
     summary: string;
     trends: { area: string; trend: string; confidence: number }[];
@@ -176,8 +177,21 @@ const GrowthTreePage: React.FC<{ onNavigate?: (page: string, data?: Record<strin
     setShowRecordForm(true);
   };
 
-  const handleRecordSubmit = async (record: Record<string, unknown>) => {
+  const handleRecordSubmit = async (formValues: Record<string, unknown>) => {
     try {
+      const record: Partial<GrowthNode> = {
+        age: formValues.age as number,
+        content: {
+          title: formValues.title as string,
+          description: formValues.description as string,
+          type: formValues.type as GrowthNode['content']['type'],
+          category: 'general',
+          milestones: [],
+          attachments: [],
+          culturalElements: [],
+          smartTags: [],
+        },
+      };
       await growthService.addGrowthRecord(record);
       message.success('成长记录添加成功');
       setShowRecordForm(false);
