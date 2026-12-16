@@ -23,6 +23,7 @@ import { GrowthRecordPage } from './components/pages/GrowthRecordPage';
 import { GrowthSystemPage } from './components/pages/GrowthSystemPage';
 import { BadgesPage } from './components/pages/BadgesPage';
 import { CultureDetailPage } from './components/pages/CultureDetailPage';
+import { CulturePage } from './components/pages/CulturePage';
 import { CharacterSystemPage } from './components/pages/CharacterSystemPage';
 import GrowthTreePage from './components/pages/GrowthTreePage';
 import GrowthSystemIntegration from './components/integration/GrowthSystemIntegration';
@@ -187,46 +188,7 @@ function App() {
         )}
 
         {currentPage === 'culture' && (
-          <main className="container mx-auto px-4 py-8 max-w-6xl">
-            <div className="mb-8">
-              <h1 className="text-gray-900 mb-2">河洛文化探索</h1>
-              <p className="text-gray-600">探索洛阳千年文化底蕴，感受华夏文明魅力</p>
-            </div>
-            
-            <CultureCarousel items={mockCultureItems} />
-            
-            <div className="mt-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {mockCultureItems.map((item) => (
-                <div
-                  key={item.id}
-                  className="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl transition-shadow cursor-pointer"
-                >
-                  <img src={item.image} alt={item.title} className="w-full h-48 object-cover" />
-                  <div className="p-4">
-                    <div className="mb-2">
-                      <span className="inline-block px-2 py-1 bg-purple-100 text-purple-700 rounded text-xs font-medium">
-                        {item.category}
-                      </span>
-                    </div>
-                    <h4 className="mb-2">{item.title}</h4>
-                    <p className="text-gray-600 text-sm mb-3">{item.description}</p>
-                    {item.tags && (
-                      <div className="flex gap-2 flex-wrap">
-                        {item.tags.map((tag, index) => (
-                          <span
-                            key={index}
-                            className="px-2 py-1 bg-gray-100 text-gray-600 rounded text-xs"
-                          >
-                            {tag}
-                          </span>
-                        ))}
-                      </div>
-                    )}
-                  </div>
-                </div>
-              ))}
-            </div>
-          </main>
+          <CulturePage onNavigate={handleNavigate} />
         )}
 
         {currentPage === 'learning' && (

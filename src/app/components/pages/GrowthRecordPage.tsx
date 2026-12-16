@@ -1,15 +1,13 @@
 /**
  * GrowthRecordPage - 成长记录页面
- * 重构UI设计，采用简洁的卡片式布局
+ * 重构UI设计，采用简洁的卡片式布局，集成GrowthService
  */
 
-import React, { useState } from 'react';
-import { Icon } from '../foundation/Icon';
+import React, { useState, useEffect } from 'react';
 import { Badge } from '../foundation/Badge';
-import { Progress, CircularProgress } from '../foundation/Progress';
 import { Button } from '../foundation/Button';
-import { Card } from '../foundation/Card';
-import { characterManager } from '@/services/character';
+import { characterManager } from '../../services/character';
+import { growthService, GrowthNode } from '../../services/growth/growthService';
 
 interface GrowthDimension {
   id: string;
@@ -32,20 +30,11 @@ interface GrowthItem {
   icon: string;
 }
 
-interface Achievement {
-  id: string;
-  title: string;
-  description: string;
-  icon: string;
-  earnedDate: string;
-  rarity: 'common' | 'rare' | 'epic' | 'legendary';
-}
-
-interface GrowthRecord {
+interface GrowthRecordDisplay {
   id: string;
   title: string;
   date: string;
-  type: '认知' | '语言' | '社交' | '创造' | '运动' | '习惯';
+  type: string;
   description: string;
   images?: string[];
   progress: number;
@@ -53,64 +42,59 @@ interface GrowthRecord {
 }
 
 export const GrowthRecordPage: React.FC<{ onBack?: () => void }> = ({ onBack }) => {
-  const [activeTab, setActiveTab] = useState<'all' | 'cognitive' | 'language' | 'social' | 'creative' | 'physical'>('all');
+  const [activeTab, setActiveTab] = useState<string>('all');
   const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
+  const [records, setRecords] = useState<GrowthRecordDisplay[]>([]);
+  const [loading, setLoading] = useState(true);
 
   // 获取当前角色
   const currentCharacter = characterManager.getCurrentCharacter();
   const characterName = currentCharacter?.name || '小朋友';
 
-  // 模拟成长记录数据
-  const [records] = useState<GrowthRecord[]>([
-    {
-      id: '1',
-      title: '第一次独立完成拼图',
-      date: '2025-01-28',
-      type: '认知',
-      description: '今天宝贝独立完成了一个60片的拼图，专注力和空间想象力都有很大提升！',
-      images: [],
+  useEffect(() => {
+    loadData();
+  }, []);
+
+  const loadData = async () => {
+    setLoading(true);
+    try {
+      const nodes = await growthService.getGrowthTree();
+      const mappedRecords = nodes.map(mapNodeToRecord);
+      setRecords(mappedRecords);
+    } catch (error) {
+      console.error('Failed to load growth data', error);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const mapNodeToRecord = (node: GrowthNode): GrowthRecordDisplay => {
+    const typeMap: Record<string, string> = {
+      'cultural': '文化',
+      'academic': '认知',
+      'social': '社交',
+      'health': '运动',
+      'perception': '感知',
+    };
+
+    return {
+      id: node.id,
+      title: node.content.title,
+      date: new Date(node.metadata.created).toLocaleDateString(),
+      type: typeMap[node.content.type] || '其他',
+      description: node.content.description,
+      images: [], // GrowthNode doesn't have images yet, strictly speaking
       progress: 100,
-      tags: ['拼图', '专注力', '逻辑思维'],
-    },
-    {
-      id: '2',
-      title: '学会了10个新单词',
-      date: '2025-01-27',
-      type: '语言',
-      description: '通过阅读绘本，学会了10个新单词，能够准确发音并理解意思。',
-      images: [],
-      progress: 100,
-      tags: ['词汇', '阅读', '理解'],
-    },
-    {
-      id: '3',
-      title: '主动帮助小朋友',
-      date: '2025-01-26',
-      type: '社交',
-      description: '在幼儿园主动帮助摔倒的小朋友，展现出良好的同理心。',
-      images: [],
-      progress: 100,
-      tags: ['同理心', '友善', '帮助'],
-    },
-    {
-      id: '4',
-      title: '创作了一幅画',
-      date: '2025-01-25',
-      type: '创造',
-      description: '用彩笔画了一幅"我的家"，色彩搭配很有想法。',
-      images: [],
-      progress: 100,
-      tags: ['绘画', '创意', '色彩'],
-    },
-  ]);
+      tags: node.content.smartTags || [],
+    };
+  };
 
   const tabs = [
     { id: 'all', label: '全部记录', icon: '📊' },
-    { id: 'cognitive', label: '认知能力', icon: '🧠' },
-    { id: 'language', label: '语言表达', icon: '💬' },
+    { id: 'cultural', label: '文化体验', icon: '🎨' },
+    { id: 'academic', label: '认知能力', icon: '🧠' }, // mapped from academic/perception
     { id: 'social', label: '社交能力', icon: '👥' },
-    { id: 'creative', label: '创造力', icon: '🎨' },
-    { id: 'physical', label: '运动协调', icon: '⚽' },
+    { id: 'health', label: '健康运动', icon: '⚽' },
   ];
 
   const getTypeColor = (type: string) => {
@@ -118,30 +102,35 @@ export const GrowthRecordPage: React.FC<{ onBack?: () => void }> = ({ onBack }) 
       '认知': { bg: 'bg-purple-100', text: 'text-purple-700', icon: '🧠' },
       '语言': { bg: 'bg-blue-100', text: 'text-blue-700', icon: '💬' },
       '社交': { bg: 'bg-green-100', text: 'text-green-700', icon: '👥' },
+      '文化': { bg: 'bg-pink-100', text: 'text-pink-700', icon: '🎨' },
       '创造': { bg: 'bg-pink-100', text: 'text-pink-700', icon: '🎨' },
       '运动': { bg: 'bg-orange-100', text: 'text-orange-700', icon: '⚽' },
+      '健康': { bg: 'bg-orange-100', text: 'text-orange-700', icon: '⚽' },
       '习惯': { bg: 'bg-yellow-100', text: 'text-yellow-700', icon: '🌟' },
+      '感知': { bg: 'bg-indigo-100', text: 'text-indigo-700', icon: '👁️' },
+      '其他': { bg: 'bg-gray-100', text: 'text-gray-700', icon: '📝' },
     };
-    return colors[type as keyof typeof colors] || colors['认知'];
+    return colors[type as keyof typeof colors] || colors['其他'];
   };
 
   const filteredRecords = activeTab === 'all' 
     ? records 
     : records.filter(r => {
-        const typeMap: Record<string, string> = {
-          'cognitive': '认知',
-          'language': '语言',
-          'social': '社交',
-          'creative': '创造',
-          'physical': '运动',
-        };
-        return r.type === typeMap[activeTab];
+        if (activeTab === 'academic') return r.type === '认知' || r.type === '感知';
+        if (activeTab === 'health') return r.type === '运动' || r.type === '健康';
+        if (activeTab === 'cultural') return r.type === '文化' || r.type === '创造';
+        const tabLabel = tabs.find(t => t.id === activeTab)?.label;
+        return tabLabel && r.type === tabLabel.substring(0, 2); // very rough matching
       });
 
+  if (loading) {
+    return <div className="min-h-screen bg-gray-50 flex items-center justify-center">加载中...</div>;
+  }
+
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-gray-50 pb-20">
       {/* Header */}
-      <div className="bg-white shadow-sm">
+      <div className="bg-white shadow-sm sticky top-0 z-10">
         <div className="container mx-auto px-4 py-4 max-w-6xl">
           <div className="flex items-center gap-3 mb-4">
             {onBack && (
@@ -153,8 +142,8 @@ export const GrowthRecordPage: React.FC<{ onBack?: () => void }> = ({ onBack }) 
               </button>
             )}
             <div className="flex-1">
-              <h1 className="text-gray-900 mb-1">成长记录</h1>
-              <p className="text-gray-500 text-sm">记录每一个成长的精彩瞬间</p>
+              <h1 className="text-gray-900 mb-1 text-xl font-bold">成长记录</h1>
+              <p className="text-gray-500 text-sm">记录{characterName}每一个成长的精彩瞬间</p>
             </div>
             <button 
               onClick={() => setViewMode(viewMode === 'grid' ? 'list' : 'grid')}
@@ -169,7 +158,7 @@ export const GrowthRecordPage: React.FC<{ onBack?: () => void }> = ({ onBack }) 
             {tabs.map((tab) => (
               <button
                 key={tab.id}
-                onClick={() => setActiveTab(tab.id as any)}
+                onClick={() => setActiveTab(tab.id)}
                 className={`flex items-center gap-2 px-4 py-2 rounded-lg whitespace-nowrap transition-all flex-shrink-0 ${
                   activeTab === tab.id
                     ? 'bg-gradient-to-r from-purple-500 to-pink-500 text-white shadow-md'
@@ -193,9 +182,9 @@ export const GrowthRecordPage: React.FC<{ onBack?: () => void }> = ({ onBack }) 
       </div>
 
       {/* 内容区 */}
-      <div className="container mx-auto px-4 pb-20 max-w-6xl">
+      <div className="container mx-auto px-4 max-w-6xl">
         <div className="mb-4 flex items-center justify-between">
-          <h2 className="text-gray-900">
+          <h2 className="text-gray-900 font-medium">
             {tabs.find(t => t.id === activeTab)?.label} 
             <span className="text-gray-400 ml-2">({filteredRecords.length})</span>
           </h2>
