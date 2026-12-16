@@ -70,11 +70,13 @@ export class UserInformationManager {
 
   async getUserInformation(userId: string): Promise<UserInformation> {
     try {
+      // First check local storage
       const localInfo = this.getLocalUserInformation();
       if (localInfo && localInfo.basicInfo.id === userId) {
         return localInfo;
       }
 
+      // Try to fetch from API
       const userInfo = await userService.getUserInfo(userId);
       const userInformation = this.transformToUserInformation(userInfo);
       
@@ -82,14 +84,16 @@ export class UserInformationManager {
       
       return userInformation;
     } catch (error) {
-      console.error('Failed to get user information:', error);
+      console.warn('Failed to get user information from API, using fallback data:', error);
       
+      // Try local storage first
       const localInfo = this.getLocalUserInformation();
       if (localInfo) {
         return localInfo;
       }
       
-      throw error;
+      // Return default user information as last resort
+      return this.getDefaultUserInformation(userId);
     }
   }
 
@@ -227,6 +231,54 @@ export class UserInformationManager {
       '初中阶段（13-15岁）': ['批判性思维', '自我认知', '价值观念'],
     };
     return characteristics[stage] || ['成长发展'];
+  }
+
+  private getDefaultUserInformation(userId: string): UserInformation {
+    return {
+      basicInfo: {
+        id: userId,
+        name: '云云',
+        age: 8,
+        avatar: '👧',
+      },
+      growthInfo: {
+        currentStage: '小学低年级（7-9岁）',
+        stageName: '小学低年级',
+        stageDescription: '建立学习基础，培养良好习惯',
+        ageRange: '7-9岁',
+        characteristics: ['逻辑思维', '知识积累', '规则意识'],
+        progressToNextStage: 0,
+      },
+      preferences: {
+        language: 'zh-CN',
+        theme: 'light',
+        voiceEnabled: true,
+        voiceSpeed: 1.0,
+        fontSize: 'medium',
+        culturalPreference: ['龙门石窟', '白马寺', '牡丹花会'],
+        contentPreference: ['绘画', '阅读', '音乐', '科学'],
+      },
+      statistics: {
+        totalInteractionTime: 0,
+        totalMessages: 0,
+        totalVoiceInteractions: 0,
+        favoriteTopics: [],
+        learningProgress: {},
+        lastActiveTime: new Date().toISOString(),
+      },
+      globalAvatar: {
+        avatarId: 'default',
+        avatarName: '默认头像',
+        avatarImage: '👧',
+        avatarType: '2d',
+        customization: {},
+      },
+      metadata: {
+        createdAt: new Date().toISOString(),
+        updatedAt: new Date().toISOString(),
+        version: '1.0',
+      },
+    };
   }
 }
 

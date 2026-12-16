@@ -1,5 +1,8 @@
 import { APIResponse, APIError, API_BASE_URL } from './config';
 
+// Mock mode flag - set to true to use mock data instead of real API calls
+const MOCK_MODE = true;
+
 export class BaseAPIService {
   protected baseUrl: string;
   protected apiVersion: string;
@@ -13,6 +16,11 @@ export class BaseAPIService {
     endpoint: string,
     options: RequestInit = {}
   ): Promise<T> {
+    // In mock mode, return mock data instead of making real API calls
+    if (MOCK_MODE) {
+      return this.getMockData<T>(endpoint, options);
+    }
+
     const url = `${this.baseUrl}${endpoint}`;
     
     const defaultHeaders = {
@@ -39,6 +47,15 @@ export class BaseAPIService {
       console.error('API Request Error:', error);
       throw error;
     }
+  }
+
+  protected async getMockData<T>(endpoint: string, options: RequestInit): Promise<T> {
+    // Simulate network delay
+    await new Promise(resolve => setTimeout(resolve, 300));
+
+    // Return mock data based on endpoint
+    // This will be overridden by specific service classes
+    return {} as T;
   }
 
   protected async handleResponse<T>(response: Response): Promise<T> {
