@@ -5,6 +5,7 @@ export interface HeaderProps {
   userData?: UserData;
   onProfileClick?: () => void;
   onNotificationClick?: () => void;
+  onSettingsClick?: () => void;
   className?: string;
 }
 
@@ -12,6 +13,7 @@ export const Header: React.FC<HeaderProps> = ({
   userData,
   onProfileClick,
   onNotificationClick,
+  onSettingsClick,
   className = '',
 }) => {
   return (
@@ -30,6 +32,13 @@ export const Header: React.FC<HeaderProps> = ({
           
           {userData && (
             <div className="flex items-center gap-3">
+              <button
+                onClick={onSettingsClick}
+                className="w-10 h-10 rounded-full bg-white/20 backdrop-blur-sm flex items-center justify-center hover:bg-white/30 transition-colors"
+              >
+                <span className="text-xl">⚙️</span>
+              </button>
+
               <button
                 onClick={onNotificationClick}
                 className="relative w-10 h-10 rounded-full bg-white/20 backdrop-blur-sm flex items-center justify-center hover:bg-white/30 transition-colors"

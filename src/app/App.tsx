@@ -8,6 +8,7 @@ import { LearningProgress } from './components/business/LearningProgress';
 import { RecommendationCard } from './components/business/RecommendationCard';
 import { GlobalNavigation } from './components/system/GlobalNavigation';
 import { AIFloatWindow } from './components/system/AIFloatWindow';
+import { SettingsPage } from './components/pages/SettingsPage';
 import { 
   mockUserData, 
   mockGrowthData, 
@@ -28,6 +29,7 @@ function App() {
       <Header 
         userData={mockUserData}
         onProfileClick={() => handleNavigate('profile')}
+        onSettingsClick={() => handleNavigate('settings')}
       />
       
       {currentPage === 'home' && (
@@ -249,6 +251,11 @@ function App() {
             </div>
           </div>
         </main>
+      )}
+
+      {/* Settings Page */}
+      {currentPage === 'settings' && (
+        <SettingsPage userId={mockUserData.id} />
       )}
       
       <GlobalNavigation 
