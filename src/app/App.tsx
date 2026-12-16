@@ -9,6 +9,11 @@ import { RecommendationCard } from './components/business/RecommendationCard';
 import { GlobalNavigation } from './components/system/GlobalNavigation';
 import { AIFloatWindow } from './components/system/AIFloatWindow';
 import { SettingsPage } from './components/pages/SettingsPage';
+import { NewHomePage } from './components/pages/NewHomePage';
+import { VideoPage } from './components/pages/VideoPage';
+import { TaskPage } from './components/pages/TaskPage';
+import { CreatePage } from './components/pages/CreatePage';
+import { SchedulePage } from './components/pages/SchedulePage';
 import { 
   mockUserData, 
   mockGrowthData, 
@@ -26,13 +31,33 @@ function App() {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-purple-50 via-pink-50 to-blue-50 pb-20">
-      <Header 
-        userData={mockUserData}
-        onProfileClick={() => handleNavigate('profile')}
-        onSettingsClick={() => handleNavigate('settings')}
-      />
-      
+      {/* 新版首页 */}
       {currentPage === 'home' && (
+        <NewHomePage onNavigate={handleNavigate} />
+      )}
+
+      {/* 视频工坊 */}
+      {currentPage === 'video' && (
+        <VideoPage />
+      )}
+
+      {/* 作业任务 */}
+      {currentPage === 'task' && (
+        <TaskPage />
+      )}
+
+      {/* 创意工坊 */}
+      {currentPage === 'create' && (
+        <CreatePage />
+      )}
+
+      {/* 智能课表 */}
+      {currentPage === 'schedule' && (
+        <SchedulePage />
+      )}
+      
+      {/* 旧版首页 */}
+      {currentPage === 'old_home' && (
         <main className="container mx-auto px-4 py-8 max-w-6xl">
           <WelcomeSection userData={mockUserData} />
           
