@@ -175,10 +175,19 @@ export const GrowthSystemPage: React.FC<GrowthSystemPageProps> = ({ onBack }) =>
 
             {/* 发展维度概览 */}
             <div>
-              <h2 className="text-gray-900 mb-4">五大发展维度</h2>
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                 {dimensionProgress.map((dp, index) => {
                   const dimConfig = DEVELOPMENT_DIMENSIONS[dp.dimension];
+                  // 映射颜色到Icon variant
+                  const colorToVariant: Record<string, 'default' | 'primary' | 'secondary' | 'success' | 'warning' | 'danger' | 'info'> = {
+                    'orange': 'warning',
+                    'blue': 'info',
+                    'green': 'success',
+                    'pink': 'secondary',
+                    'purple': 'primary'
+                  };
+                  const iconVariant = colorToVariant[dimConfig.color] || 'default';
+                  
                   return (
                     <Card
                       key={index}
@@ -195,7 +204,7 @@ export const GrowthSystemPage: React.FC<GrowthSystemPageProps> = ({ onBack }) =>
                           <Icon
                             icon={dimConfig.icon}
                             size="lg"
-                            variant={dimConfig.color as any}
+                            variant={iconVariant}
                             background="soft"
                             circle
                           />
@@ -232,6 +241,16 @@ export const GrowthSystemPage: React.FC<GrowthSystemPageProps> = ({ onBack }) =>
           <div className="space-y-6">
             {dimensionProgress.map((dp, index) => {
               const dimConfig = DEVELOPMENT_DIMENSIONS[dp.dimension];
+              // 映射颜色到Icon variant
+              const colorToVariant: Record<string, 'default' | 'primary' | 'secondary' | 'success' | 'warning' | 'danger' | 'info'> = {
+                'orange': 'warning',
+                'blue': 'info',
+                'green': 'success',
+                'pink': 'secondary',
+                'purple': 'primary'
+              };
+              const iconVariant = colorToVariant[dimConfig.color] || 'default';
+              
               return (
                 <Card key={index} rounded="2xl" padding="lg">
                   <div className="flex items-center justify-between mb-6">
@@ -239,7 +258,7 @@ export const GrowthSystemPage: React.FC<GrowthSystemPageProps> = ({ onBack }) =>
                       <Icon
                         icon={dimConfig.icon}
                         size="xl"
-                        variant={dimConfig.color as any}
+                        variant={iconVariant}
                         background="soft"
                         circle
                       />

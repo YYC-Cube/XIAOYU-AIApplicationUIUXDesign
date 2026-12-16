@@ -213,3 +213,6 @@ export interface CharacterConfig {
   createdAt: Date;
   updatedAt: Date;
 }
+
+// Export growth system types
+export * from './growth-system';
