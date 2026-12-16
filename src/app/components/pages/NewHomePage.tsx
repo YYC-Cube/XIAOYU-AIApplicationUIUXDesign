@@ -228,14 +228,23 @@ export const NewHomePage: React.FC<NewHomePageProps> = ({ onNavigate }) => {
                 </Card>
                 
                 <Card 
-                  className="text-center cursor-pointer hover:shadow-lg transition-all hover:scale-105 col-span-2 border-2 border-purple-300 bg-gradient-to-br from-purple-50 to-pink-50" 
+                  className="text-center cursor-pointer hover:shadow-lg transition-all hover:scale-105 border-2 border-purple-300 bg-gradient-to-br from-purple-50 to-pink-50" 
                   onClick={() => onNavigate('growth_system')}
                 >
                   <div className="w-12 h-12 bg-gradient-to-br from-purple-500 to-pink-500 rounded-xl flex items-center justify-center mx-auto mb-2">
                     <span className="text-white text-2xl">🌟</span>
                   </div>
                   <p className="text-sm font-medium bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent">沫语成长守护</p>
-                  <p className="text-xs text-gray-500 mt-1">AI智能分析</p>
+                </Card>
+                
+                <Card 
+                  className="text-center cursor-pointer hover:shadow-lg transition-all hover:scale-105 border-2 border-yellow-300 bg-gradient-to-br from-yellow-50 to-orange-50"
+                  onClick={() => onNavigate('badges')}
+                >
+                  <div className="w-12 h-12 bg-gradient-to-br from-yellow-400 to-orange-400 rounded-xl flex items-center justify-center mx-auto mb-2">
+                    <span className="text-white text-2xl">🏆</span>
+                  </div>
+                  <p className="text-sm font-medium bg-gradient-to-r from-yellow-600 to-orange-600 bg-clip-text text-transparent">勋章殿堂</p>
                 </Card>
               </div>
             </div>
