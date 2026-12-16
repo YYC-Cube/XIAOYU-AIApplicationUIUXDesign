@@ -35,6 +35,7 @@ import {
   mockLearningProgress,
   mockRecommendations 
 } from '../data/mockData';
+import xiaoyuAvatarImage from 'figma:asset/756dfe314fb38126716f95a510053d8b3706a450.png';
 
 const AppContent: React.FC = () => {
   const { currentPage, navigateTo, goBack, navigationData } = useNavigation();
@@ -213,8 +214,12 @@ const AppContent: React.FC = () => {
         <main className="container mx-auto px-4 py-8 max-w-4xl">
           <div className="bg-white rounded-2xl shadow-md p-8 mb-6">
             <div className="flex items-center gap-6 mb-6">
-              <div className="w-24 h-24 rounded-full bg-gradient-to-br from-purple-600 to-pink-500 flex items-center justify-center text-6xl shadow-lg">
-                {mockUserData.avatar}
+              <div className="w-24 h-24 rounded-full overflow-hidden shadow-lg border-4 border-purple-100">
+                <img 
+                  src={xiaoyuAvatarImage} 
+                  alt={mockUserData.name} 
+                  className="w-full h-full object-cover"
+                />
               </div>
               <div>
                 <h2 className="text-gray-900 mb-2">{mockUserData.name}</h2>

@@ -2,6 +2,7 @@ import React from 'react';
 import { Card } from '../foundation/Card';
 import { Button } from '../foundation/Button';
 import { characterManager } from '../../../services/character';
+import xiaoyuHomeImage from 'figma:asset/4a906e3a628c931914b1098cb25edfc99fd533d8.png';
 
 export interface NewHomePageProps {
   onNavigate: (page: string) => void;
@@ -10,9 +11,6 @@ export interface NewHomePageProps {
 export const NewHomePage: React.FC<NewHomePageProps> = ({ onNavigate }) => {
   // 获取当前角色配置
   const currentCharacter = characterManager.getCurrentCharacter();
-  const characterImage = currentCharacter 
-    ? characterManager.getCharacterImage('homePage')
-    : '/role-photos/girl/xiaoyu-lolita-blue-011.png';
   const characterName = currentCharacter?.name || '小语';
   
   return (
@@ -67,13 +65,23 @@ export const NewHomePage: React.FC<NewHomePageProps> = ({ onNavigate }) => {
           {/* 左侧 - 角色形象 */}
           <div className="lg:col-span-1">
             <Card className="text-center">
-              <div className="bg-gradient-to-br from-purple-100 to-pink-100 rounded-lg p-4 mb-4">
-                <div className="mb-3">
+              <div className="bg-gradient-to-br from-blue-100 via-purple-50 to-pink-100 rounded-2xl p-6 mb-4 relative overflow-hidden">
+                <div className="absolute inset-0 opacity-10">
+                  <div className="absolute top-4 left-4 w-8 h-8 rounded-full bg-blue-300 animate-pulse" />
+                  <div className="absolute bottom-8 right-6 w-6 h-6 rounded-full bg-pink-300 animate-pulse" style={{ animationDelay: '0.5s' }} />
+                  <div className="absolute top-1/3 right-4 w-4 h-4 rounded-full bg-purple-300 animate-pulse" style={{ animationDelay: '1s' }} />
+                </div>
+                <div className="mb-2 relative z-10">
                   <img 
-                    src={characterImage}
+                    src={xiaoyuHomeImage}
                     alt={characterName}
-                    className="w-full max-w-xs mx-auto"
+                    className="w-full max-w-[260px] mx-auto drop-shadow-lg"
                   />
+                </div>
+                <div className="relative z-10 mt-2">
+                  <span className="inline-block px-3 py-1 bg-white/70 backdrop-blur-sm rounded-full text-sm text-purple-700 font-medium shadow-sm">
+                    {characterName} · AI成长伙伴
+                  </span>
                 </div>
               </div>
               

@@ -8,6 +8,8 @@ import { Alert, AlertDescription, AlertTitle } from '../ui/alert';
 import { characterManager, characterValidator } from '../../../services/character';
 import { CharacterConfig } from '../../../types';
 import { CheckCircle2, AlertTriangle, XCircle, Wrench } from 'lucide-react';
+import xiaoyuHomeImage from 'figma:asset/4a906e3a628c931914b1098cb25edfc99fd533d8.png';
+import xiaoyuAvatarImage from 'figma:asset/756dfe314fb38126716f95a510053d8b3706a450.png';
 
 export const RoleInfoManager: React.FC = () => {
   const [selectedGender, setSelectedGender] = useState<'male' | 'female'>('female');
@@ -45,6 +47,9 @@ export const RoleInfoManager: React.FC = () => {
 
   if (!characterConfig) return <div>Loading...</div>;
 
+  // Select the appropriate avatar image based on gender
+  const avatarImg = selectedGender === 'female' ? xiaoyuAvatarImage : characterConfig.avatarPath;
+
   return (
     <div className="container mx-auto p-4 max-w-4xl">
       <div className="flex justify-between items-center mb-6">
@@ -77,7 +82,7 @@ export const RoleInfoManager: React.FC = () => {
                 <div className="flex flex-col items-center p-4 bg-slate-50 rounded-lg">
                     <div className="relative w-24 h-24 mb-4">
                         <img 
-                            src={characterConfig.avatarPath} 
+                            src={avatarImg} 
                             alt={characterConfig.name} 
                             className="w-full h-full object-cover rounded-full border-4 border-white shadow-md"
                             onError={(e) => (e.currentTarget.src = '/placeholder-user.jpg')}
