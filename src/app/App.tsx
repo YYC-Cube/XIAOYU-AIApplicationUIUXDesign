@@ -315,15 +315,13 @@ function App() {
         <PublicClassPage />
       )}
       
-      {/* Growth Record Page */}
+      {/* 成长记录页面 */}
       {currentPage === 'growth_record' && (
-        <GrowthRecordPage />
+        <>
+          <GrowthRecordPage onBack={() => handleNavigate('home')} />
+          <GlobalNavigation currentPage={currentPage} onNavigate={handleNavigate} />
+        </>
       )}
-      
-      <GlobalNavigation 
-        currentPage={currentPage}
-        onNavigate={handleNavigate}
-      />
       
       <AIFloatWindow />
     </div>
