@@ -1,5 +1,8 @@
 import React, { useState } from 'react';
-import { Bell, ChevronLeft, Archive } from 'lucide-react';
+import { PageNavigation } from '../layout/PageNavigation';
+import { Card } from '../foundation/Card';
+import { Badge } from '../foundation/Badge';
+import { Bell, Archive } from 'lucide-react';
 
 interface Message {
   id: string;

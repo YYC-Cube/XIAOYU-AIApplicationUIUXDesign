@@ -1,4 +1,5 @@
 import React from 'react';
+import { PageNavigation } from '../layout/PageNavigation';
 import { Card } from '../foundation/Card';
 
 export const SchedulePage: React.FC = () => {
@@ -28,94 +29,100 @@ export const SchedulePage: React.FC = () => {
   };
 
   return (
-    <div className="container mx-auto px-4 py-8 max-w-6xl">
-      <div className="mb-8">
-        <h1 className="text-gray-900 mb-2">智能课表</h1>
-        <p className="text-gray-600">合理安排时间，高效学习每一天</p>
-      </div>
+    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-purple-50 to-pink-50">
+      {/* 导航栏 */}
+      <PageNavigation title="智能课表" icon="📅" />
 
-      {/* 今日课程卡片 */}
-      <Card className="mb-6 bg-gradient-to-br from-blue-50 to-purple-50">
-        <h3 className="mb-4">今日课程 - 周四</h3>
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-          <div className="bg-white rounded-lg p-3">
-            <p className="text-xs text-gray-500 mb-1">第1节 08:00</p>
-            <p className="font-medium text-blue-600">语文</p>
-          </div>
-          <div className="bg-white rounded-lg p-3">
-            <p className="text-xs text-gray-500 mb-1">第2节 08:50</p>
-            <p className="font-medium text-purple-600">英语</p>
-          </div>
-          <div className="bg-white rounded-lg p-3">
-            <p className="text-xs text-gray-500 mb-1">第3节 09:40</p>
-            <p className="font-medium text-orange-600">数学</p>
-          </div>
-          <div className="bg-white rounded-lg p-3">
-            <p className="text-xs text-gray-500 mb-1">第4节 10:30</p>
-            <p className="font-medium text-red-600">体育</p>
-          </div>
+      {/* 页面内容 */}
+      <div className="container mx-auto px-4 py-8 max-w-6xl">
+        <div className="mb-8">
+          <h1 className="text-gray-900 mb-2">智能课表</h1>
+          <p className="text-gray-600">合理安排时间，高效学习每一天</p>
         </div>
-      </Card>
 
-      {/* 周课程表 */}
-      <Card className="overflow-x-auto">
-        <table className="w-full">
-          <thead>
-            <tr className="border-b">
-              <th className="px-4 py-3 text-left text-gray-600">时间</th>
-              {weekDays.slice(0, 5).map((day) => (
-                <th key={day} className="px-4 py-3 text-center text-gray-600">
-                  {day}
-                </th>
-              ))}
-            </tr>
-          </thead>
-          <tbody>
-            {schedule.map((row, index) => (
-              <tr key={index} className="border-b hover:bg-gray-50">
-                <td className="px-4 py-3 text-sm text-gray-600 whitespace-nowrap">
-                  {row.time}
-                </td>
-                <td className="px-4 py-3 text-center">
-                  {row.monday && (
-                    <span className={`px-3 py-1 rounded text-sm ${getSubjectColor(row.monday)}`}>
-                      {row.monday}
-                    </span>
-                  )}
-                </td>
-                <td className="px-4 py-3 text-center">
-                  {row.tuesday && (
-                    <span className={`px-3 py-1 rounded text-sm ${getSubjectColor(row.tuesday)}`}>
-                      {row.tuesday}
-                    </span>
-                  )}
-                </td>
-                <td className="px-4 py-3 text-center">
-                  {row.wednesday && (
-                    <span className={`px-3 py-1 rounded text-sm ${getSubjectColor(row.wednesday)}`}>
-                      {row.wednesday}
-                    </span>
-                  )}
-                </td>
-                <td className="px-4 py-3 text-center">
-                  {row.thursday && (
-                    <span className={`px-3 py-1 rounded text-sm ${getSubjectColor(row.thursday)}`}>
-                      {row.thursday}
-                    </span>
-                  )}
-                </td>
-                <td className="px-4 py-3 text-center">
-                  {row.friday && (
-                    <span className={`px-3 py-1 rounded text-sm ${getSubjectColor(row.friday)}`}>
-                      {row.friday}
-                    </span>
-                  )}
-                </td>
+        {/* 今日课程卡片 */}
+        <Card className="mb-6 bg-gradient-to-br from-blue-50 to-purple-50">
+          <h3 className="mb-4">今日课程 - 周四</h3>
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+            <div className="bg-white rounded-lg p-3">
+              <p className="text-xs text-gray-500 mb-1">第1节 08:00</p>
+              <p className="font-medium text-blue-600">语文</p>
+            </div>
+            <div className="bg-white rounded-lg p-3">
+              <p className="text-xs text-gray-500 mb-1">第2节 08:50</p>
+              <p className="font-medium text-purple-600">英语</p>
+            </div>
+            <div className="bg-white rounded-lg p-3">
+              <p className="text-xs text-gray-500 mb-1">第3节 09:40</p>
+              <p className="font-medium text-orange-600">数学</p>
+            </div>
+            <div className="bg-white rounded-lg p-3">
+              <p className="text-xs text-gray-500 mb-1">第4节 10:30</p>
+              <p className="font-medium text-red-600">体育</p>
+            </div>
+          </div>
+        </Card>
+
+        {/* 周课程表 */}
+        <Card className="overflow-x-auto">
+          <table className="w-full">
+            <thead>
+              <tr className="border-b">
+                <th className="px-4 py-3 text-left text-gray-600">时间</th>
+                {weekDays.slice(0, 5).map((day) => (
+                  <th key={day} className="px-4 py-3 text-center text-gray-600">
+                    {day}
+                  </th>
+                ))}
               </tr>
-            ))}
-          </tbody>
-        </table>
-      </Card>
+            </thead>
+            <tbody>
+              {schedule.map((row, index) => (
+                <tr key={index} className="border-b hover:bg-gray-50">
+                  <td className="px-4 py-3 text-sm text-gray-600 whitespace-nowrap">
+                    {row.time}
+                  </td>
+                  <td className="px-4 py-3 text-center">
+                    {row.monday && (
+                      <span className={`px-3 py-1 rounded text-sm ${getSubjectColor(row.monday)}`}>
+                        {row.monday}
+                      </span>
+                    )}
+                  </td>
+                  <td className="px-4 py-3 text-center">
+                    {row.tuesday && (
+                      <span className={`px-3 py-1 rounded text-sm ${getSubjectColor(row.tuesday)}`}>
+                        {row.tuesday}
+                      </span>
+                    )}
+                  </td>
+                  <td className="px-4 py-3 text-center">
+                    {row.wednesday && (
+                      <span className={`px-3 py-1 rounded text-sm ${getSubjectColor(row.wednesday)}`}>
+                        {row.wednesday}
+                      </span>
+                    )}
+                  </td>
+                  <td className="px-4 py-3 text-center">
+                    {row.thursday && (
+                      <span className={`px-3 py-1 rounded text-sm ${getSubjectColor(row.thursday)}`}>
+                        {row.thursday}
+                      </span>
+                    )}
+                  </td>
+                  <td className="px-4 py-3 text-center">
+                    {row.friday && (
+                      <span className={`px-3 py-1 rounded text-sm ${getSubjectColor(row.friday)}`}>
+                        {row.friday}
+                      </span>
+                    )}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </Card>
+      </div>
     </div>
   );
 };
