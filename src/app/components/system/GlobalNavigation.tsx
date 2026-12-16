@@ -1,30 +1,62 @@
 import React from 'react';
-import { HomeOutlined, BookOutlined, CompassOutlined, UserOutlined } from '@ant-design/icons';
+import { motion } from 'motion/react';
+import { Home, BarChart3, Compass, User } from 'lucide-react';
 
-export const GlobalNavigation: React.FC<any> = ({ currentPage, onNavigate }) => {
+export interface GlobalNavigationProps {
+  currentPage: string;
+  onNavigate: (page: string) => void;
+  className?: string;
+}
+
+export const GlobalNavigation: React.FC<GlobalNavigationProps> = ({ currentPage, onNavigate, className = '' }) => {
   const items = [
-    { key: 'home', icon: <HomeOutlined style={{ fontSize: '24px', color: '#1890ff' }} />, label: '首页' },
-    { key: 'growth', icon: <BookOutlined style={{ fontSize: '24px', color: '#52c41a' }} />, label: '成长' },
-    { key: 'culture', icon: <CompassOutlined style={{ fontSize: '24px', color: '#fa8c16' }} />, label: '探索' },
-    { key: 'profile', icon: <UserOutlined style={{ fontSize: '24px', color: '#722ed1' }} />, label: '我的' },
+    { key: 'home', icon: Home, label: '首页', color: '#10b981' },
+    { key: 'growth', icon: BarChart3, label: '成长', color: '#059669' },
+    { key: 'culture', icon: Compass, label: '探索', color: '#14b8a6' },
+    { key: 'profile', icon: User, label: '我的', color: '#047857' },
   ];
 
   return (
-    <div className="fixed bottom-0 left-0 right-0 bg-white/90 backdrop-blur-md border-t border-gray-200 py-3 px-6 flex justify-between items-center z-50 shadow-lg">
-      {items.map(item => (
-        <button
-          key={item.key}
-          onClick={() => onNavigate(item.key)}
-          className={`flex flex-col items-center gap-1 transition-all duration-300 active:scale-95 ${
-            currentPage === item.key ? 'scale-110 font-bold' : 'opacity-70 hover:opacity-100'
-          }`}
-        >
-          <span className="filter drop-shadow-sm">{item.icon}</span>
-          <span className={`text-[10px] ${currentPage === item.key ? 'text-gray-900' : 'text-gray-500'}`}>
-            {item.label}
-          </span>
-        </button>
-      ))}
+    <div className={`fixed bottom-0 left-0 right-0 glass-nav py-2 px-6 z-50 ${className}`}>
+      <div className="max-w-lg mx-auto flex justify-around items-center relative">
+        {items.map((item) => {
+          const isActive = currentPage === item.key;
+          const IconComp = item.icon;
+          return (
+            <motion.button
+              key={item.key}
+              onClick={() => onNavigate(item.key)}
+              whileHover={{ scale: 1.1 }}
+              whileTap={{ scale: 0.9 }}
+              className="flex flex-col items-center gap-0.5 py-1.5 px-4 relative rounded-2xl transition-colors"
+            >
+              {isActive && (
+                <motion.div
+                  layoutId="nav-indicator"
+                  className="absolute inset-0 bg-emerald-100/60 backdrop-blur-sm rounded-2xl border border-emerald-200/40"
+                  transition={{ type: 'spring', stiffness: 400, damping: 30 }}
+                />
+              )}
+              <motion.div
+                animate={{
+                  scale: isActive ? 1.15 : 1,
+                  color: isActive ? item.color : '#9ca3af',
+                }}
+                transition={{ type: 'spring', stiffness: 400, damping: 25 }}
+                className="relative z-10"
+              >
+                <IconComp size={22} />
+              </motion.div>
+              <span
+                className={`text-[10px] relative z-10 transition-colors ${isActive ? 'text-emerald-700' : 'text-gray-400'}`}
+                style={{ fontWeight: isActive ? 600 : 400 }}
+              >
+                {item.label}
+              </span>
+            </motion.button>
+          );
+        })}
+      </div>
     </div>
   );
 };

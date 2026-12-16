@@ -1,29 +1,18 @@
 import React from 'react';
 
 export interface CardProps {
-  /** 标题 */
   title?: string;
-  /** 副标题 */
   subtitle?: string;
-  /** 图片 */
   image?: string;
-  /** 操作按钮 */
   actions?: React.ReactNode;
-  /** 点击事件 */
   onClick?: () => void;
-  /** 是否可hover */
   hoverable?: boolean;
-  /** 是否有边框 */
   bordered?: boolean;
-  /** 圆角大小 */
   rounded?: 'sm' | 'md' | 'lg' | 'xl' | '2xl';
-  /** 内边距 */
   padding?: 'none' | 'sm' | 'md' | 'lg';
-  /** 颜色变体 */
-  variant?: 'default' | 'gradient' | 'outline';
-  /** 自定义类名 */
+  variant?: 'default' | 'gradient' | 'outline' | 'glass' | 'glass-green';
+  glassVariant?: 1 | 2 | 3 | 4 | 5 | 6;
   className?: string;
-  /** 子元素 */
   children?: React.ReactNode;
 }
 
@@ -37,18 +26,11 @@ export const Card: React.FC<CardProps> = ({
   bordered = false,
   rounded = 'xl',
   padding = 'md',
-  variant = 'default',
+  variant = 'glass',
+  glassVariant,
   className = '',
   children,
 }) => {
-  const roundedStyles = {
-    sm: 'rounded-md',
-    md: 'rounded-lg',
-    lg: 'rounded-xl',
-    xl: 'rounded-2xl',
-    '2xl': 'rounded-3xl',
-  };
-
   const paddingStyles = {
     none: 'p-0',
     sm: 'p-3',
@@ -56,24 +38,32 @@ export const Card: React.FC<CardProps> = ({
     lg: 'p-6',
   };
 
-  const variantStyles = {
-    default: 'bg-white shadow-md',
-    gradient: 'bg-gradient-to-br from-purple-50 to-pink-50 shadow-md',
-    outline: 'bg-transparent border-2 border-gray-200',
+  const getCardClass = () => {
+    const base = 'glass-card';
+    const greenClass = glassVariant ? ` glass-green-${glassVariant}` : '';
+
+    switch (variant) {
+      case 'glass':
+        return `${base}${greenClass}`;
+      case 'glass-green':
+        return `${base} glass-green-${glassVariant || 1}`;
+      case 'gradient':
+        return `${base} glass-green-3`;
+      case 'outline':
+        return `${base} glass-card-subtle`;
+      default:
+        return base;
+    }
   };
 
-  const hoverStyles = hoverable 
-    ? 'hover:shadow-xl hover:-translate-y-1 transition-all duration-300 cursor-pointer' 
-    : '';
-  
+  const hoverStyles = hoverable ? '' : 'hover:!transform-none hover:!shadow-none';
   const clickStyles = onClick ? 'cursor-pointer' : '';
-  const borderStyles = bordered ? 'border border-gray-100' : '';
+  const borderStyles = bordered ? 'border border-white/40' : '';
 
   return (
     <div
       className={`
-        ${roundedStyles[rounded]}
-        ${variantStyles[variant]}
+        ${getCardClass()}
         ${hoverStyles}
         ${clickStyles}
         ${borderStyles}
@@ -87,16 +77,17 @@ export const Card: React.FC<CardProps> = ({
           <img
             src={image}
             alt={title}
-            className="w-full h-full object-cover transition-transform duration-300 hover:scale-110"
+            className="w-full h-full object-cover transition-transform duration-500 hover:scale-110"
           />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent" />
         </div>
       )}
       <div className={paddingStyles[padding]}>
         {title && (
-          <h3 className="mb-1">{title}</h3>
+          <h3 className="mb-1 text-gray-800">{title}</h3>
         )}
         {subtitle && (
-          <p className="text-gray-600 text-sm mb-2">{subtitle}</p>
+          <p className="text-gray-500 text-sm mb-2">{subtitle}</p>
         )}
         {children}
         {actions && (
