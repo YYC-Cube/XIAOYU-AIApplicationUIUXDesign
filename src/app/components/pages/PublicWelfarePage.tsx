@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { PageNavigation } from '../layout/PageNavigation';
 import { Heart, Users, Clock, MapPin, Award, BookOpen } from 'lucide-react';
 
 interface Activity {
@@ -76,26 +77,11 @@ export const PublicWelfarePage: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-red-50 via-pink-50 to-orange-50 pb-20">
-      {/* Header */}
-      <div className="bg-white shadow-sm sticky top-0 z-10">
-        <div className="container mx-auto px-4 py-4">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 bg-gradient-to-br from-red-500 to-pink-500 rounded-xl flex items-center justify-center">
-                <Heart className="w-6 h-6 text-white" fill="white" />
-              </div>
-              <h1 className="text-gray-900">公益活动中心</h1>
-            </div>
-            <button className="text-red-600 text-sm flex items-center gap-1">
-              <Users className="w-4 h-4" />
-              <span>我的参与</span>
-            </button>
-          </div>
-        </div>
-      </div>
+      {/* 导航栏 */}
+      <PageNavigation title="公益活动中心" icon="🌱" />
 
       {/* Tabs */}
-      <div className="bg-white shadow-sm sticky top-[72px] z-10">
+      <div className="bg-white shadow-sm sticky top-[64px] z-10">
         <div className="container mx-auto px-4">
           <div className="flex gap-4">
             <button

@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { PageNavigation } from '../layout/PageNavigation';
 import { Button } from '../foundation/Button';
 import { Card } from '../foundation/Card';
 import { AvatarCustomizer } from '../business/AvatarCustomizer';
@@ -87,13 +88,10 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({ userId }) => {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-blue-50 via-purple-50 to-pink-50 pb-20">
-      <div className="container mx-auto px-4 py-6 max-w-4xl">
-        {/* 页面标题 */}
-        <div className="mb-6 flex items-center gap-2">
-          <span className="text-2xl">⚙️</span>
-          <h1 className="text-gray-900">设置与管理</h1>
-        </div>
+      {/* 导航栏 */}
+      <PageNavigation title="设置与管理" icon="⚙️" />
 
+      <div className="container mx-auto px-4 py-6 max-w-4xl">
         {/* 用户信息卡片 */}
         <div className="mb-6">
           <div className="bg-gradient-to-br from-blue-500 via-purple-500 to-pink-500 rounded-2xl p-6 text-white shadow-lg">

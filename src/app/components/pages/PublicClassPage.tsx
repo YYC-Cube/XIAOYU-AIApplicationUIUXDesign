@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { PageNavigation } from '../layout/PageNavigation';
 import { Book, Users, Clock, Star, Play, Heart, Award, ChevronRight, Filter, Search } from 'lucide-react';
 
 interface Course {
@@ -223,35 +224,30 @@ export const PublicClassPage: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-blue-50 via-purple-50 to-pink-50 pb-20">
-      {/* Header */}
-      <div className="bg-white shadow-sm sticky top-0 z-10">
-        <div className="container mx-auto px-4 py-4">
-          <div className="flex items-center justify-between mb-4">
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 bg-gradient-to-br from-blue-500 to-purple-500 rounded-xl flex items-center justify-center">
-                <Book className="w-6 h-6 text-white" />
-              </div>
-              <h1 className="text-gray-900">公益课堂</h1>
+      {/* 导航栏 */}
+      <PageNavigation title="精品网课" icon="📚" />
+
+      {/* Search Bar */}
+      <div className="bg-white shadow-sm sticky top-[64px] z-10">
+        <div className="container mx-auto px-4 py-3">
+          <div className="flex items-center gap-2">
+            <div className="relative flex-1">
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
+              <input
+                type="text"
+                placeholder="搜索课程..."
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                className="w-full pl-10 pr-4 py-3 bg-gray-50 rounded-xl border-none outline-none focus:ring-2 focus:ring-purple-300 transition-shadow"
+              />
             </div>
             <button 
               onClick={() => setShowFilters(!showFilters)}
-              className="text-purple-600 text-sm flex items-center gap-1"
+              className="px-4 py-3 text-purple-600 bg-purple-50 rounded-xl hover:bg-purple-100 transition-colors flex items-center gap-1"
             >
               <Filter className="w-4 h-4" />
-              <span>筛选</span>
+              <span className="hidden sm:inline">筛选</span>
             </button>
-          </div>
-
-          {/* Search Bar */}
-          <div className="relative">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
-            <input
-              type="text"
-              placeholder="搜索课程..."
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-10 pr-4 py-3 bg-gray-50 rounded-xl border-none outline-none focus:ring-2 focus:ring-purple-300 transition-shadow"
-            />
           </div>
         </div>
       </div>
