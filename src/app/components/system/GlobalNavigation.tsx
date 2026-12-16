@@ -1,46 +1,26 @@
 import React from 'react';
+import { HomeOutlined, BookOutlined, CompassOutlined, UserOutlined } from '@ant-design/icons';
 
-export interface GlobalNavigationProps {
-  currentPage: string;
-  onNavigate: (page: string) => void;
-  className?: string;
-}
-
-export const GlobalNavigation: React.FC<GlobalNavigationProps> = ({
-  currentPage,
-  onNavigate,
-  className = '',
-}) => {
-  const navItems = [
-    { id: 'home', label: '首页', icon: '🏠' },
-    { id: 'video', label: '视频', icon: '📹' },
-    { id: 'task', label: '任务', icon: '📋' },
-    { id: 'create', label: '制作', icon: '🎨' },
-    { id: 'schedule', label: '课表', icon: '📅' },
-    { id: 'growth', label: '成长', icon: '📊' },
-    { id: 'settings', label: '设置', icon: '⚙️' },
+export const GlobalNavigation: React.FC<any> = ({ currentPage, onNavigate }) => {
+  const items = [
+    { key: 'home', icon: <HomeOutlined />, label: '首页' },
+    { key: 'growth', icon: <BookOutlined />, label: '成长' },
+    { key: 'culture', icon: <CompassOutlined />, label: '探索' },
+    { key: 'profile', icon: <UserOutlined />, label: '我的' },
   ];
 
   return (
-    <nav className={`global-navigation fixed bottom-0 left-0 right-0 bg-white border-t shadow-lg z-50 ${className}`}>
-      <div className="container mx-auto px-2">
-        <div className="flex justify-around items-center h-16">
-          {navItems.map((item) => (
-            <button
-              key={item.id}
-              onClick={() => onNavigate(item.id)}
-              className={`flex flex-col items-center gap-1 px-2 py-2 rounded-lg transition-colors min-w-0 flex-1 ${
-                currentPage === item.id 
-                  ? 'text-blue-600' 
-                  : 'text-gray-500 hover:text-gray-700'
-              }`}
-            >
-              <span className="text-xl">{item.icon}</span>
-              <span className="text-xs font-medium whitespace-nowrap">{item.label}</span>
-            </button>
-          ))}
-        </div>
-      </div>
-    </nav>
+    <div className="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 py-2 px-6 flex justify-between items-center z-50">
+      {items.map(item => (
+        <button
+          key={item.key}
+          onClick={() => onNavigate(item.key)}
+          className={`flex flex-col items-center gap-1 ${currentPage === item.key ? 'text-purple-600' : 'text-gray-400'}`}
+        >
+          <span className="text-xl">{item.icon}</span>
+          <span className="text-xs">{item.label}</span>
+        </button>
+      ))}
+    </div>
   );
 };
