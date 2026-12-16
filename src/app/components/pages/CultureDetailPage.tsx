@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { CultureContent, CultureType } from '@/types/culture';
+import type { CultureContent, CultureType } from '@/types/culture';
 import { cultureService } from '@/services/culture/cultureService';
 import { Card } from '../foundation/Card';
 import { Button } from '../foundation/Button';

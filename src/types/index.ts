@@ -216,3 +216,9 @@ export interface CharacterConfig {
 
 // Export growth system types
 export * from './growth-system';
+
+// Export badge system types
+export * from './badge';
+
+// Export culture system types
+export * from './culture';

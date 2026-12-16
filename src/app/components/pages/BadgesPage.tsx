@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Badge, BadgeCategory, BadgeStats } from '@/types/badge';
+import type { Badge, BadgeCategory, BadgeStats } from '@/types/badge';
 import { badgeService } from '@/services/badge/badgeService';
 import { BadgeCard } from '../business/BadgeCard';
 import { Card } from '../foundation/Card';
