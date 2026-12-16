@@ -35,18 +35,14 @@ interface CategoryFilter {
 export const PublicClassPage: React.FC = () => {
   const [activeTab, setActiveTab] = useState<'all' | 'enrolled' | 'favorites'>('all');
   const [searchQuery, setSearchQuery] = useState('');
-  const [showFilters, setShowFilters] = useState(false);
 
   const [categories, setCategories] = useState<CategoryFilter[]>([
-    { id: 'all', label: '全部', icon: '🌟', isActive: true },
-    { id: 'art', label: '艺术创作', icon: '🎨', isActive: false },
-    { id: 'reading', label: '阅读写作', icon: '📚', isActive: false },
-    { id: 'science', label: '科学探索', icon: '🔬', isActive: false },
-    { id: 'music', label: '音乐舞蹈', icon: '🎵', isActive: false },
-    { id: 'nature', label: '自然环保', icon: '🌱', isActive: false },
-    { id: 'culture', label: '传统文化', icon: '🏮', isActive: false },
-    { id: 'coding', label: '编程思维', icon: '💻', isActive: false },
-    { id: 'sports', label: '运动健康', icon: '⚽', isActive: false },
+    { id: 'all', label: '全部课程', icon: '🌟', isActive: true },
+    { id: 'chinese', label: '语文', icon: '📖', isActive: false },
+    { id: 'math', label: '数学', icon: '🔢', isActive: false },
+    { id: 'science', label: '科学', icon: '🔬', isActive: false },
+    { id: 'art', label: '艺术', icon: '🎨', isActive: false },
+    { id: 'quality', label: '素质拓展', icon: '⭐', isActive: false },
   ]);
 
   const [courses] = useState<Course[]>([
