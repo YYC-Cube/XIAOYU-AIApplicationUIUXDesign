@@ -17,6 +17,7 @@ import { SchedulePage } from './components/pages/SchedulePage';
 import { MessageCenterPage } from './components/pages/MessageCenterPage';
 import { AudioBookPage } from './components/pages/AudioBookPage';
 import { PublicWelfarePage } from './components/pages/PublicWelfarePage';
+import { PublicClassPage } from './components/pages/PublicClassPage';
 import { 
   mockUserData, 
   mockGrowthData, 
@@ -299,6 +300,11 @@ function App() {
       {/* Public Welfare Page */}
       {currentPage === 'welfare' && (
         <PublicWelfarePage />
+      )}
+      
+      {/* Public Class Page */}
+      {currentPage === 'public_class' && (
+        <PublicClassPage />
       )}
       
       <GlobalNavigation 

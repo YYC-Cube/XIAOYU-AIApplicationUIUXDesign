@@ -5,9 +5,9 @@
 
 ## 更新内容
 
-### 新增3个完整功能页面
+### 新增4个完整功能页面
 
-根据UI设计图，新增了以下3个页面：
+根据UI设计图，新增了以下4个页面：
 
 #### 1. 消息中心页面 (MessageCenterPage)
 - **路径**: `/src/app/components/pages/MessageCenterPage.tsx`
@@ -61,15 +61,38 @@
   - 历史回顾：紫色/粉色渐变卡片（半透明）
   - 悬浮爱心值：右下角固定位置
 
+#### 4. 公益课堂页面 (PublicClassPage)
+- **路径**: `/src/app/components/pages/PublicClassPage.tsx`
+- **路由**: `public_class`
+- **功能特性**:
+  - 课程分类浏览（全部课程、我的学习、收藏）
+  - 搜索功能（支持课程搜索）
+  - 横向滚动分类筛选（9个课程类别）
+  - 课程卡片展示（标题、描述、教师、学习人数、时长、评分）
+  - 难度级别标识（入门、进阶、高级）
+  - 免费/付费标识
+  - 新课/热门标签
+  - 学习进度追踪（已报名课程）
+  - 热门推荐大卡片
+  - 积分系统显示
+  - 筛选开关按钮
+- **设计元素**:
+  - 主色调：蓝色-紫色-粉色渐变
+  - 课程卡片：根据类别使用不同柔和渐变
+  - 热门推荐：紫色-粉色-橙色渐变背景
+  - 行动按钮：紫色-粉色渐变
+  - 积分徽章：右下角浮动显示
+
 ### 更新的现有文件
 
 #### App.tsx
-- 新增3个页面的导入
-- 添加3个页面的路由渲染逻辑
+- 新增4个页面的导入
+- 添加4个页面的路由渲染逻辑
 - 页面路由：
   - `messages` -> MessageCenterPage
   - `audiobook` -> AudioBookPage
   - `welfare` -> PublicWelfarePage
+  - `public_class` -> PublicClassPage
 
 #### NewHomePage.tsx
 - 更新顶部导航栏按钮
@@ -77,6 +100,7 @@
   - "消息中心" 按钮 -> 跳转到消息中心
   - "公益活动" 按钮 -> 跳转到公益活动中心
   - "有声绘本" 按钮 -> 跳转到有声绘本
+  - "学习进度" 按钮 -> 跳转到学习进度
 - 添加hover效果提升交互体验
 
 ### 技术实现
@@ -200,6 +224,33 @@ interface Activity {
 }
 ```
 
+#### 课程数据 (Course)
+```typescript
+interface Course {
+  id: string;
+  title: string;
+  category: string;
+  categoryIcon: string;
+  categoryColor: string;
+  categoryBg: string;
+  instructor: string;
+  instructorAvatar: string;
+  students: number;
+  duration: string;
+  level: 'beginner' | 'intermediate' | 'advanced';
+  rating: number;
+  isFree: boolean;
+  isNew: boolean;
+  isPopular: boolean;
+  description: string;
+  tags: string[];
+  progress?: number;
+  thumbnail: string;
+  gradientFrom: string;
+  gradientTo: string;
+}
+```
+
 ### 后续扩展建议
 
 1. **消息中心**
@@ -220,7 +271,16 @@ interface Activity {
    - 添加积分兑换系统
    - 添加活动证书生成
 
-4. **通用优化**
+4. **公益课堂**
+   - 添加课程详情页
+   - 集成视频播放器
+   - 添加作业提交系统
+   - 添加学习证书系统
+   - 添加课程讨论区
+   - 添加课程评价系统
+   - 优化推荐算法
+
+5. **通用优化**
    - 集成后端API
    - 添加骨架屏加载
    - 添加错误处理
@@ -260,4 +320,4 @@ interface Activity {
 
 ## 总结
 
-本次更新成功添加了3个完整的功能页面，丰富了应用的功能体系。所有页面均采用现代化的设计理念和最佳实践，为用户提供了优秀的使用体验。页面之间导航流畅，设计风格统一，符合儿童教育应用的定位。
+本次更新成功添加了4个完整的功能页面，丰富了应用的功能体系。所有页面均采用现代化的设计理念和最佳实践，为用户提供了优秀的使用体验。页面之间导航流畅，设计风格统一，符合儿童教育应用的定位。

@@ -44,6 +44,12 @@ export const NewHomePage: React.FC<NewHomePageProps> = ({ onNavigate }) => {
             >
               📚 有声绘本
             </button>
+            <button 
+              className="px-3 py-1.5 bg-purple-50 text-purple-600 rounded-lg text-sm flex items-center gap-1 hover:bg-purple-100 transition-colors"
+              onClick={() => onNavigate('public_class')}
+            >
+              📖 公益课堂
+            </button>
           </div>
         </div>
       </div>
@@ -140,12 +146,12 @@ export const NewHomePage: React.FC<NewHomePageProps> = ({ onNavigate }) => {
               
               <Card 
                 className="text-center cursor-pointer hover:shadow-lg transition-shadow"
-                onClick={() => onNavigate('messages')}
+                onClick={() => onNavigate('public_class')}
               >
-                <div className="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center mx-auto mb-2">
-                  📬
+                <div className="w-12 h-12 bg-purple-100 rounded-xl flex items-center justify-center mx-auto mb-2">
+                  📖
                 </div>
-                <p className="text-sm font-medium text-gray-700">消息中心</p>
+                <p className="text-sm font-medium text-gray-700">公益课堂</p>
               </Card>
               
               <Card 
@@ -161,6 +167,16 @@ export const NewHomePage: React.FC<NewHomePageProps> = ({ onNavigate }) => {
             
             {/* 更多快捷功能 */}
             <div className="grid grid-cols-3 gap-4">
+              <Card 
+                className="text-center cursor-pointer hover:shadow-lg transition-shadow"
+                onClick={() => onNavigate('messages')}
+              >
+                <div className="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center mx-auto mb-2">
+                  📬
+                </div>
+                <p className="text-sm font-medium text-gray-700">消息中心</p>
+              </Card>
+              
               <Card 
                 className="text-center cursor-pointer hover:shadow-lg transition-shadow"
                 onClick={() => onNavigate('create')}
