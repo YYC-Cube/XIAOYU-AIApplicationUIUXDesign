@@ -206,10 +206,11 @@ export const NewHomePage: React.FC<NewHomePageProps> = ({ onNavigate }) => {
               </Card>
               
               <Card 
-                className="text-center cursor-pointer hover:shadow-lg transition-shadow"
-                onClick={() => onNavigate('growth')}
+                hoverable 
+                className="text-center cursor-pointer" 
+                onClick={() => onNavigate('growth_record')}
               >
-                <div className="w-12 h-12 bg-pink-100 rounded-xl flex items-center justify-center mx-auto mb-2">
+                <div className="bg-gradient-to-br from-purple-100 to-pink-100 rounded-lg p-4 mb-2 mx-auto w-16 h-16 flex items-center justify-center">
                   📊
                 </div>
                 <p className="text-sm font-medium text-gray-700">成长记录</p>

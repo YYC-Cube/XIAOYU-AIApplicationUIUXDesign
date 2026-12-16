@@ -18,6 +18,7 @@ import { MessageCenterPage } from './components/pages/MessageCenterPage';
 import { AudioBookPage } from './components/pages/AudioBookPage';
 import { PublicWelfarePage } from './components/pages/PublicWelfarePage';
 import { PublicClassPage } from './components/pages/PublicClassPage';
+import { GrowthRecordPage } from './components/pages/GrowthRecordPage';
 import { characterManager } from '@/services/character';
 import { 
   mockUserData, 
@@ -312,6 +313,11 @@ function App() {
       {/* Public Class Page */}
       {currentPage === 'public_class' && (
         <PublicClassPage />
+      )}
+      
+      {/* Growth Record Page */}
+      {currentPage === 'growth_record' && (
+        <GrowthRecordPage />
       )}
       
       <GlobalNavigation 
