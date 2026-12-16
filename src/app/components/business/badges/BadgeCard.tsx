@@ -2,7 +2,7 @@ import React from 'react';
 import { Badge } from '../../../../types/badge';
 import { Card } from '../../ui/card';
 import { Lock } from 'lucide-react';
-import { cn } from '../../../../lib/utils';
+import { cn } from '../../ui/utils';
 import { ImageWithFallback } from '../../figma/ImageWithFallback';
 
 interface BadgeCardProps {
@@ -52,9 +52,7 @@ export const BadgeCard: React.FC<BadgeCardProps> = ({ badge, isEarned, onClick }
                // I'll use a placeholder or the ImageWithFallback if available, 
                // but ImageWithFallback is for Figma assets usually.
                // I will use a simple img or a placeholder div.
-               <img src={badge.icon} alt={badge.title} className="w-full h-full object-cover" onError={(e) => {
-                 (e.target as HTMLImageElement).src = 'https://placehold.co/100x100?text=Badge';
-               }}/>
+               <ImageWithFallback src={badge.icon} alt={badge.title} className="w-full h-full object-cover" />
              ) : (
                 <span className="text-4xl">{badge.icon}</span> // For emojis in the group, though badge.icon is usually a path in the mock data
              )}

@@ -2,7 +2,7 @@ import React from 'react';
 import { BadgeGroup } from '../../../../types/badge';
 import { Card, CardContent, CardHeader, CardTitle } from '../../ui/card';
 import { Progress } from '../../ui/progress';
-import { cn } from '../../../../lib/utils';
+import { cn } from '../../ui/utils';
 import { Trophy } from 'lucide-react';
 
 interface BadgeSeriesCardProps {

@@ -1,8 +1,8 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { 
   Badge, BadgeSeries, BadgeCategory, BadgeRarity, BadgeLevel, BadgeGroup 
-} from '../../../../types/badge';
-import { badgeService } from '../../../../services/badge/badgeService';
+} from '../../../types/badge';
+import { badgeService } from '../../../services/badge/badgeService';
 import { BadgeCard } from '../business/badges/BadgeCard';
 import { BadgeSeriesCard } from '../business/badges/BadgeSeriesCard';
 import { Input } from '../ui/input';
