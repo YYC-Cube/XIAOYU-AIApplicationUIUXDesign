@@ -17,6 +17,8 @@ interface GrowthSystemPageProps {
   onBack?: () => void;
 }
 
+import { PageNavigation } from '../layout/PageNavigation';
+
 export const GrowthSystemPage: React.FC<GrowthSystemPageProps> = ({ onBack }) => {
   const [currentAge, setCurrentAge] = useState(8); // 默认8岁
   const [activeView, setActiveView] = useState<'overview' | 'dimensions' | 'milestones' | 'ai-analysis'>('overview');
@@ -41,26 +43,19 @@ export const GrowthSystemPage: React.FC<GrowthSystemPageProps> = ({ onBack }) =>
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-blue-50 via-purple-50 to-pink-50">
-      {/* Header */}
-      <div className="bg-white shadow-sm sticky top-0 z-10">
+      <PageNavigation 
+        title={SYSTEM_CONFIG.systemName} 
+        icon="🌟" 
+        onBackClick={onBack}
+        showHomeButton={false}
+      />
+
+      {/* Header Controls */}
+      <div className="bg-white shadow-sm sticky top-[72px] z-10">
         <div className="container mx-auto px-4 py-4 max-w-6xl">
           <div className="flex items-center justify-between mb-4">
-            {onBack && (
-              <button
-                onClick={onBack}
-                className="px-4 py-2 bg-gray-100 text-gray-700 rounded-lg hover:bg-gray-200 transition-colors"
-              >
-                ← 返回
-              </button>
-            )}
-            <div className="flex-1 mx-4">
-              <div className="flex items-center gap-3">
-                <Icon icon="🌟" size="lg" variant="primary" background="soft" circle />
-                <div>
-                  <h1 className="text-gray-900">{SYSTEM_CONFIG.systemName}</h1>
-                  <p className="text-gray-500 text-sm">{SYSTEM_CONFIG.coreElements.character}</p>
-                </div>
-              </div>
+            <div className="flex-1">
+               <p className="text-gray-500 text-sm">{SYSTEM_CONFIG.coreElements.character}</p>
             </div>
             <Badge variant="primary" size="md">
               v{SYSTEM_CONFIG.systemVersion}

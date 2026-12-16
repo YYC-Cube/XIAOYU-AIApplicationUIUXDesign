@@ -60,15 +60,14 @@ export const PageNavigation: React.FC<PageNavigationProps> = ({
             <button
               onClick={handleBackClick}
               disabled={!canGoBack && !onBackClick}
-              className={`flex items-center gap-2 px-4 py-2 rounded-lg transition-all ${
+              className={`flex items-center justify-center w-10 h-10 rounded-full transition-all duration-300 ${
                 canGoBack || onBackClick
-                  ? 'bg-gray-100 text-gray-700 hover:bg-gray-200 active:scale-95'
-                  : 'bg-gray-50 text-gray-400 cursor-not-allowed'
+                  ? 'bg-gradient-to-br from-purple-100 to-blue-100 text-purple-600 hover:from-purple-200 hover:to-blue-200 hover:scale-110 active:scale-95 shadow-sm'
+                  : 'bg-gray-50 text-gray-300 cursor-not-allowed'
               }`}
               aria-label="返回上一页"
             >
-              <ArrowLeft className="w-4 h-4" />
-              <span className="hidden sm:inline">返回</span>
+              <ArrowLeft className="w-6 h-6 stroke-2" />
             </button>
           )}
 
@@ -79,7 +78,7 @@ export const PageNavigation: React.FC<PageNavigationProps> = ({
                 {icon}
               </span>
             )}
-            <h1 className="text-base sm:text-lg md:text-xl text-gray-900 font-semibold truncate">
+            <h1 className="text-base sm:text-lg md:text-xl text-gray-900 font-bold truncate">
               {title}
             </h1>
           </div>
@@ -88,11 +87,10 @@ export const PageNavigation: React.FC<PageNavigationProps> = ({
           {showHomeButton && (
             <button
               onClick={handleHomeClick}
-              className="flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-purple-500 to-pink-500 text-white rounded-lg hover:shadow-lg active:scale-95 transition-all"
+              className="flex items-center justify-center w-10 h-10 rounded-full bg-gradient-to-br from-purple-500 to-pink-500 text-white hover:shadow-lg hover:scale-110 active:scale-95 transition-all duration-300"
               aria-label="返回主页"
             >
-              <Home className="w-4 h-4" />
-              <span className="hidden sm:inline">主页</span>
+              <Home className="w-5 h-5 stroke-2" />
             </button>
           )}
         </div>

@@ -41,6 +41,8 @@ interface GrowthRecordDisplay {
   tags: string[];
 }
 
+import { PageNavigation } from '../layout/PageNavigation';
+
 export const GrowthRecordPage: React.FC<{ onBack?: () => void }> = ({ onBack }) => {
   const [activeTab, setActiveTab] = useState<string>('all');
   const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
@@ -129,22 +131,18 @@ export const GrowthRecordPage: React.FC<{ onBack?: () => void }> = ({ onBack }) 
 
   return (
     <div className="min-h-screen bg-gray-50 pb-20">
-      {/* Header */}
-      <div className="bg-white shadow-sm sticky top-0 z-10">
+      <PageNavigation 
+        title="成长记录" 
+        icon="📝" 
+        onBackClick={onBack}
+        showHomeButton={false}
+      />
+      
+      {/* Header Controls */}
+      <div className="bg-white shadow-sm sticky top-[72px] z-10">
         <div className="container mx-auto px-4 py-4 max-w-6xl">
-          <div className="flex items-center gap-3 mb-4">
-            {onBack && (
-              <button 
-                onClick={onBack}
-                className="px-4 py-2 bg-gray-100 text-gray-700 rounded-lg hover:bg-gray-200 transition-colors"
-              >
-                返回
-              </button>
-            )}
-            <div className="flex-1">
-              <h1 className="text-gray-900 mb-1 text-xl font-bold">成长记录</h1>
-              <p className="text-gray-500 text-sm">记录{characterName}每一个成长的精彩瞬间</p>
-            </div>
+          <div className="flex items-center justify-between mb-4">
+            <p className="text-gray-500 text-sm">记录{characterName}每一个成长的精彩瞬间</p>
             <button 
               onClick={() => setViewMode(viewMode === 'grid' ? 'list' : 'grid')}
               className="p-2 text-gray-600 hover:bg-gray-100 rounded-lg transition-colors"
