@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { NavigationProvider, useNavigation } from '../contexts/NavigationContext';
+import { NavigationProvider, useNavigation } from './contexts/NavigationContext';
 import { Header } from './components/layout/Header';
 import { WelcomeSection } from './components/layout/WelcomeSection';
 import { SectionTitle } from './components/layout/SectionTitle';
