@@ -23,6 +23,7 @@ import { GrowthRecordPage } from './components/pages/GrowthRecordPage';
 import { GrowthSystemPage } from './components/pages/GrowthSystemPage';
 import { BadgesPage } from './components/pages/BadgesPage';
 import { CultureDetailPage } from './components/pages/CultureDetailPage';
+import { CharacterSystemPage } from './components/pages/CharacterSystemPage';
 import { characterManager } from '@/services/character';
 import { 
   mockUserData, 
@@ -301,7 +302,7 @@ function App() {
 
         {/* Settings Page */}
         {currentPage === 'settings' && (
-          <SettingsPage userId={mockUserData.id} />
+          <SettingsPage userId={mockUserData.id} onNavigate={handleNavigate} />
         )}
         
         {/* Message Center Page */}
@@ -342,6 +343,11 @@ function App() {
         {/* 文化详情页面 */}
         {currentPage === 'culture_detail' && (
           <CultureDetailPage cultureId={selectedCultureId} />
+        )}
+
+        {/* 角色信息管理页面 */}
+        {currentPage === 'character_system' && (
+          <CharacterSystemPage />
         )}
         
         {/* 全局底部导航栏 - 除首页外所有页面显示 */}

@@ -7,6 +7,7 @@
  */
 
 export { CharacterManager, characterManager } from './CharacterManager';
+export { CharacterInfoValidator, characterValidator } from './CharacterInfoValidator';
 export type { CharacterConfig, Child, ThemeConfig, ExpressionConfig } from '@/types';
 
 /**

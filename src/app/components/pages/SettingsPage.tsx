@@ -10,9 +10,10 @@ import { characterManager } from '@/services/character';
 
 export interface SettingsPageProps {
   userId: string;
+  onNavigate?: (page: string) => void;
 }
 
-export const SettingsPage: React.FC<SettingsPageProps> = ({ userId }) => {
+export const SettingsPage: React.FC<SettingsPageProps> = ({ userId, onNavigate }) => {
   const { userInfo, loading, updatePreferences, updateAvatar } = useUserProfile(userId);
   const [showAvatarCustomizer, setShowAvatarCustomizer] = useState(false);
   
@@ -341,6 +342,22 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({ userId }) => {
                   </button>
                 ))}
               </div>
+            </Card>
+
+            {/* 系统管理 */}
+            <Card>
+                <h4 className="mb-4 flex items-center gap-2">
+                    <span>🛠️</span>
+                    <span>系统管理</span>
+                </h4>
+                <Button 
+                    variant="outline" 
+                    className="w-full justify-between"
+                    onClick={() => onNavigate?.('character_system')}
+                >
+                    <span>角色信息管理</span>
+                    <span>→</span>
+                </Button>
             </Card>
           </div>
         </details>
