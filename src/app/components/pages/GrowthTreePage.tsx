@@ -1,7 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import {
   Row, Col, Card, Tree, Timeline, Progress, Statistic, 
-  Button, Input, Select, Tag, Space, Modal, message
+  Button, Input, Select, Tag, Space, Modal, message,
+  ConfigProvider, theme as antdTheme
 } from 'antd';
 import {
   HeartOutlined, TrophyOutlined, BookOutlined,
@@ -12,6 +13,7 @@ import {
 import { growthService } from '../../../services/growth/growthService';
 import GrowthRecordForm from '../business/GrowthRecordForm';
 import AIGrowthInsights from '../business/AIGrowthInsights';
+import { useTheme } from '../../contexts/ThemeContext';
 
 import './GrowthTreePage.css';
 
@@ -19,6 +21,7 @@ const { Search } = Input;
 const { Option } = Select;
 
 const GrowthTreePage: React.FC<{ onNavigate?: (page: string, data?: Record<string, unknown>) => void }> = ({ onNavigate }) => {
+  const { isDark, theme: currentTheme } = useTheme();
   const navigate = (path: string) => {
      // Map path to page key for App.tsx
      if (path.startsWith('/growth/record/')) {
@@ -316,6 +319,14 @@ const GrowthTreePage: React.FC<{ onNavigate?: (page: string, data?: Record<strin
   }
 
   return (
+    <ConfigProvider
+      theme={{
+        algorithm: isDark ? antdTheme.darkAlgorithm : antdTheme.defaultAlgorithm,
+        token: {
+          colorPrimary: currentTheme === 'cyberpunk' ? '#00f0ff' : currentTheme === 'aurora' ? '#00ff87' : '#10b981',
+        },
+      }}
+    >
     <div className="growth-tree-page">
       {/* 页面头部 */}
       <div className="page-header">
@@ -508,6 +519,7 @@ const GrowthTreePage: React.FC<{ onNavigate?: (page: string, data?: Record<strin
         />
       </Modal>
     </div>
+    </ConfigProvider>
   );
 };
 

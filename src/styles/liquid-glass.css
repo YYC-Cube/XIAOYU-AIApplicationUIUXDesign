@@ -399,6 +399,143 @@
   border-radius: 999px;
 }
 
+/* ---------- Micro-Interaction: Ripple Click ---------- */
+
+@keyframes glassRipple {
+  0% {
+    transform: translate(-50%, -50%) scale(0);
+    opacity: 0.6;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(4);
+    opacity: 0;
+  }
+}
+
+@keyframes glassRefractShift {
+  0%, 100% {
+    backdrop-filter: blur(20px) saturate(180%) hue-rotate(0deg);
+    -webkit-backdrop-filter: blur(20px) saturate(180%) hue-rotate(0deg);
+  }
+  50% {
+    backdrop-filter: blur(25px) saturate(200%) hue-rotate(8deg);
+    -webkit-backdrop-filter: blur(25px) saturate(200%) hue-rotate(8deg);
+  }
+}
+
+@keyframes glassBubbleFloat {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+    box-shadow:
+      0 8px 32px rgba(16, 185, 129, 0.08),
+      inset 0 1px 0 rgba(255, 255, 255, 0.6);
+  }
+  50% {
+    transform: translateY(-4px) scale(1.005);
+    box-shadow:
+      0 16px 48px rgba(16, 185, 129, 0.12),
+      inset 0 2px 0 rgba(255, 255, 255, 0.7),
+      0 0 40px rgba(16, 185, 129, 0.06);
+  }
+}
+
+@keyframes glassBounceIn {
+  0% { opacity: 0; transform: translateY(20px) scale(0.97); }
+  50% { opacity: 1; transform: translateY(-4px) scale(1.01); }
+  75% { transform: translateY(2px) scale(0.998); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes glassHighlightSweep {
+  0% { left: -120%; }
+  100% { left: 120%; }
+}
+
+/* Ripple effect - requires JS to add .glass-ripple-active + position the ripple */
+.glass-ripple {
+  position: relative;
+  overflow: hidden;
+}
+
+.glass-ripple .ripple-circle {
+  position: absolute;
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(16, 185, 129, 0.35), rgba(52, 211, 153, 0.15), transparent 70%);
+  pointer-events: none;
+  animation: glassRipple 0.6s ease-out forwards;
+}
+
+/* Frosted refraction float on hover */
+.glass-refract-hover {
+  transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.glass-refract-hover:hover {
+  animation: glassRefractShift 3s ease-in-out infinite;
+  transform: translateY(-6px) scale(1.02);
+  box-shadow:
+    0 20px 60px rgba(16, 185, 129, 0.15),
+    0 8px 24px rgba(16, 185, 129, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8),
+    0 0 0 1px rgba(16, 185, 129, 0.15);
+  border-color: rgba(16, 185, 129, 0.35);
+}
+
+/* Bubble float idle animation */
+.glass-bubble-float {
+  animation: glassBubbleFloat 5s ease-in-out infinite;
+}
+
+/* Bounce entrance */
+.glass-bounce-in {
+  animation: glassBounceIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+/* Highlight sweep on hover */
+.glass-highlight-hover {
+  position: relative;
+  overflow: hidden;
+}
+
+.glass-highlight-hover::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.4),
+    rgba(255, 255, 255, 0.1),
+    transparent
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+.glass-highlight-hover:hover::after {
+  animation: glassHighlightSweep 0.8s ease-in-out 1;
+}
+
+/* Staggered child entrance */
+.glass-stagger > * {
+  opacity: 0;
+  animation: glassBounceIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+.glass-stagger > *:nth-child(1) { animation-delay: 0.05s; }
+.glass-stagger > *:nth-child(2) { animation-delay: 0.1s; }
+.glass-stagger > *:nth-child(3) { animation-delay: 0.15s; }
+.glass-stagger > *:nth-child(4) { animation-delay: 0.2s; }
+.glass-stagger > *:nth-child(5) { animation-delay: 0.25s; }
+.glass-stagger > *:nth-child(6) { animation-delay: 0.3s; }
+.glass-stagger > *:nth-child(7) { animation-delay: 0.35s; }
+.glass-stagger > *:nth-child(8) { animation-delay: 0.4s; }
+
 /* Scrollbar styling */
 .glass-scroll::-webkit-scrollbar {
   width: 4px;

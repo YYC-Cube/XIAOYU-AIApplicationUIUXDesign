@@ -13,8 +13,13 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, Di
 import { Search, Share2, Lock, Trophy } from 'lucide-react';
 import { ImageWithFallback } from '../figma/ImageWithFallback';
 import { ScrollArea } from '../ui/scroll-area';
+import { useTheme } from '../../contexts/ThemeContext';
+import { PageNavigation } from '../layout/PageNavigation';
 
 export const BadgesPage: React.FC = () => {
+  const { theme, isDark } = useTheme();
+  const isCyber = theme === 'cyberpunk';
+  const isAurora = theme === 'aurora';
   const [loading, setLoading] = useState(true);
   const [allBadges, setAllBadges] = useState<Badge[]>([]);
   const [earnedBadges, setEarnedBadges] = useState<Badge[]>([]);
@@ -92,33 +97,35 @@ export const BadgesPage: React.FC = () => {
   };
 
   return (
+    <div className="min-h-screen pb-20">
+      <PageNavigation title="勋章殿堂" icon="🏆" />
     <div className="container mx-auto px-4 py-8 max-w-7xl">
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-8 gap-4">
         <div>
-          <h1 className="text-3xl font-bold mb-2 flex items-center gap-2">
+          <h1 className={`flex items-center gap-2 ${isDark ? 'text-white/90' : ''}`} style={{ fontSize: '1.875rem', fontWeight: 700 }}>
             <Trophy className="text-yellow-500" />
             勋章殿堂
           </h1>
-          <p className="text-muted-foreground">
+          <p className={isDark ? 'text-white/50' : 'text-muted-foreground'}>
             记录你的成长足迹，探索每一个精彩瞬间
           </p>
         </div>
         
         {stats && (
-          <div className="flex gap-4 bg-slate-50 p-3 rounded-lg border">
+          <div className={`flex gap-4 p-3 rounded-lg border ${isDark ? 'bg-white/5 border-white/10' : 'bg-slate-50 border-slate-200'}`}>
             <div className="text-center px-2">
-              <div className="text-2xl font-bold text-primary">{stats.earned}</div>
-              <div className="text-xs text-muted-foreground">已获勋章</div>
+              <div className={`font-bold ${isCyber ? 'text-cyan-400' : isAurora ? 'text-emerald-400' : 'text-primary'}`} style={{ fontSize: '1.5rem' }}>{stats.earned}</div>
+              <div className={`text-xs ${isDark ? 'text-white/50' : 'text-muted-foreground'}`}>已获勋章</div>
             </div>
-            <div className="w-px bg-slate-200" />
+            <div className={`w-px ${isDark ? 'bg-white/10' : 'bg-slate-200'}`} />
             <div className="text-center px-2">
-              <div className="text-2xl font-bold text-primary">{stats.total}</div>
-              <div className="text-xs text-muted-foreground">总勋章数</div>
+              <div className={`font-bold ${isCyber ? 'text-cyan-400' : isAurora ? 'text-emerald-400' : 'text-primary'}`} style={{ fontSize: '1.5rem' }}>{stats.total}</div>
+              <div className={`text-xs ${isDark ? 'text-white/50' : 'text-muted-foreground'}`}>总勋章数</div>
             </div>
-            <div className="w-px bg-slate-200" />
+            <div className={`w-px ${isDark ? 'bg-white/10' : 'bg-slate-200'}`} />
             <div className="text-center px-2">
-              <div className="text-2xl font-bold text-yellow-500">{stats.totalPoints}</div>
-              <div className="text-xs text-muted-foreground">成就点数</div>
+              <div className="text-yellow-500 font-bold" style={{ fontSize: '1.5rem' }}>{stats.totalPoints}</div>
+              <div className={`text-xs ${isDark ? 'text-white/50' : 'text-muted-foreground'}`}>成就点数</div>
             </div>
           </div>
         )}
@@ -197,7 +204,7 @@ export const BadgesPage: React.FC = () => {
               ))}
             </div>
           ) : (
-            <div className="text-center py-20 text-muted-foreground">
+            <div className={`text-center py-20 ${isDark ? 'text-white/40' : 'text-muted-foreground'}`}>
               没有找到匹配的勋章
             </div>
           )}
@@ -227,34 +234,34 @@ export const BadgesPage: React.FC = () => {
               
               <div className="space-y-4 py-4">
                 <div className="grid grid-cols-2 gap-4 text-sm">
-                  <div className="bg-slate-50 p-3 rounded border">
-                    <span className="text-muted-foreground block mb-1">等级</span>
-                    <span className="font-medium capitalize">{selectedBadge.level}</span>
+                  <div className={`p-3 rounded border ${isDark ? 'bg-white/5 border-white/10' : 'bg-slate-50'}`}>
+                    <span className={`block mb-1 ${isDark ? 'text-white/50' : 'text-muted-foreground'}`}>等级</span>
+                    <span className={`capitalize ${isDark ? 'text-white/80' : ''}`} style={{ fontWeight: 500 }}>{selectedBadge.level}</span>
                   </div>
-                  <div className="bg-slate-50 p-3 rounded border">
-                    <span className="text-muted-foreground block mb-1">稀有度</span>
-                    <span className="font-medium capitalize">{selectedBadge.rarity}</span>
+                  <div className={`p-3 rounded border ${isDark ? 'bg-white/5 border-white/10' : 'bg-slate-50'}`}>
+                    <span className={`block mb-1 ${isDark ? 'text-white/50' : 'text-muted-foreground'}`}>稀有度</span>
+                    <span className={`capitalize ${isDark ? 'text-white/80' : ''}`} style={{ fontWeight: 500 }}>{selectedBadge.rarity}</span>
                   </div>
-                  <div className="bg-slate-50 p-3 rounded border">
-                    <span className="text-muted-foreground block mb-1">点数</span>
-                    <span className="font-medium">{selectedBadge.metadata.points}</span>
+                  <div className={`p-3 rounded border ${isDark ? 'bg-white/5 border-white/10' : 'bg-slate-50'}`}>
+                    <span className={`block mb-1 ${isDark ? 'text-white/50' : 'text-muted-foreground'}`}>点数</span>
+                    <span className={isDark ? 'text-white/80' : ''} style={{ fontWeight: 500 }}>{selectedBadge.metadata.points}</span>
                   </div>
-                   <div className="bg-slate-50 p-3 rounded border">
-                    <span className="text-muted-foreground block mb-1">状态</span>
-                    <span className={`font-medium ${isBadgeEarned(selectedBadge.id) ? 'text-green-600' : 'text-slate-500'}`}>
+                   <div className={`p-3 rounded border ${isDark ? 'bg-white/5 border-white/10' : 'bg-slate-50'}`}>
+                    <span className={`block mb-1 ${isDark ? 'text-white/50' : 'text-muted-foreground'}`}>状态</span>
+                    <span className={`${isBadgeEarned(selectedBadge.id) ? 'text-green-500' : (isDark ? 'text-white/40' : 'text-slate-500')}`} style={{ fontWeight: 500 }}>
                       {isBadgeEarned(selectedBadge.id) ? '已获得' : '未解锁'}
                     </span>
                   </div>
                 </div>
 
                 {!isBadgeEarned(selectedBadge.id) && (
-                  <div className="bg-slate-50 p-4 rounded border">
-                    <h4 className="text-sm font-semibold mb-2 flex items-center gap-2">
+                  <div className={`p-4 rounded border ${isDark ? 'bg-white/5 border-white/10' : 'bg-slate-50'}`}>
+                    <h4 className={`text-sm mb-2 flex items-center gap-2 ${isDark ? 'text-white/80' : ''}`} style={{ fontWeight: 600 }}>
                       <Lock className="w-4 h-4" /> 解锁条件
                     </h4>
                     <ul className="text-sm space-y-2">
                       {selectedBadge.unlockConditions.map((condition, index) => (
-                        <li key={index} className="flex items-start gap-2 text-muted-foreground">
+                        <li key={index} className={`flex items-start gap-2 ${isDark ? 'text-white/50' : 'text-muted-foreground'}`}>
                           <span className="mt-1">•</span>
                           <span>{condition.description}</span>
                         </li>
@@ -279,6 +286,7 @@ export const BadgesPage: React.FC = () => {
           )}
         </DialogContent>
       </Dialog>
+    </div>
     </div>
   );
 };

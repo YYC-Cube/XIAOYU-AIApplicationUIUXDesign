@@ -176,6 +176,136 @@
   50% { opacity: 0; }
 }
 
+/* ---------- Micro-Interaction: Glitch Hover ---------- */
+
+@keyframes cyberGlitchSlice {
+  0%, 100% { clip-path: inset(0 0 0 0); transform: translate(0); }
+  10% { clip-path: inset(30% 0 50% 0); transform: translate(-3px, 0); }
+  20% { clip-path: inset(60% 0 20% 0); transform: translate(3px, 0); }
+  30% { clip-path: inset(10% 0 70% 0); transform: translate(-2px, 0); }
+  40% { clip-path: inset(80% 0 5% 0); transform: translate(2px, 0); }
+  50% { clip-path: inset(0 0 0 0); transform: translate(0); }
+}
+
+@keyframes cyberScanSwipe {
+  0% { top: -10%; }
+  100% { top: 110%; }
+}
+
+@keyframes cyberNeonBorderTrail {
+  0% { background-position: 0% 0%; }
+  100% { background-position: 200% 200%; }
+}
+
+@keyframes cyberFlickerIn {
+  0% { opacity: 0; transform: translateY(12px) scaleY(0.95); }
+  30% { opacity: 0.6; transform: translateY(-2px) scaleY(1.01); }
+  50% { opacity: 0.3; transform: translateY(4px) scaleY(0.99); }
+  70% { opacity: 0.8; transform: translateY(-1px) scaleY(1); }
+  100% { opacity: 1; transform: translateY(0) scaleY(1); }
+}
+
+/* Glitch hover on cards - apply .cyber-glitch-hover */
+.cyber-glitch-hover {
+  position: relative;
+}
+
+.cyber-glitch-hover::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    0deg,
+    transparent 45%,
+    rgba(0, 240, 255, 0.08) 48%,
+    rgba(255, 0, 255, 0.06) 50%,
+    transparent 55%
+  );
+  opacity: 0;
+  transition: opacity 0.2s;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.cyber-glitch-hover:hover::after {
+  opacity: 1;
+  animation: cyberGlitchSlice 0.4s steps(2) 1;
+}
+
+/* Scanline sweep on hover */
+.cyber-scan-hover {
+  position: relative;
+  overflow: hidden;
+}
+
+.cyber-scan-hover .cyber-scanline {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 4px;
+  top: -10%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(0, 240, 255, 0.6) 30%,
+    rgba(255, 0, 255, 0.3) 50%,
+    rgba(0, 240, 255, 0.6) 70%,
+    transparent 100%
+  );
+  opacity: 0;
+  pointer-events: none;
+  z-index: 3;
+  filter: blur(1px);
+}
+
+.cyber-scan-hover:hover .cyber-scanline {
+  opacity: 1;
+  animation: cyberScanSwipe 0.8s ease-in-out 1;
+}
+
+/* Neon border pulse on hover */
+.cyber-neon-pulse-hover {
+  transition: all 0.3s ease;
+}
+
+.cyber-neon-pulse-hover:hover {
+  animation: neonBorderPulse 1.5s ease-in-out infinite;
+  border-color: rgba(0, 240, 255, 0.6);
+}
+
+/* Neon animated border trail */
+.cyber-border-trail {
+  position: relative;
+}
+
+.cyber-border-trail::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  background: linear-gradient(
+    135deg,
+    var(--cyber-cyan),
+    var(--cyber-magenta),
+    var(--cyber-cyan),
+    var(--cyber-magenta)
+  );
+  background-size: 200% 200%;
+  border-radius: inherit;
+  z-index: -1;
+  opacity: 0;
+  transition: opacity 0.3s;
+  animation: cyberNeonBorderTrail 3s linear infinite;
+}
+
+.cyber-border-trail:hover::before {
+  opacity: 1;
+}
+
+/* Flicker-in entrance animation */
+.cyber-flicker-in {
+  animation: cyberFlickerIn 0.6s ease-out forwards;
+}
+
 /* ---------- Cyberpunk Background ---------- */
 
 .cyber-bg {

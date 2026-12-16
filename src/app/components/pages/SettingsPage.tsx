@@ -7,6 +7,7 @@ import { useUserProfile } from '../../../hooks/useUserProfile';
 import { UserInformation } from '../../../services/userProfile/userInformationManager';
 import { GlobalAvatar } from '../../../services/avatar/avatarSystem';
 import { characterManager } from '../../../services/character';
+import { useTheme } from '../../contexts/ThemeContext';
 
 export interface SettingsPageProps {
   userId: string;
@@ -14,6 +15,9 @@ export interface SettingsPageProps {
 }
 
 export const SettingsPage: React.FC<SettingsPageProps> = ({ userId, onNavigate }) => {
+  const { theme, isDark } = useTheme();
+  const isCyber = theme === 'cyberpunk';
+  const isAurora = theme === 'aurora';
   const { userInfo, loading, updatePreferences, updateAvatar } = useUserProfile(userId);
   const [showAvatarCustomizer, setShowAvatarCustomizer] = useState(false);
   
@@ -87,6 +91,13 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({ userId, onNavigate }
     );
   }
 
+  // --- theme helpers ---
+  const sectionBg = isDark ? 'bg-white/5 border border-white/10' : 'bg-white shadow-md';
+  const sectionTitle = isDark ? 'text-white/90' : 'text-gray-900';
+  const sectionSub = isDark ? 'text-white/50' : 'text-gray-500';
+  const itemHover = isDark ? 'hover:bg-white/5' : 'hover:bg-gray-50';
+  const divider = isDark ? 'border-white/10' : 'border-gray-100';
+
   return (
     <div className="min-h-screen pb-20">
       {/* 导航栏 */}
@@ -120,33 +131,33 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({ userId, onNavigate }
         <div className="mb-6">
           <div className="flex items-center gap-2 mb-3">
             <span className="text-blue-600">👤</span>
-            <h3 className="text-gray-900">账户与安全</h3>
+            <h3 className={sectionTitle}>账户与安全</h3>
           </div>
           
-          <div className="bg-white rounded-2xl shadow-md overflow-hidden">
+          <div className={`rounded-2xl overflow-hidden ${sectionBg}`}>
             {/* 修改资料/昵称 */}
-            <button className="w-full flex items-center justify-between p-4 hover:bg-gray-50 transition-colors border-b border-gray-100">
+            <button className={`w-full flex items-center justify-between p-4 ${itemHover} transition-colors border-b ${divider}`}>
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center">
+                <div className={`w-10 h-10 ${isDark ? 'bg-blue-500/20' : 'bg-blue-100'} rounded-full flex items-center justify-center`}>
                   <span className="text-blue-600">✏️</span>
                 </div>
                 <div className="text-left">
-                  <p className="font-medium text-gray-900">修改资料/昵称</p>
-                  <p className="text-gray-500 text-sm">请先登录</p>
+                  <p className={`${sectionTitle}`} style={{ fontWeight: 500 }}>修改资料/昵称</p>
+                  <p className={`text-sm ${sectionSub}`}>请先登录</p>
                 </div>
               </div>
-              <span className="text-gray-400">›</span>
+              <span className={isDark ? 'text-white/30' : 'text-gray-400'}>›</span>
             </button>
 
             {/* 家长锁模式 */}
             <div className="flex items-center justify-between p-4">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 bg-green-100 rounded-full flex items-center justify-center">
+                <div className={`w-10 h-10 ${isDark ? 'bg-green-500/20' : 'bg-green-100'} rounded-full flex items-center justify-center`}>
                   <span className="text-green-600">🔒</span>
                 </div>
                 <div>
-                  <p className="font-medium text-gray-900">家长锁模式</p>
-                  <p className="text-gray-500 text-sm">用于家长解锁或定时解锁</p>
+                  <p className={sectionTitle} style={{ fontWeight: 500 }}>家长锁模式</p>
+                  <p className={`text-sm ${sectionSub}`}>用于家长解锁或定时解锁</p>
                 </div>
               </div>
               <button className="px-4 py-1.5 bg-green-500 text-white rounded-full text-sm font-medium hover:bg-green-600 transition-colors">
@@ -160,19 +171,19 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({ userId, onNavigate }
         <div className="mb-6">
           <div className="flex items-center gap-2 mb-3">
             <span className="text-purple-600">📚</span>
-            <h3 className="text-gray-900">学习偏好</h3>
+            <h3 className={sectionTitle}>学习偏好</h3>
           </div>
           
-          <div className="bg-white rounded-2xl shadow-md overflow-hidden">
+          <div className={`rounded-2xl overflow-hidden ${sectionBg}`}>
             {/* 护眼模式 */}
-            <div className="flex items-center justify-between p-4 border-b border-gray-100">
+            <div className={`flex items-center justify-between p-4 border-b ${divider}`}>
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 bg-purple-100 rounded-full flex items-center justify-center">
+                <div className={`w-10 h-10 ${isDark ? 'bg-purple-500/20' : 'bg-purple-100'} rounded-full flex items-center justify-center`}>
                   <span className="text-purple-600">👁️</span>
                 </div>
                 <div>
-                  <p className="font-medium text-gray-900">护眼模式</p>
-                  <p className="text-gray-500 text-sm">开启后背景将变暗为墨绿色</p>
+                  <p className={sectionTitle} style={{ fontWeight: 500 }}>护眼模式</p>
+                  <p className={`text-sm ${sectionSub}`}>开启后背景将变暗为墨绿色</p>
                 </div>
               </div>
               <button
@@ -196,12 +207,12 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({ userId, onNavigate }
             {/* 学习进度提醒 */}
             <div className="flex items-center justify-between p-4">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 bg-pink-100 rounded-full flex items-center justify-center">
+                <div className={`w-10 h-10 ${isDark ? 'bg-pink-500/20' : 'bg-pink-100'} rounded-full flex items-center justify-center`}>
                   <span className="text-pink-600">🔔</span>
                 </div>
                 <div>
-                  <p className="font-medium text-gray-900">学习进度提醒</p>
-                  <p className="text-gray-500 text-sm">每天发送一次进度提醒</p>
+                  <p className={sectionTitle} style={{ fontWeight: 500 }}>学习进度提醒</p>
+                  <p className={`text-sm ${sectionSub}`}>每天发送一次进度提醒</p>
                 </div>
               </div>
               <button
@@ -217,35 +228,35 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({ userId, onNavigate }
         <div className="mb-6">
           <div className="flex items-center gap-2 mb-3">
             <span className="text-orange-600">🎯</span>
-            <h3 className="text-gray-900">家长与帮助</h3>
+            <h3 className={sectionTitle}>家长与帮助</h3>
           </div>
           
-          <div className="bg-white rounded-2xl shadow-md overflow-hidden">
-            <div className="grid grid-cols-2 divide-x divide-gray-100">
+          <div className={`rounded-2xl overflow-hidden ${sectionBg}`}>
+            <div className={`grid grid-cols-2 divide-x ${isDark ? 'divide-white/10' : 'divide-gray-100'}`}>
               {/* 常见问题 */}
-              <button className="p-6 hover:bg-gray-50 transition-colors text-center">
-                <div className="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-3">
+              <button className={`p-6 ${itemHover} transition-colors text-center`}>
+                <div className={`w-12 h-12 ${isDark ? 'bg-green-500/20' : 'bg-green-100'} rounded-full flex items-center justify-center mx-auto mb-3`}>
                   <span className="text-2xl">💬</span>
                 </div>
-                <p className="font-medium text-gray-900">常见问题 (FAQ)</p>
+                <p className={sectionTitle} style={{ fontWeight: 500 }}>常见问题 (FAQ)</p>
               </button>
 
               {/* 联系我们 */}
-              <button className="p-6 hover:bg-gray-50 transition-colors text-center">
-                <div className="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-3">
+              <button className={`p-6 ${itemHover} transition-colors text-center`}>
+                <div className={`w-12 h-12 ${isDark ? 'bg-blue-500/20' : 'bg-blue-100'} rounded-full flex items-center justify-center mx-auto mb-3`}>
                   <span className="text-2xl">📞</span>
                 </div>
-                <p className="font-medium text-gray-900">联系我们</p>
+                <p className={sectionTitle} style={{ fontWeight: 500 }}>联系我们</p>
               </button>
             </div>
             
             {/* 获取账号 */}
-            <button className="w-full p-6 border-t border-gray-100 hover:bg-blue-50 transition-colors">
+            <button className={`w-full p-6 border-t ${divider} ${isDark ? 'hover:bg-blue-500/10' : 'hover:bg-blue-50'} transition-colors`}>
               <div className="flex items-center justify-center gap-2">
                 <div className="w-12 h-12 bg-blue-500 rounded-xl flex items-center justify-center">
                   <span className="text-2xl">📱</span>
                 </div>
-                <p className="font-medium text-blue-600">获取账号</p>
+                <p className={`${isCyber ? 'text-cyan-400' : isAurora ? 'text-emerald-400' : 'text-blue-600'}`} style={{ fontWeight: 500 }}>获取账号</p>
               </div>
             </button>
           </div>
@@ -253,12 +264,12 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({ userId, onNavigate }
 
         {/* 高级设置 - 可折叠 */}
         <details className="mb-6">
-          <summary className="cursor-pointer bg-white rounded-2xl shadow-md p-4 flex items-center justify-between hover:bg-gray-50 transition-colors">
+          <summary className={`cursor-pointer rounded-2xl p-4 flex items-center justify-between ${sectionBg} ${itemHover} transition-colors`}>
             <div className="flex items-center gap-2">
-              <span className="text-gray-600">🔧</span>
-              <h3 className="text-gray-900">高级设置</h3>
+              <span className={isDark ? 'text-white/60' : 'text-gray-600'}>🔧</span>
+              <h3 className={sectionTitle}>高级设置</h3>
             </div>
-            <span className="text-gray-400">▼</span>
+            <span className={isDark ? 'text-white/30' : 'text-gray-400'}>▼</span>
           </summary>
           
           <div className="mt-4 space-y-4">
@@ -275,13 +286,11 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({ userId, onNavigate }
                     onClick={() => handleFontSizeChange(size)}
                     className={`p-3 rounded-xl border-2 transition-all ${
                       userInfo.preferences.fontSize === size
-                        ? 'border-purple-500 bg-purple-50'
-                        : 'border-gray-200 hover:border-gray-300'
+                        ? (isDark ? 'border-purple-400 bg-purple-500/20' : 'border-purple-500 bg-purple-50')
+                        : (isDark ? 'border-white/10 hover:border-white/20' : 'border-gray-200 hover:border-gray-300')
                     }`}
                   >
-                    <p className={`font-medium ${
-                      size === 'small' ? 'text-sm' : size === 'large' ? 'text-lg' : ''
-                    }`}>
+                    <p className={`${isDark ? 'text-white/80' : ''}`} style={{ fontWeight: 500 }}>
                       {size === 'small' ? '小' : size === 'medium' ? '中' : '大'}
                     </p>
                   </button>
@@ -297,8 +306,8 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({ userId, onNavigate }
               </h4>
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="font-medium text-gray-900">启用语音交互</p>
-                  <p className="text-gray-600 text-sm">允许使用语音与AI助手对话</p>
+                  <p className={sectionTitle} style={{ fontWeight: 500 }}>启用语音交互</p>
+                  <p className={`text-sm ${sectionSub}`}>允许使用语音与AI助手对话</p>
                 </div>
                 <button
                   onClick={handleVoiceToggle}
@@ -332,11 +341,11 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({ userId, onNavigate }
                     onClick={() => updatePreferences({ language: lang })}
                     className={`p-3 rounded-xl border-2 transition-all ${
                       userInfo.preferences.language === lang
-                        ? 'border-purple-500 bg-purple-50'
-                        : 'border-gray-200 hover:border-gray-300'
+                        ? (isDark ? 'border-purple-400 bg-purple-500/20' : 'border-purple-500 bg-purple-50')
+                        : (isDark ? 'border-white/10 hover:border-white/20' : 'border-gray-200 hover:border-gray-300')
                     }`}
                   >
-                    <p className="font-medium">
+                    <p className={isDark ? 'text-white/80' : ''} style={{ fontWeight: 500 }}>
                       {lang === 'zh-CN' ? '简体中文' : 'English'}
                     </p>
                   </button>

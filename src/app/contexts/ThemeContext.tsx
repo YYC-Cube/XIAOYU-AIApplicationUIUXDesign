@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState, useCallback } from 'react';
+import React, { createContext, useContext, useState, useCallback, useEffect } from 'react';
 
 export type ThemeStyle = 'liquid-glass' | 'aurora' | 'cyberpunk';
 
@@ -41,6 +41,16 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   }, []);
 
   const isDark = theme === 'aurora' || theme === 'cyberpunk';
+
+  // Sync .dark class on <html> so shadcn/ui and Tailwind dark: variants respond
+  useEffect(() => {
+    const root = document.documentElement;
+    if (isDark) {
+      root.classList.add('dark');
+    } else {
+      root.classList.remove('dark');
+    }
+  }, [isDark]);
 
   return (
     <ThemeContext.Provider value={{ theme, setTheme, cycleTheme, isDark }}>
