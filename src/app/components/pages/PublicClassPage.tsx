@@ -35,6 +35,7 @@ interface CategoryFilter {
 export const PublicClassPage: React.FC = () => {
   const [activeTab, setActiveTab] = useState<'all' | 'enrolled' | 'favorites'>('all');
   const [searchQuery, setSearchQuery] = useState('');
+  const [showFilters, setShowFilters] = useState(true);
 
   const [categories, setCategories] = useState<CategoryFilter[]>([
     { id: 'all', label: '全部课程', icon: '🌟', isActive: true },
