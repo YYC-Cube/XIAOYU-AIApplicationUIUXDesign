@@ -5,7 +5,7 @@ const { TextArea } = Input;
 const { Option } = Select;
 
 interface GrowthRecordFormProps {
-  onSubmit: (values: any) => void;
+  onSubmit: (values: Record<string, unknown>) => void;
   onCancel: () => void;
 }
 

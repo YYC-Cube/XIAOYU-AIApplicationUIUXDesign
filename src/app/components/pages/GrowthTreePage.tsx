@@ -14,6 +14,7 @@ import { growthService } from '../../../services/growth/growthService';
 import GrowthRecordForm from '../business/GrowthRecordForm';
 import AIGrowthInsights from '../business/AIGrowthInsights';
 import { useTheme } from '../../contexts/ThemeContext';
+import type { GrowthNode, GrowthTimeline, GrowthStatistics } from '../../../types/growth';
 
 import './GrowthTreePage.css';
 
@@ -35,19 +36,23 @@ const GrowthTreePage: React.FC<{ onNavigate?: (page: string, data?: Record<strin
      }
   };
   const [loading, setLoading] = useState(true);
-  const [growthTree, setGrowthTree] = useState<any[]>([]);
-  const [timeline, setTimeline] = useState<any>(null);
-  const [statistics, setStatistics] = useState<any>(null);
+  const [growthTree, setGrowthTree] = useState<GrowthNode[]>([]);
+  const [timeline, setTimeline] = useState<GrowthTimeline | null>(null);
+  const [statistics, setStatistics] = useState<GrowthStatistics | null>(null);
   const [searchTerm, setSearchTerm] = useState('');
   const [filters, setFilters] = useState({
     ageRange: [0, 21] as [number, number],
     category: 'all',
     type: 'all',
   });
-  const [selectedNode, setSelectedNode] = useState<any>(null);
+  const [selectedNode, setSelectedNode] = useState<GrowthNode | null>(null);
   const [showRecordForm, setShowRecordForm] = useState(false);
-  const [treeData, setTreeData] = useState<any[]>([]);
-  const [aiInsights, setAiInsights] = useState<any>(null);
+  const [treeData, setTreeData] = useState<Record<string, unknown>[]>([]);
+  const [aiInsights, setAiInsights] = useState<{
+    summary: string;
+    trends: { area: string; trend: string; confidence: number }[];
+    recommendations: { priority: string; action: string; reason: string }[];
+  } | null>(null);
 
   useEffect(() => {
     loadGrowthData();
@@ -80,9 +85,9 @@ const GrowthTreePage: React.FC<{ onNavigate?: (page: string, data?: Record<strin
     }
   };
 
-  const buildTreeStructure = (nodes: any[], phases: any) => {
+  const buildTreeStructure = (nodes: GrowthNode[], phases: GrowthTimeline['phases']) => {
     // 按年龄段分组
-    const ageGroups: Record<number, any[]> = {};
+    const ageGroups: Record<number, GrowthNode[]> = {};
     
     nodes.forEach(node => {
       if (!ageGroups[node.age]) {
@@ -143,7 +148,7 @@ const GrowthTreePage: React.FC<{ onNavigate?: (page: string, data?: Record<strin
     });
   };
 
-  const generateAIGrowthInsights = async (tree: any[], timeline: any) => {
+  const generateAIGrowthInsights = async (_tree: GrowthNode[], _timeline: GrowthTimeline) => {
     // 模拟AI分析结果
     return {
       summary: "基于成长记录分析，孩子在文化浸润和社交发展方面表现突出。",
@@ -162,7 +167,7 @@ const GrowthTreePage: React.FC<{ onNavigate?: (page: string, data?: Record<strin
     };
   };
 
-  const handleNodeClick = (node: any) => {
+  const handleNodeClick = (node: GrowthNode) => {
     setSelectedNode(node);
     navigate(`/growth/record/${node.id}`);
   };
@@ -171,7 +176,7 @@ const GrowthTreePage: React.FC<{ onNavigate?: (page: string, data?: Record<strin
     setShowRecordForm(true);
   };
 
-  const handleRecordSubmit = async (record: any) => {
+  const handleRecordSubmit = async (record: Record<string, unknown>) => {
     try {
       await growthService.addGrowthRecord(record);
       message.success('成长记录添加成功');
@@ -186,7 +191,7 @@ const GrowthTreePage: React.FC<{ onNavigate?: (page: string, data?: Record<strin
     setSearchTerm(value);
   };
 
-  const handleFilterChange = (key: string, value: any) => {
+  const handleFilterChange = (key: string, value: string | number[]) => {
     setFilters(prev => ({ ...prev, [key]: value }));
   };
 
@@ -285,7 +290,7 @@ const GrowthTreePage: React.FC<{ onNavigate?: (page: string, data?: Record<strin
     return (
       <Card title="成长领域分布" className="areas-card">
         <div className="areas-list">
-          {statistics.growthAreas.map((area: any, index: number) => (
+          {statistics.growthAreas.map((area, index: number) => (
             <div key={index} className="area-item">
               <div className="area-header">
                 <span className="area-name">{area.category}</span>

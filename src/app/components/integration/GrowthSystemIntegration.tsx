@@ -6,7 +6,7 @@ import AIGrowthPopup from '../ai/AIGrowthPopup';
 
 const GrowthSystemIntegration: React.FC = () => {
   const [showAIPopup, setShowAIPopup] = React.useState(false);
-  const [popupType, setPopupType] = React.useState<'summary' | 'analysis'>('summary');
+  const [popupType, setPopupType] = React.useState<'summary' | 'analysis' | 'suggestions' | 'report'>('summary');
 
   // 初始化时自动同步Python配置
   useEffect(() => {
@@ -59,7 +59,7 @@ const GrowthSystemIntegration: React.FC = () => {
   };
 
   const handleAIPopupRequest = (type: 'summary' | 'analysis' | 'suggestions' | 'report') => {
-    setPopupType(type as any);
+    setPopupType(type);
     setShowAIPopup(true);
   };
 

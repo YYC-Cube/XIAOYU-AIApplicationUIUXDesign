@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { 
-  Badge, BadgeSeries, BadgeCategory, BadgeRarity, BadgeLevel, BadgeGroup 
+  Badge, BadgeSeries, BadgeCategory, BadgeRarity, BadgeLevel, BadgeGroup, BadgeStats 
 } from '../../../types/badge';
 import { badgeService } from '../../../services/badge/badgeService';
 import { BadgeCard } from '../business/badges/BadgeCard';
@@ -24,7 +24,7 @@ export const BadgesPage: React.FC = () => {
   const [allBadges, setAllBadges] = useState<Badge[]>([]);
   const [earnedBadges, setEarnedBadges] = useState<Badge[]>([]);
   const [badgeGroups, setBadgeGroups] = useState<BadgeGroup[]>([]);
-  const [stats, setStats] = useState<any>(null);
+  const [stats, setStats] = useState<BadgeStats | null>(null);
   
   const [selectedBadge, setSelectedBadge] = useState<Badge | null>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);

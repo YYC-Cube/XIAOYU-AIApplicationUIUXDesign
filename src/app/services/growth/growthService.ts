@@ -17,6 +17,26 @@ export interface GrowthNode {
   };
 }
 
+export interface GrowthTimelineData {
+  phases: Record<number, {
+    name: string;
+    color: string;
+    icon: string;
+  }>;
+}
+
+export interface GrowthStatisticsData {
+  totalRecords: number;
+  milestones: number;
+  culturalActivities: number;
+  attachmentCounts: { photos: number; videos: number };
+  growthAreas: {
+    category: string;
+    count: number;
+    trend: 'up' | 'down' | 'stable';
+  }[];
+}
+
 class GrowthService {
   private growthData: GrowthNode[] = [
     {
@@ -74,8 +94,8 @@ class GrowthService {
     });
   }
 
-  async getGrowthTimeline(): Promise<any> {
-    return new Promise((resolve) => {
+  async getGrowthTimeline(): Promise<GrowthTimelineData> {
+    return new Promise<GrowthTimelineData>((resolve) => {
       setTimeout(() => {
         resolve({
           phases: {
@@ -94,8 +114,8 @@ class GrowthService {
     });
   }
 
-  async getGrowthStatistics(): Promise<any> {
-    return new Promise((resolve) => {
+  async getGrowthStatistics(): Promise<GrowthStatisticsData> {
+    return new Promise<GrowthStatisticsData>((resolve) => {
       setTimeout(() => {
         resolve({
           totalRecords: this.growthData.length,
@@ -112,18 +132,18 @@ class GrowthService {
     });
   }
 
-  async addGrowthRecord(record: any): Promise<void> {
+  async addGrowthRecord(record: Record<string, unknown>): Promise<void> {
     return new Promise((resolve) => {
       setTimeout(() => {
         const newRecord: GrowthNode = {
           id: uuidv4(),
-          age: record.age || 6,
+          age: (record.age as number) || 6,
           content: {
-            title: record.title,
-            description: record.description,
-            type: record.type,
-            milestones: record.milestones || [],
-            smartTags: record.tags || []
+            title: record.title as string,
+            description: record.description as string,
+            type: (record.type as GrowthNode['content']['type']) || 'cultural',
+            milestones: (record.milestones as string[]) || [],
+            smartTags: (record.tags as string[]) || []
           },
           metadata: {
             created: new Date().toISOString(),

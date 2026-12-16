@@ -1,5 +1,3 @@
-import React from 'react';
-
 export const mockUserData = {
   id: 'u1',
   name: 'Moyu',
