@@ -10,7 +10,8 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '.
 import { Tabs, TabsList, TabsTrigger, TabsContent } from '../ui/tabs';
 import { Button } from '../ui/button';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from '../ui/dialog';
-import { Search, Filter, Share2, Lock, Trophy } from 'lucide-react';
+import { Search, Share2, Lock, Trophy } from 'lucide-react';
+import { ImageWithFallback } from '../figma/ImageWithFallback';
 import { ScrollArea } from '../ui/scroll-area';
 
 export const BadgesPage: React.FC = () => {
@@ -212,9 +213,7 @@ export const BadgesPage: React.FC = () => {
                 <DialogTitle className="text-center flex flex-col items-center gap-2">
                    <div className={`w-24 h-24 rounded-full flex items-center justify-center text-5xl mb-2 ${isBadgeEarned(selectedBadge.id) ? 'bg-primary/10' : 'bg-slate-100 grayscale'}`}>
                      {selectedBadge.icon.startsWith('/') ? (
-                        <img src={selectedBadge.icon} alt={selectedBadge.title} className="w-full h-full object-cover rounded-full" onError={(e) => {
-                          (e.target as HTMLImageElement).src = 'https://placehold.co/100x100?text=Badge';
-                        }}/>
+                        <ImageWithFallback src={selectedBadge.icon} alt={selectedBadge.title} className="w-full h-full object-cover rounded-full" />
                      ) : (
                         <span>{selectedBadge.icon}</span>
                      )}
