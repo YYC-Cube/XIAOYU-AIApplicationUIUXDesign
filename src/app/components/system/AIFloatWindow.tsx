@@ -1,8 +1,9 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { X, Send, Mic, Sparkles } from 'lucide-react';
+import { X, Send, Mic, Sparkles, Zap } from 'lucide-react';
 import aiFloatButtonImage from 'figma:asset/eefcde44abc5ffeeafd4c29bd11a37e6bb443de7.png';
 import xiaoyuAvatarImage from 'figma:asset/756dfe314fb38126716f95a510053d8b3706a450.png';
+import { useTheme } from '../../contexts/ThemeContext';
 
 export interface AIFloatWindowProps {
   initialPosition?: { x: number; y: number };
@@ -25,12 +26,18 @@ export const AIFloatWindow: React.FC<AIFloatWindowProps> = ({
   onInteraction,
   className = '',
 }) => {
+  const { theme: appTheme, isDark } = useTheme();
+  const isCyber = appTheme === 'cyberpunk';
+  const isAurora = appTheme === 'aurora';
+
   const [isExpanded, setIsExpanded] = useState(false);
   const [messages, setMessages] = useState<ChatMessage[]>([
     {
       id: '1',
       role: 'assistant',
-      content: '你好！我是小语，你的AI成长伙伴 🌿 有什么我可以帮你的吗？',
+      content: isCyber
+        ? '[SYSTEM] 你好！我是小语AI，你的赛博空间向导 ⚡ 需要什么帮助？'
+        : '你好！我是小语，你的AI成长伙伴 🌿 有什么我可以帮你的吗？',
       timestamp: Date.now(),
     },
   ]);
@@ -38,6 +45,8 @@ export const AIFloatWindow: React.FC<AIFloatWindowProps> = ({
   const [isListening, setIsListening] = useState(false);
   const [isThinking, setIsThinking] = useState(false);
   const messagesEndRef = useRef<HTMLDivElement>(null);
+
+  const scrollClass = isCyber ? 'cyber-scroll' : isAurora ? 'aurora-scroll' : 'glass-scroll';
 
   const scrollToBottom = () => {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
@@ -105,7 +114,9 @@ export const AIFloatWindow: React.FC<AIFloatWindowProps> = ({
     }
   };
 
-  const quickReplies = ['讲个故事 📖', '文化探索 🏛️', '今日任务 ✅', '成长记录 📊'];
+  const quickReplies = isCyber
+    ? ['STORY_MODE 📖', 'CULTURE_SCAN 🏛️', 'DAILY_OPS ✅', 'GROWTH_DATA 📊']
+    : ['讲个故事 📖', '文化探索 🏛️', '今日任务 ✅', '成长记录 📊'];
 
   return (
     <div className={`fixed bottom-6 right-6 z-50 ${className}`}>
@@ -118,31 +129,52 @@ export const AIFloatWindow: React.FC<AIFloatWindowProps> = ({
             transition={springConfig}
             className="absolute bottom-20 right-0 w-[380px] h-[540px] flex flex-col overflow-hidden"
             style={{
-              background: 'rgba(255, 255, 255, 0.6)',
+              background: isCyber
+                ? 'rgba(10, 10, 30, 0.92)'
+                : isAurora
+                  ? 'rgba(10, 22, 40, 0.85)'
+                  : 'rgba(255, 255, 255, 0.6)',
               backdropFilter: 'blur(30px) saturate(200%)',
               WebkitBackdropFilter: 'blur(30px) saturate(200%)',
-              borderRadius: '24px',
-              border: '1px solid rgba(255, 255, 255, 0.7)',
-              boxShadow: '0 20px 60px rgba(16, 185, 129, 0.15), 0 8px 24px rgba(0,0,0,0.08)',
+              borderRadius: isCyber ? '8px' : '24px',
+              border: isCyber
+                ? '1px solid rgba(0, 240, 255, 0.3)'
+                : isAurora
+                  ? '1px solid rgba(255, 255, 255, 0.1)'
+                  : '1px solid rgba(255, 255, 255, 0.7)',
+              boxShadow: isCyber
+                ? '0 0 30px rgba(0, 240, 255, 0.15), 0 20px 60px rgba(0,0,0,0.5)'
+                : isAurora
+                  ? '0 20px 60px rgba(0,0,0,0.3)'
+                  : '0 20px 60px rgba(16, 185, 129, 0.15), 0 8px 24px rgba(0,0,0,0.08)',
             }}
           >
             {/* Header */}
             <div
               className="p-4 flex justify-between items-center shrink-0 relative overflow-hidden"
               style={{
-                background: 'linear-gradient(135deg, #10b981, #059669, #047857)',
-                borderRadius: '24px 24px 0 0',
+                background: isCyber
+                  ? 'linear-gradient(135deg, rgba(0,240,255,0.15), rgba(255,0,255,0.1))'
+                  : isAurora
+                    ? 'linear-gradient(135deg, rgba(0,255,135,0.2), rgba(96,239,255,0.15))'
+                    : 'linear-gradient(135deg, #10b981, #059669, #047857)',
+                borderRadius: isCyber ? '8px 8px 0 0' : '24px 24px 0 0',
+                borderBottom: isCyber ? '1px solid rgba(0,240,255,0.2)' : isAurora ? '1px solid rgba(255,255,255,0.08)' : 'none',
               }}
             >
-              <div className="absolute inset-0 shimmer pointer-events-none opacity-30" />
+              <div className={`absolute inset-0 ${isCyber ? 'cyber-shimmer' : isAurora ? 'aurora-shimmer' : 'shimmer'} pointer-events-none opacity-30`} />
               <div className="flex items-center gap-3 relative z-10">
-                <div className="w-11 h-11 rounded-2xl overflow-hidden border-2 border-white/40 shadow-lg bg-white/10 shrink-0">
+                <div className={`w-11 h-11 rounded-2xl overflow-hidden shrink-0 ${
+                  isCyber ? 'border-2 border-cyan-500/40 shadow-lg shadow-cyan-500/20' : 'border-2 border-white/40 shadow-lg bg-white/10'
+                }`}>
                   <img src={xiaoyuAvatarImage} alt="小语" className="w-full h-full object-cover" />
                 </div>
                 <div>
-                  <h3 className="text-white text-base" style={{ fontWeight: 600, lineHeight: 1.3 }}>小语AI助手</h3>
-                  <p className="text-xs text-emerald-100">
-                    {isListening ? '正在聆听...' : isThinking ? '思考中...' : '随时为您服务 🌿'}
+                  <h3 className={`text-base ${isCyber ? 'text-cyan-300' : 'text-white'}`} style={{ fontWeight: 600, lineHeight: 1.3 }}>
+                    {isCyber ? 'XY-AI AGENT' : '小语AI助手'}
+                  </h3>
+                  <p className={`text-xs ${isCyber ? 'text-cyan-400/60' : 'text-emerald-100'}`}>
+                    {isListening ? '正在聆听...' : isThinking ? '思考中...' : (isCyber ? 'ONLINE // READY' : '随时为您服务 🌿')}
                   </p>
                 </div>
               </div>
@@ -150,14 +182,16 @@ export const AIFloatWindow: React.FC<AIFloatWindowProps> = ({
                 whileHover={{ scale: 1.1, rotate: 90 }}
                 whileTap={{ scale: 0.9 }}
                 onClick={() => setIsExpanded(false)}
-                className="w-8 h-8 rounded-xl bg-white/20 hover:bg-white/30 flex items-center justify-center relative z-10 transition-colors"
+                className={`w-8 h-8 rounded-xl flex items-center justify-center relative z-10 transition-colors ${
+                  isCyber ? 'bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-500/20' : 'bg-white/20 hover:bg-white/30'
+                }`}
               >
-                <X size={16} className="text-white" />
+                <X size={16} className={isCyber ? 'text-cyan-400' : 'text-white'} />
               </motion.button>
             </div>
 
             {/* Chat Area */}
-            <div className="flex-1 overflow-y-auto p-4 space-y-3 glass-scroll">
+            <div className={`flex-1 overflow-y-auto p-4 space-y-3 ${scrollClass}`}>
               {messages.map((msg) => (
                 <motion.div
                   key={msg.id}
@@ -167,26 +201,40 @@ export const AIFloatWindow: React.FC<AIFloatWindowProps> = ({
                   className={`flex ${msg.role === 'user' ? 'justify-end' : 'justify-start'} items-end gap-2`}
                 >
                   {msg.role === 'assistant' && (
-                    <div className="w-7 h-7 rounded-xl overflow-hidden shrink-0 shadow-sm border border-white/40">
+                    <div className={`w-7 h-7 rounded-xl overflow-hidden shrink-0 shadow-sm ${
+                      isCyber ? 'border border-cyan-500/30' : 'border border-white/40'
+                    }`}>
                       <img src={xiaoyuAvatarImage} alt="小语" className="w-full h-full object-cover" />
                     </div>
                   )}
                   <div
                     className={`max-w-[78%] p-3 text-sm leading-relaxed ${
                       msg.role === 'user'
-                        ? 'text-white rounded-2xl rounded-tr-lg'
-                        : 'text-gray-700 rounded-2xl rounded-tl-lg'
+                        ? `rounded-2xl rounded-tr-lg ${isCyber ? 'text-black' : 'text-white'}`
+                        : `rounded-2xl rounded-tl-lg ${isCyber ? 'text-cyan-100' : isDark ? 'text-white/85' : 'text-gray-700'}`
                     }`}
                     style={
                       msg.role === 'user'
                         ? {
-                            background: 'linear-gradient(135deg, #10b981, #059669)',
-                            boxShadow: '0 4px 15px rgba(16, 185, 129, 0.25)',
+                            background: isCyber
+                              ? 'linear-gradient(135deg, #00f0ff, #00c0cc)'
+                              : 'linear-gradient(135deg, #10b981, #059669)',
+                            boxShadow: isCyber
+                              ? '0 0 15px rgba(0,240,255,0.3)'
+                              : '0 4px 15px rgba(16, 185, 129, 0.25)',
                           }
                         : {
-                            background: 'rgba(255, 255, 255, 0.7)',
+                            background: isCyber
+                              ? 'rgba(0, 240, 255, 0.08)'
+                              : isAurora
+                                ? 'rgba(255,255,255,0.08)'
+                                : 'rgba(255, 255, 255, 0.7)',
                             backdropFilter: 'blur(10px)',
-                            border: '1px solid rgba(255, 255, 255, 0.6)',
+                            border: isCyber
+                              ? '1px solid rgba(0,240,255,0.15)'
+                              : isAurora
+                                ? '1px solid rgba(255,255,255,0.1)'
+                                : '1px solid rgba(255, 255, 255, 0.6)',
                             boxShadow: '0 2px 8px rgba(0,0,0,0.04)',
                           }
                     }
@@ -207,16 +255,16 @@ export const AIFloatWindow: React.FC<AIFloatWindowProps> = ({
                   <div
                     className="p-3 rounded-2xl rounded-tl-lg"
                     style={{
-                      background: 'rgba(255, 255, 255, 0.7)',
+                      background: isCyber ? 'rgba(0,240,255,0.08)' : isAurora ? 'rgba(255,255,255,0.08)' : 'rgba(255, 255, 255, 0.7)',
                       backdropFilter: 'blur(10px)',
-                      border: '1px solid rgba(255, 255, 255, 0.6)',
+                      border: isCyber ? '1px solid rgba(0,240,255,0.15)' : isAurora ? '1px solid rgba(255,255,255,0.1)' : '1px solid rgba(255, 255, 255, 0.6)',
                     }}
                   >
                     <div className="flex gap-1.5">
                       {[0, 1, 2].map((i) => (
                         <motion.div
                           key={i}
-                          className="w-2 h-2 rounded-full bg-emerald-400"
+                          className={`w-2 h-2 rounded-full ${isCyber ? 'bg-cyan-400' : 'bg-emerald-400'}`}
                           animate={{ scale: [1, 1.4, 1], opacity: [0.4, 1, 0.4] }}
                           transition={{ duration: 1, repeat: Infinity, delay: i * 0.2 }}
                         />
@@ -230,19 +278,20 @@ export const AIFloatWindow: React.FC<AIFloatWindowProps> = ({
 
             {/* Quick Replies */}
             <div className="px-4 py-2 shrink-0">
-              <div className="flex gap-2 overflow-x-auto glass-scroll pb-1">
+              <div className={`flex gap-2 overflow-x-auto ${scrollClass} pb-1`}>
                 {quickReplies.map((reply) => (
                   <motion.button
                     key={reply}
                     whileHover={{ scale: 1.05, y: -1 }}
                     whileTap={{ scale: 0.95 }}
                     onClick={() => {
-                      setInputText(reply.replace(/\s*[📖🏛️✅📊]/g, '').trim());
+                      const cleanReply = reply.replace(/\s*[📖🏛️✅📊]/g, '').trim();
+                      setInputText(cleanReply);
                       setTimeout(() => {
                         const newMsg: ChatMessage = {
                           id: Date.now().toString(),
                           role: 'user',
-                          content: reply.replace(/\s*[📖🏛️✅📊]/g, '').trim(),
+                          content: cleanReply,
                           timestamp: Date.now(),
                         };
                         setMessages((prev) => [...prev, newMsg]);
@@ -260,7 +309,13 @@ export const AIFloatWindow: React.FC<AIFloatWindowProps> = ({
                         setInputText('');
                       }, 100);
                     }}
-                    className="px-3 py-1.5 bg-emerald-50/80 text-emerald-600 rounded-xl text-xs whitespace-nowrap hover:bg-emerald-100/80 transition-colors backdrop-blur-sm border border-emerald-100/60"
+                    className={`px-3 py-1.5 rounded-xl text-xs whitespace-nowrap transition-colors backdrop-blur-sm border ${
+                      isCyber
+                        ? 'bg-cyan-500/10 text-cyan-400 border-cyan-500/20 hover:bg-cyan-500/20'
+                        : isAurora
+                          ? 'bg-emerald-500/10 text-emerald-300 border-emerald-500/15 hover:bg-emerald-500/20'
+                          : 'bg-emerald-50/80 text-emerald-600 border-emerald-100/60 hover:bg-emerald-100/80'
+                    }`}
                     style={{ fontWeight: 500 }}
                   >
                     {reply}
@@ -270,7 +325,13 @@ export const AIFloatWindow: React.FC<AIFloatWindowProps> = ({
             </div>
 
             {/* Input Area */}
-            <div className="p-4 shrink-0" style={{ borderTop: '1px solid rgba(255,255,255,0.5)' }}>
+            <div className="p-4 shrink-0" style={{
+              borderTop: isCyber
+                ? '1px solid rgba(0,240,255,0.15)'
+                : isAurora
+                  ? '1px solid rgba(255,255,255,0.08)'
+                  : '1px solid rgba(255,255,255,0.5)'
+            }}>
               <div className="flex items-center gap-2">
                 <motion.button
                   whileHover={{ scale: 1.1 }}
@@ -278,8 +339,12 @@ export const AIFloatWindow: React.FC<AIFloatWindowProps> = ({
                   onClick={toggleListening}
                   className={`w-10 h-10 rounded-xl flex items-center justify-center transition-all shrink-0 ${
                     isListening
-                      ? 'bg-red-100/80 text-red-500 border border-red-200/50'
-                      : 'bg-white/50 text-gray-500 border border-white/60 hover:bg-white/70'
+                      ? 'bg-red-500/20 text-red-400 border border-red-500/30'
+                      : isCyber
+                        ? 'bg-cyan-500/10 text-cyan-400 border border-cyan-500/20 hover:bg-cyan-500/20'
+                        : isDark
+                          ? 'bg-white/8 text-white/60 border border-white/10 hover:bg-white/12'
+                          : 'bg-white/50 text-gray-500 border border-white/60 hover:bg-white/70'
                   }`}
                   style={{ backdropFilter: 'blur(10px)' }}
                 >
@@ -290,17 +355,19 @@ export const AIFloatWindow: React.FC<AIFloatWindowProps> = ({
                   value={inputText}
                   onChange={(e) => setInputText(e.target.value)}
                   onKeyDown={handleKeyPress}
-                  placeholder="输入消息..."
-                  className="glass-input flex-1 px-4 py-2.5 text-sm outline-none"
+                  placeholder={isCyber ? 'INPUT COMMAND...' : '输入消息...'}
+                  className={`${isCyber ? 'cyber-input' : isAurora ? 'aurora-input' : 'glass-input'} flex-1 px-4 py-2.5 text-sm outline-none`}
                 />
                 <motion.button
                   whileHover={{ scale: 1.1 }}
                   whileTap={{ scale: 0.9 }}
                   onClick={handleSend}
                   disabled={!inputText.trim()}
-                  className="glass-btn w-10 h-10 rounded-xl flex items-center justify-center shrink-0 disabled:opacity-40"
+                  className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 disabled:opacity-40 ${
+                    isCyber ? 'cyber-btn cyber-btn-primary' : isAurora ? 'aurora-btn' : 'glass-btn'
+                  }`}
                 >
-                  <Send size={16} className="text-white relative z-10" />
+                  <Send size={16} className={`relative z-10 ${isCyber ? 'text-cyan-300' : 'text-white'}`} />
                 </motion.button>
               </div>
             </div>
@@ -313,24 +380,33 @@ export const AIFloatWindow: React.FC<AIFloatWindowProps> = ({
         whileHover={{ scale: 1.12 }}
         whileTap={{ scale: 0.9 }}
         onClick={() => setIsExpanded(!isExpanded)}
-        className="ai-pulse-btn w-[68px] h-[68px] rounded-2xl flex items-center justify-center relative z-50 overflow-hidden p-0"
+        className={`${isCyber ? 'cyber-ai-pulse-btn' : isAurora ? 'aurora-ai-pulse-btn' : 'ai-pulse-btn'} w-[68px] h-[68px] rounded-2xl flex items-center justify-center relative z-50 overflow-hidden p-0`}
         style={{
-          background: 'linear-gradient(135deg, #10b981, #059669)',
-          boxShadow: '0 8px 30px rgba(16, 185, 129, 0.4), inset 0 1px 0 rgba(255,255,255,0.2)',
-          border: '2px solid rgba(255,255,255,0.5)',
+          background: isCyber
+            ? 'linear-gradient(135deg, rgba(0,240,255,0.2), rgba(255,0,255,0.15))'
+            : 'linear-gradient(135deg, #10b981, #059669)',
+          boxShadow: isCyber
+            ? '0 0 25px rgba(0,240,255,0.4), inset 0 0 15px rgba(0,240,255,0.1)'
+            : '0 8px 30px rgba(16, 185, 129, 0.4), inset 0 1px 0 rgba(255,255,255,0.2)',
+          border: isCyber ? '2px solid rgba(0,240,255,0.5)' : '2px solid rgba(255,255,255,0.5)',
+          borderRadius: isCyber ? '8px' : '16px',
         }}
       >
         <img
           src={aiFloatButtonImage}
           alt="小语AI"
-          className="w-full h-full object-cover rounded-xl"
+          className={`w-full h-full object-cover ${isCyber ? 'rounded-md' : 'rounded-xl'}`}
         />
         <motion.span
           animate={{ scale: [1, 1.2, 1] }}
           transition={{ duration: 2, repeat: Infinity }}
-          className="absolute -top-1 -right-1 w-5 h-5 bg-emerald-400 rounded-full border-2 border-white flex items-center justify-center"
+          className={`absolute -top-1 -right-1 w-5 h-5 rounded-full border-2 flex items-center justify-center ${
+            isCyber
+              ? 'bg-cyan-500 border-cyan-300/50'
+              : 'bg-emerald-400 border-white'
+          }`}
         >
-          <Sparkles size={10} className="text-white" />
+          {isCyber ? <Zap size={10} className="text-black" /> : <Sparkles size={10} className="text-white" />}
         </motion.span>
       </motion.button>
     </div>

@@ -65,7 +65,7 @@ export const AudioBookPage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-yellow-50 via-orange-50 to-pink-50 pb-20">
+    <div className="min-h-screen pb-20">
       {/* 导航栏 */}
       <PageNavigation title="有声绘本" icon="📖" />
 

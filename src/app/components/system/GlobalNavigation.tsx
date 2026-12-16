@@ -1,6 +1,7 @@
 import React from 'react';
 import { motion } from 'motion/react';
 import { Home, BarChart3, Compass, User } from 'lucide-react';
+import { useTheme } from '../../contexts/ThemeContext';
 
 export interface GlobalNavigationProps {
   currentPage: string;
@@ -9,15 +10,21 @@ export interface GlobalNavigationProps {
 }
 
 export const GlobalNavigation: React.FC<GlobalNavigationProps> = ({ currentPage, onNavigate, className = '' }) => {
+  const { theme, isDark } = useTheme();
+  const isCyber = theme === 'cyberpunk';
+  const isAurora = theme === 'aurora';
+
+  const navClass = isCyber ? 'cyber-nav' : isAurora ? 'aurora-nav' : 'glass-nav';
+
   const items = [
-    { key: 'home', icon: Home, label: '首页', color: '#10b981' },
-    { key: 'growth', icon: BarChart3, label: '成长', color: '#059669' },
-    { key: 'culture', icon: Compass, label: '探索', color: '#14b8a6' },
-    { key: 'profile', icon: User, label: '我的', color: '#047857' },
+    { key: 'home', icon: Home, label: '首页', color: isCyber ? '#00f0ff' : '#10b981' },
+    { key: 'growth', icon: BarChart3, label: '成长', color: isCyber ? '#ff00ff' : '#059669' },
+    { key: 'culture', icon: Compass, label: '探索', color: isCyber ? '#00f0ff' : '#14b8a6' },
+    { key: 'profile', icon: User, label: '我的', color: isCyber ? '#ff00ff' : '#047857' },
   ];
 
   return (
-    <div className={`fixed bottom-0 left-0 right-0 glass-nav py-2 px-6 z-50 ${className}`}>
+    <div className={`fixed bottom-0 left-0 right-0 ${navClass} py-2 px-6 z-50 ${className}`}>
       <div className="max-w-lg mx-auto flex justify-around items-center relative">
         {items.map((item) => {
           const isActive = currentPage === item.key;
@@ -33,14 +40,21 @@ export const GlobalNavigation: React.FC<GlobalNavigationProps> = ({ currentPage,
               {isActive && (
                 <motion.div
                   layoutId="nav-indicator"
-                  className="absolute inset-0 bg-emerald-100/60 backdrop-blur-sm rounded-2xl border border-emerald-200/40"
+                  className={`absolute inset-0 backdrop-blur-sm rounded-2xl border ${
+                    isCyber
+                      ? 'bg-cyan-500/10 border-cyan-500/25'
+                      : isAurora
+                        ? 'bg-emerald-500/10 border-emerald-500/15'
+                        : 'bg-emerald-100/60 border-emerald-200/40'
+                  }`}
+                  style={isCyber && isActive ? { boxShadow: '0 0 10px rgba(0,240,255,0.15)' } : undefined}
                   transition={{ type: 'spring', stiffness: 400, damping: 30 }}
                 />
               )}
               <motion.div
                 animate={{
                   scale: isActive ? 1.15 : 1,
-                  color: isActive ? item.color : '#9ca3af',
+                  color: isActive ? item.color : (isDark ? '#6b7280' : '#9ca3af'),
                 }}
                 transition={{ type: 'spring', stiffness: 400, damping: 25 }}
                 className="relative z-10"
@@ -48,7 +62,11 @@ export const GlobalNavigation: React.FC<GlobalNavigationProps> = ({ currentPage,
                 <IconComp size={22} />
               </motion.div>
               <span
-                className={`text-[10px] relative z-10 transition-colors ${isActive ? 'text-emerald-700' : 'text-gray-400'}`}
+                className={`text-[10px] relative z-10 transition-colors ${
+                  isActive
+                    ? (isCyber ? 'text-cyan-400' : isDark ? 'text-emerald-400' : 'text-emerald-700')
+                    : (isDark ? 'text-gray-500' : 'text-gray-400')
+                }`}
                 style={{ fontWeight: isActive ? 600 : 400 }}
               >
                 {item.label}

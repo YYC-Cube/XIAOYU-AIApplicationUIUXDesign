@@ -1,11 +1,12 @@
 /**
- * PageNavigation - Glass-style page navigation
+ * PageNavigation - Theme-aware page navigation
  */
 
 import React from 'react';
 import { motion } from 'motion/react';
 import { ArrowLeft, Home } from 'lucide-react';
 import { useNavigation } from '../../contexts/NavigationContext';
+import { useTheme } from '../../contexts/ThemeContext';
 
 export interface PageNavigationProps {
   title: string;
@@ -27,6 +28,11 @@ export const PageNavigation: React.FC<PageNavigationProps> = ({
   onHomeClick,
 }) => {
   const { goBack, goHome, canGoBack } = useNavigation();
+  const { theme, isDark } = useTheme();
+  const isCyber = theme === 'cyberpunk';
+  const isAurora = theme === 'aurora';
+
+  const headerClass = isCyber ? 'cyber-header' : isAurora ? 'aurora-header' : 'glass-header';
 
   const handleBackClick = () => {
     if (onBackClick) {
@@ -45,7 +51,7 @@ export const PageNavigation: React.FC<PageNavigationProps> = ({
   };
 
   return (
-    <div className={`glass-header sticky top-0 z-10 ${className}`}>
+    <div className={`${headerClass} sticky top-0 z-10 ${className}`}>
       <div className="container mx-auto px-4 py-4 max-w-6xl">
         <div className="flex items-center justify-between">
           {showBackButton && (
@@ -56,9 +62,16 @@ export const PageNavigation: React.FC<PageNavigationProps> = ({
               disabled={!canGoBack && !onBackClick}
               className={`flex items-center justify-center w-10 h-10 rounded-2xl transition-all ${
                 canGoBack || onBackClick
-                  ? 'bg-white/40 backdrop-blur-md text-emerald-600 hover:bg-white/60 border border-white/50 shadow-sm'
-                  : 'bg-white/20 text-gray-300 cursor-not-allowed'
+                  ? isCyber
+                    ? 'bg-cyan-500/10 backdrop-blur-md text-cyan-400 hover:bg-cyan-500/20 border border-cyan-500/20 shadow-sm'
+                    : isDark
+                      ? 'bg-white/10 backdrop-blur-md text-white/80 hover:bg-white/15 border border-white/10'
+                      : 'bg-white/40 backdrop-blur-md text-emerald-600 hover:bg-white/60 border border-white/50 shadow-sm'
+                  : isDark
+                    ? 'bg-white/5 text-white/20 cursor-not-allowed'
+                    : 'bg-white/20 text-gray-300 cursor-not-allowed'
               }`}
+              style={isCyber ? { borderRadius: '8px' } : undefined}
               aria-label="返回上一页"
             >
               <ArrowLeft size={20} />
@@ -71,7 +84,7 @@ export const PageNavigation: React.FC<PageNavigationProps> = ({
                 {icon}
               </span>
             )}
-            <h1 className="text-base text-gray-800 truncate" style={{ fontWeight: 600 }}>
+            <h1 className={`text-base truncate ${isCyber ? 'text-cyan-300' : isDark ? 'text-white/90' : 'text-gray-800'}`} style={{ fontWeight: 600, letterSpacing: isCyber ? '1px' : undefined, textTransform: isCyber ? 'uppercase' as const : undefined }}>
               {title}
             </h1>
           </div>
@@ -81,7 +94,11 @@ export const PageNavigation: React.FC<PageNavigationProps> = ({
               whileHover={{ scale: 1.1 }}
               whileTap={{ scale: 0.9 }}
               onClick={handleHomeClick}
-              className="flex items-center justify-center w-10 h-10 rounded-2xl bg-gradient-to-br from-emerald-400 to-green-600 text-white shadow-md shadow-emerald-500/20 hover:shadow-lg transition-shadow"
+              className={`flex items-center justify-center w-10 h-10 text-white shadow-md transition-shadow ${
+                isCyber
+                  ? 'bg-gradient-to-br from-cyan-500 to-blue-600 shadow-cyan-500/25 rounded-lg hover:shadow-lg'
+                  : 'bg-gradient-to-br from-emerald-400 to-green-600 shadow-emerald-500/20 rounded-2xl hover:shadow-lg'
+              }`}
               aria-label="返回主页"
             >
               <Home size={18} />
@@ -104,8 +121,12 @@ export const SimplePageNavigation: React.FC<SimplePageNavigationProps> = ({
   icon,
   onBack,
 }) => {
+  const { theme, isDark } = useTheme();
+  const isCyber = theme === 'cyberpunk';
+  const headerClass = isCyber ? 'cyber-header' : theme === 'aurora' ? 'aurora-header' : 'glass-header';
+
   return (
-    <div className="glass-header">
+    <div className={headerClass}>
       <div className="container mx-auto px-4 py-4 max-w-6xl">
         <div className="flex items-center gap-3">
           {onBack && (
@@ -113,7 +134,13 @@ export const SimplePageNavigation: React.FC<SimplePageNavigationProps> = ({
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
               onClick={onBack}
-              className="px-4 py-2 bg-white/40 backdrop-blur-md text-gray-700 rounded-xl hover:bg-white/60 transition-colors border border-white/50"
+              className={`px-4 py-2 backdrop-blur-md rounded-xl transition-colors border ${
+                isCyber
+                  ? 'bg-cyan-500/10 text-cyan-400 border-cyan-500/20 hover:bg-cyan-500/20'
+                  : isDark
+                    ? 'bg-white/10 text-white/80 border-white/10 hover:bg-white/15'
+                    : 'bg-white/40 text-gray-700 border-white/50 hover:bg-white/60'
+              }`}
               aria-label="返回"
             >
               ← 返回
@@ -121,7 +148,7 @@ export const SimplePageNavigation: React.FC<SimplePageNavigationProps> = ({
           )}
           <div className="flex items-center gap-2">
             {icon && <span className="text-2xl">{icon}</span>}
-            <h1 className="text-gray-800" style={{ fontWeight: 600 }}>{title}</h1>
+            <h1 className={isCyber ? 'text-cyan-300' : isDark ? 'text-white/90' : 'text-gray-800'} style={{ fontWeight: 600 }}>{title}</h1>
           </div>
         </div>
       </div>

@@ -42,7 +42,7 @@ export const GrowthSystemPage: React.FC<GrowthSystemPageProps> = ({ onBack }) =>
     : 0;
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-purple-50 to-pink-50">
+    <div className="min-h-screen">
       <PageNavigation 
         title={SYSTEM_CONFIG.systemName} 
         icon="🌟" 

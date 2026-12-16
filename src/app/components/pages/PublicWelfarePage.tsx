@@ -76,7 +76,7 @@ export const PublicWelfarePage: React.FC = () => {
   const historyActivities = activities.filter((a) => a.type === 'history');
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-red-50 via-pink-50 to-orange-50 pb-20">
+    <div className="min-h-screen pb-20">
       {/* 导航栏 */}
       <PageNavigation title="公益活动中心" icon="🌱" />
 

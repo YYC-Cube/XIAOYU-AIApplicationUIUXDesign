@@ -223,7 +223,7 @@ export const PublicClassPage: React.FC = () => {
   const allCourses = courses;
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-purple-50 to-pink-50 pb-20">
+    <div className="min-h-screen pb-20">
       {/* 导航栏 */}
       <PageNavigation title="精品网课" icon="📚" />
 

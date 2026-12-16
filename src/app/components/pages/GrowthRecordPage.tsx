@@ -126,11 +126,11 @@ export const GrowthRecordPage: React.FC<{ onBack?: () => void }> = ({ onBack }) 
       });
 
   if (loading) {
-    return <div className="min-h-screen bg-gray-50 flex items-center justify-center">加载中...</div>;
+    return <div className="min-h-screen flex items-center justify-center">加载中...</div>;
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 pb-20">
+    <div className="min-h-screen pb-20">
       <PageNavigation 
         title="成长记录" 
         icon="📝" 

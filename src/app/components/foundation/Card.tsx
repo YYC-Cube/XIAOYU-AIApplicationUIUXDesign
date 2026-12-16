@@ -1,4 +1,5 @@
 import React from 'react';
+import { useTheme } from '../../contexts/ThemeContext';
 
 export interface CardProps {
   title?: string;
@@ -31,6 +32,10 @@ export const Card: React.FC<CardProps> = ({
   className = '',
   children,
 }) => {
+  const { theme, isDark } = useTheme();
+  const isCyber = theme === 'cyberpunk';
+  const isAurora = theme === 'aurora';
+
   const paddingStyles = {
     none: 'p-0',
     sm: 'p-3',
@@ -39,6 +44,34 @@ export const Card: React.FC<CardProps> = ({
   };
 
   const getCardClass = () => {
+    if (isCyber) {
+      const base = 'cyber-card';
+      switch (variant) {
+        case 'glass-green':
+        case 'gradient':
+          return `${base} cyber-gradient-cyan`;
+        case 'outline':
+          return `${base} cyber-card-subtle`;
+        default:
+          return base;
+      }
+    }
+
+    if (isAurora) {
+      const base = 'aurora-card';
+      const gradientMap: Record<number, string> = { 1: 'aurora-gradient-1', 2: 'aurora-gradient-2', 3: 'aurora-gradient-3', 4: 'aurora-gradient-4', 5: 'aurora-gradient-5' };
+      switch (variant) {
+        case 'glass-green':
+        case 'gradient':
+          return `${base} ${gradientMap[glassVariant || 1] || 'aurora-gradient-1'}`;
+        case 'outline':
+          return `${base} aurora-card-subtle`;
+        default:
+          return glassVariant ? `${base} ${gradientMap[glassVariant] || ''}` : base;
+      }
+    }
+
+    // Liquid glass (default)
     const base = 'glass-card';
     const greenClass = glassVariant ? ` glass-green-${glassVariant}` : '';
 
@@ -58,7 +91,9 @@ export const Card: React.FC<CardProps> = ({
 
   const hoverStyles = hoverable ? '' : 'hover:!transform-none hover:!shadow-none';
   const clickStyles = onClick ? 'cursor-pointer' : '';
-  const borderStyles = bordered ? 'border border-white/40' : '';
+  const borderStyles = bordered
+    ? (isCyber ? 'border border-cyan-500/30' : isDark ? 'border border-white/10' : 'border border-white/40')
+    : '';
 
   return (
     <div
@@ -79,15 +114,15 @@ export const Card: React.FC<CardProps> = ({
             alt={title}
             className="w-full h-full object-cover transition-transform duration-500 hover:scale-110"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent" />
+          <div className={`absolute inset-0 ${isCyber ? 'bg-gradient-to-t from-black/40 to-transparent' : 'bg-gradient-to-t from-black/20 to-transparent'}`} />
         </div>
       )}
       <div className={paddingStyles[padding]}>
         {title && (
-          <h3 className="mb-1 text-gray-800">{title}</h3>
+          <h3 className={`mb-1 ${isCyber ? 'text-cyan-300' : isDark ? 'text-white/90' : 'text-gray-800'}`}>{title}</h3>
         )}
         {subtitle && (
-          <p className="text-gray-500 text-sm mb-2">{subtitle}</p>
+          <p className={`text-sm mb-2 ${isDark ? 'text-white/50' : 'text-gray-500'}`}>{subtitle}</p>
         )}
         {children}
         {actions && (
