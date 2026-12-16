@@ -26,14 +26,23 @@ export const NewHomePage: React.FC<NewHomePageProps> = ({ onNavigate }) => {
           <div className="flex items-center gap-2">
             <Button variant="primary" className="text-sm px-4 py-1.5">登录</Button>
             <Button variant="primary" className="text-sm px-4 py-1.5 bg-green-500">注册</Button>
-            <button className="px-3 py-1.5 bg-blue-50 text-blue-600 rounded-lg text-sm flex items-center gap-1">
-              📅 学习卡片
+            <button 
+              className="px-3 py-1.5 bg-blue-50 text-blue-600 rounded-lg text-sm flex items-center gap-1 hover:bg-blue-100 transition-colors"
+              onClick={() => onNavigate('messages')}
+            >
+              📬 消息中心
             </button>
-            <button className="px-3 py-1.5 bg-red-50 text-red-600 rounded-lg text-sm flex items-center gap-1">
+            <button 
+              className="px-3 py-1.5 bg-red-50 text-red-600 rounded-lg text-sm flex items-center gap-1 hover:bg-red-100 transition-colors"
+              onClick={() => onNavigate('welfare')}
+            >
               ❤️ 公益活动
             </button>
-            <button className="px-3 py-1.5 bg-orange-50 text-orange-600 rounded-lg text-sm flex items-center gap-1">
-              👨‍👩‍👧 家长端班
+            <button 
+              className="px-3 py-1.5 bg-orange-50 text-orange-600 rounded-lg text-sm flex items-center gap-1 hover:bg-orange-100 transition-colors"
+              onClick={() => onNavigate('audiobook')}
+            >
+              📚 有声绘本
             </button>
           </div>
         </div>
@@ -121,22 +130,55 @@ export const NewHomePage: React.FC<NewHomePageProps> = ({ onNavigate }) => {
             <div className="grid grid-cols-3 gap-4">
               <Card 
                 className="text-center cursor-pointer hover:shadow-lg transition-shadow"
-                onClick={() => onNavigate('create')}
+                onClick={() => onNavigate('audiobook')}
               >
-                <div className="w-12 h-12 bg-purple-100 rounded-xl flex items-center justify-center mx-auto mb-2">
-                  📖
+                <div className="w-12 h-12 bg-orange-100 rounded-xl flex items-center justify-center mx-auto mb-2">
+                  📚
                 </div>
-                <p className="text-sm font-medium text-gray-700">辅助本</p>
+                <p className="text-sm font-medium text-gray-700">有声绘本</p>
               </Card>
               
               <Card 
                 className="text-center cursor-pointer hover:shadow-lg transition-shadow"
-                onClick={() => onNavigate('task')}
+                onClick={() => onNavigate('messages')}
               >
                 <div className="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center mx-auto mb-2">
-                  📚
+                  📬
                 </div>
-                <p className="text-sm font-medium text-gray-700">公益课堂</p>
+                <p className="text-sm font-medium text-gray-700">消息中心</p>
+              </Card>
+              
+              <Card 
+                className="text-center cursor-pointer hover:shadow-lg transition-shadow"
+                onClick={() => onNavigate('welfare')}
+              >
+                <div className="w-12 h-12 bg-red-100 rounded-xl flex items-center justify-center mx-auto mb-2">
+                  ❤️
+                </div>
+                <p className="text-sm font-medium text-gray-700">公益活动</p>
+              </Card>
+            </div>
+            
+            {/* 更多快捷功能 */}
+            <div className="grid grid-cols-3 gap-4">
+              <Card 
+                className="text-center cursor-pointer hover:shadow-lg transition-shadow"
+                onClick={() => onNavigate('create')}
+              >
+                <div className="w-12 h-12 bg-purple-100 rounded-xl flex items-center justify-center mx-auto mb-2">
+                  🎨
+                </div>
+                <p className="text-sm font-medium text-gray-700">创意制作</p>
+              </Card>
+              
+              <Card 
+                className="text-center cursor-pointer hover:shadow-lg transition-shadow"
+                onClick={() => onNavigate('schedule')}
+              >
+                <div className="w-12 h-12 bg-green-100 rounded-xl flex items-center justify-center mx-auto mb-2">
+                  📅
+                </div>
+                <p className="text-sm font-medium text-gray-700">智能课表</p>
               </Card>
               
               <Card 
@@ -144,9 +186,9 @@ export const NewHomePage: React.FC<NewHomePageProps> = ({ onNavigate }) => {
                 onClick={() => onNavigate('growth')}
               >
                 <div className="w-12 h-12 bg-pink-100 rounded-xl flex items-center justify-center mx-auto mb-2">
-                  💭
+                  📊
                 </div>
-                <p className="text-sm font-medium text-gray-700">心情记录</p>
+                <p className="text-sm font-medium text-gray-700">成长记录</p>
               </Card>
             </div>
           </div>

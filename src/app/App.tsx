@@ -14,6 +14,9 @@ import { VideoPage } from './components/pages/VideoPage';
 import { TaskPage } from './components/pages/TaskPage';
 import { CreatePage } from './components/pages/CreatePage';
 import { SchedulePage } from './components/pages/SchedulePage';
+import { MessageCenterPage } from './components/pages/MessageCenterPage';
+import { AudioBookPage } from './components/pages/AudioBookPage';
+import { PublicWelfarePage } from './components/pages/PublicWelfarePage';
 import { 
   mockUserData, 
   mockGrowthData, 
@@ -281,6 +284,21 @@ function App() {
       {/* Settings Page */}
       {currentPage === 'settings' && (
         <SettingsPage userId={mockUserData.id} />
+      )}
+      
+      {/* Message Center Page */}
+      {currentPage === 'messages' && (
+        <MessageCenterPage />
+      )}
+      
+      {/* Audio Book Page */}
+      {currentPage === 'audiobook' && (
+        <AudioBookPage />
+      )}
+      
+      {/* Public Welfare Page */}
+      {currentPage === 'welfare' && (
+        <PublicWelfarePage />
       )}
       
       <GlobalNavigation 
