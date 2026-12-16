@@ -218,7 +218,7 @@ export const BadgesPage: React.FC = () => {
             <>
               <DialogHeader>
                 <DialogTitle className="text-center flex flex-col items-center gap-2">
-                   <div className={`w-24 h-24 rounded-full flex items-center justify-center text-5xl mb-2 ${isBadgeEarned(selectedBadge.id) ? 'bg-primary/10' : 'bg-slate-100 grayscale'}`}>
+                   <div className={`w-24 h-24 rounded-full flex items-center justify-center text-5xl mb-2 ${isBadgeEarned(selectedBadge.id) ? (isDark ? 'bg-primary/15' : 'bg-primary/10') : (isDark ? 'bg-slate-700 grayscale' : 'bg-slate-100 grayscale')}`}>
                      {selectedBadge.icon.startsWith('/') ? (
                         <ImageWithFallback src={selectedBadge.icon} alt={selectedBadge.title} className="w-full h-full object-cover rounded-full" />
                      ) : (

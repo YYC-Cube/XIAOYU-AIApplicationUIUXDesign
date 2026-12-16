@@ -13,6 +13,16 @@ const ThemeContext = createContext<ThemeContextValue | undefined>(undefined);
 
 const THEME_ORDER: ThemeStyle[] = ['liquid-glass', 'aurora', 'cyberpunk'];
 
+/** Temporarily add a class to <html> that enables CSS transitions on all elements */
+const triggerThemeTransition = () => {
+  const root = document.documentElement;
+  root.classList.add('theme-transitioning');
+  // Remove after the transition completes (~550ms to cover the 500ms longest transition)
+  setTimeout(() => {
+    root.classList.remove('theme-transitioning');
+  }, 600);
+};
+
 export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [theme, setThemeState] = useState<ThemeStyle>(() => {
     try {
@@ -27,11 +37,13 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   });
 
   const setTheme = useCallback((t: ThemeStyle) => {
+    triggerThemeTransition();
     setThemeState(t);
     try { localStorage.setItem('xy-theme', t); } catch { /* ignore */ }
   }, []);
 
   const cycleTheme = useCallback(() => {
+    triggerThemeTransition();
     setThemeState((prev) => {
       const idx = THEME_ORDER.indexOf(prev);
       const next = THEME_ORDER[(idx + 1) % THEME_ORDER.length];

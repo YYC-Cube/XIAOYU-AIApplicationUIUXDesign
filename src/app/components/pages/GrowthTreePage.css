@@ -2,6 +2,11 @@
   padding: 24px;
   background-color: #f0f2f5;
   min-height: 100vh;
+  transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+.dark .growth-tree-page {
+  background-color: transparent;
 }
 
 .page-header {
@@ -18,9 +23,17 @@
   color: #1f1f1f;
 }
 
+.dark .page-header h1 {
+  color: rgba(255, 255, 255, 0.9);
+}
+
 .header-description {
   color: #8c8c8c;
   margin: 0;
+}
+
+.dark .header-description {
+  color: rgba(255, 255, 255, 0.5);
 }
 
 .stat-card {
@@ -32,6 +45,10 @@
 .stat-card:hover {
   transform: translateY(-5px);
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.dark .stat-card:hover {
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
 }
 
 .search-filter-card {
@@ -61,6 +78,10 @@
   font-weight: 500;
 }
 
+.dark .phase-name {
+  color: rgba(255, 255, 255, 0.85);
+}
+
 .tree-record-node {
   padding: 8px;
   background-color: #fafafa;
@@ -70,9 +91,19 @@
   transition: all 0.3s;
 }
 
+.dark .tree-record-node {
+  background-color: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
 .tree-record-node:hover {
   background-color: #e6f7ff;
   border-color: #1890ff;
+}
+
+.dark .tree-record-node:hover {
+  background-color: rgba(24, 144, 255, 0.15);
+  border-color: rgba(24, 144, 255, 0.5);
 }
 
 .record-header {
@@ -87,12 +118,20 @@
   color: #262626;
 }
 
+.dark .record-title {
+  color: rgba(255, 255, 255, 0.85);
+}
+
 .record-meta {
   display: flex;
   justify-content: space-between;
   align-items: center;
   color: #8c8c8c;
   font-size: 12px;
+}
+
+.dark .record-meta {
+  color: rgba(255, 255, 255, 0.4);
 }
 
 .timeline-item {
@@ -114,9 +153,18 @@
   color: #595959;
 }
 
+.dark .age-tag {
+  background-color: rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 0.6);
+}
+
 .record-description {
   color: #595959;
   margin-bottom: 4px;
+}
+
+.dark .record-description {
+  color: rgba(255, 255, 255, 0.5);
 }
 
 .record-tags {
@@ -135,6 +183,10 @@
   margin-bottom: 4px;
 }
 
+.dark .area-header {
+  color: rgba(255, 255, 255, 0.7);
+}
+
 .area-trend {
   margin-top: 4px;
   text-align: right;
@@ -147,6 +199,10 @@
   border-bottom: 1px solid #f0f0f0;
 }
 
+.dark .milestone-item {
+  border-bottom-color: rgba(255, 255, 255, 0.08);
+}
+
 .milestone-item:last-child {
   border-bottom: none;
 }
@@ -157,12 +213,19 @@
 
 .milestone-title {
   font-weight: 500;
-  margin-bottom: 4px;
+}
+
+.dark .milestone-title {
+  color: rgba(255, 255, 255, 0.85);
 }
 
 .milestone-age {
   color: #8c8c8c;
   font-size: 12px;
+}
+
+.dark .milestone-age {
+  color: rgba(255, 255, 255, 0.4);
 }
 
 .loading-container {
@@ -172,4 +235,8 @@
   height: 100vh;
   font-size: 16px;
   color: #1890ff;
+}
+
+.dark .loading-container {
+  color: rgba(24, 144, 255, 0.8);
 }

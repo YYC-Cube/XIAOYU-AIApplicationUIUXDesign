@@ -138,6 +138,22 @@
     @apply bg-background text-foreground;
   }
 
+  /* Theme transition: smooth crossfade when switching themes */
+  html {
+    transition: background-color 0.5s ease, color 0.4s ease;
+  }
+
+  html.theme-transitioning,
+  html.theme-transitioning *,
+  html.theme-transitioning *::before,
+  html.theme-transitioning *::after {
+    transition: background-color 0.5s ease,
+                color 0.4s ease,
+                border-color 0.4s ease,
+                box-shadow 0.4s ease,
+                opacity 0.3s ease !important;
+  }
+
   /**
   * Default typography styles for HTML elements (h1-h4, p, label, button, input).
   * These are in @layer base, so Tailwind utility classes (like text-sm, text-lg) automatically override them.
