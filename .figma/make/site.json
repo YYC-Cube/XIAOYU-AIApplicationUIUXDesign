@@ -1,0 +1,14 @@
+{
+  "title": "YYC3-XY-UI/UX",
+  "description": "This AI-driven application offers personalized learning experiences for children, integrating growth tracking, cultural exploration, and interactive content.",
+  "robots": {
+    "index": false
+  },
+  "icons": {
+    "icon": "/.figma/make/favicon.png"
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
