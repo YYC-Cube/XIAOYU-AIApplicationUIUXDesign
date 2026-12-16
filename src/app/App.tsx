@@ -18,6 +18,7 @@ import { MessageCenterPage } from './components/pages/MessageCenterPage';
 import { AudioBookPage } from './components/pages/AudioBookPage';
 import { PublicWelfarePage } from './components/pages/PublicWelfarePage';
 import { PublicClassPage } from './components/pages/PublicClassPage';
+import { characterManager } from '@/services/character';
 import { 
   mockUserData, 
   mockGrowthData, 
@@ -32,6 +33,12 @@ function App() {
   const handleNavigate = (page: string) => {
     setCurrentPage(page);
   };
+
+  // 初始化默认角色配置
+  React.useEffect(() => {
+    // 设置默认女性角色
+    characterManager.setCurrentChild(null);
+  }, []);
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-purple-50 via-pink-50 to-blue-50 pb-20">

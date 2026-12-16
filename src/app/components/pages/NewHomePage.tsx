@@ -1,12 +1,20 @@
 import React from 'react';
 import { Card } from '../foundation/Card';
 import { Button } from '../foundation/Button';
+import { characterManager } from '@/services/character';
 
 export interface NewHomePageProps {
   onNavigate: (page: string) => void;
 }
 
 export const NewHomePage: React.FC<NewHomePageProps> = ({ onNavigate }) => {
+  // 获取当前角色配置
+  const currentCharacter = characterManager.getCurrentCharacter();
+  const characterImage = currentCharacter 
+    ? characterManager.getCharacterImage('homePage')
+    : '/role-photos/girl/xiaoyu-lolita-blue-011.png';
+  const characterName = currentCharacter?.name || '小语';
+  
   return (
     <div className="min-h-screen bg-gradient-to-br from-blue-50 via-purple-50 to-pink-50">
       {/* 顶部栏 */}
@@ -62,8 +70,8 @@ export const NewHomePage: React.FC<NewHomePageProps> = ({ onNavigate }) => {
               <div className="bg-gradient-to-br from-purple-100 to-pink-100 rounded-lg p-4 mb-4">
                 <div className="mb-3">
                   <img 
-                    src="/role-photos/girl/xiaoyu-lolita-blue-011.png"
-                    alt="小语"
+                    src={characterImage}
+                    alt={characterName}
                     className="w-full max-w-xs mx-auto"
                   />
                 </div>
