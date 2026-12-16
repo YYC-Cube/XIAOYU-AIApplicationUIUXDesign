@@ -24,6 +24,8 @@ import { GrowthSystemPage } from './components/pages/GrowthSystemPage';
 import { BadgesPage } from './components/pages/BadgesPage';
 import { CultureDetailPage } from './components/pages/CultureDetailPage';
 import { CharacterSystemPage } from './components/pages/CharacterSystemPage';
+import GrowthTreePage from './components/pages/GrowthTreePage';
+import GrowthSystemIntegration from './components/integration/GrowthSystemIntegration';
 import { characterManager } from '../services/character';
 import { 
   mockUserData, 
@@ -348,6 +350,16 @@ function App() {
         {/* 角色信息管理页面 */}
         {currentPage === 'character_system' && (
           <CharacterSystemPage />
+        )}
+
+        {/* 成长树页面 */}
+        {currentPage === 'growth_tree' && (
+          <GrowthTreePage onNavigate={handleNavigate} />
+        )}
+
+        {/* 成长系统集成页面 */}
+        {currentPage === 'growth_integration' && (
+          <GrowthSystemIntegration />
         )}
         
         {/* 全局底部导航栏 - 除首页外所有页面显示 */}
