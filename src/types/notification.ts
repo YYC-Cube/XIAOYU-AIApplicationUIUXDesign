@@ -6,12 +6,10 @@
  * @version 1.0.0
  */
 
-import type { MessageLevel } from './common';
-
 /** 应用内通知 */
 export interface Notification {
   id: string;
-  type: MessageLevel;
+  type: 'info' | 'success' | 'warning' | 'error';
   title: string;
   message: string;
   timestamp: string;

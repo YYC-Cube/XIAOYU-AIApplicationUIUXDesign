@@ -1,5 +1,18 @@
 import React, { createContext, useContext, useState } from 'react';
-import type { NavigationData, NavigationContextType } from '../../types/navigation';
+
+interface NavigationData {
+  cultureId?: string;
+  [key: string]: unknown;
+}
+
+interface NavigationContextType {
+  currentPage: string;
+  navigateTo: (page: string, data?: NavigationData) => void;
+  goBack: () => void;
+  goHome: () => void;
+  canGoBack: boolean;
+  navigationData: NavigationData | null;
+}
 
 const NavigationContext = createContext<NavigationContextType | undefined>(undefined);
 

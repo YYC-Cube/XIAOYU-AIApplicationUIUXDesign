@@ -1,6 +1,4 @@
-import type { CharacterConfig } from '../types';
-import type { ValidationResult, ValidationMessage } from '../../types/common';
-import type { Child } from '../../types/user';
+import type { CharacterConfig, ValidationResult, ValidationMessage, Child } from '../../types';
 
 // Mock Data
 const MOCK_CHARACTERS: Record<string, CharacterConfig> = {
@@ -17,10 +15,16 @@ const MOCK_CHARACTERS: Record<string, CharacterConfig> = {
       traits: {
         curiosity: 0.8,
         creativity: 0.7,
-        patience: 0.6
-      }
-    }
-  },
+        patience: 0.6,
+        friendliness: 0.9,
+        empathy: 0.8,
+        playfulness: 0.7,
+      },
+      description: '沫语是一个充满好奇心和创造力的AI角色',
+      preferences: ['阅读', '绘画', '探索'],
+      dislikes: [],
+    },
+  } as CharacterConfig,
   male: {
     id: 'char_002',
     name: '沫言',
@@ -34,10 +38,18 @@ const MOCK_CHARACTERS: Record<string, CharacterConfig> = {
       traits: {
         energy: 0.9,
         logic: 0.7,
-        empathy: 0.6
-      }
-    }
-  }
+        empathy: 0.6,
+        friendliness: 0.8,
+        curiosity: 0.7,
+        creativity: 0.6,
+        patience: 0.5,
+        playfulness: 0.8,
+      },
+      description: '沫言是一个充满活力和逻辑思维的AI角色',
+      preferences: ['运动', '科学', '冒险'],
+      dislikes: [],
+    },
+  } as CharacterConfig,
 };
 
 export const characterManager = {
@@ -56,7 +68,7 @@ export const characterManager = {
 
   getCharacterByGender: (gender: 'male' | 'female'): CharacterConfig => {
     return MOCK_CHARACTERS[gender];
-  }
+  },
 };
 
 export const characterValidator = {
@@ -73,7 +85,7 @@ export const characterValidator = {
       isValid: errors.length === 0,
       errors,
       warnings,
-      suggestions
+      suggestions,
     };
   },
 
@@ -81,5 +93,5 @@ export const characterValidator = {
     return {
       ...config,
     };
-  }
+  },
 };

@@ -1,93 +1,191 @@
 /**
- * Type Definitions - Barrel Re-export Hub
+ * Type Definitions - Central Hub
  * 小语AI应用 - 类型定义统一入口
  *
- * 分类结构:
- *   common.ts      - 通用基础类型（ValidationResult, MessageLevel 等）
- *   user.ts        - 用户 / 儿童档案
- *   character.ts   - AI角色系统（主题、表情、性格、语音）
- *   learning.ts    - 课程 / 学习进度 / 推荐
- *   ai.ts          - 聊天消息 / AI交互
- *   notification.ts- 通知
- *   navigation.ts  - 导航页面 / 上下文
- *   growth.ts      - 成长树（GrowthNode / Timeline / AIAnalysis）
- *   growth-system.ts - 沫语成长守护体系
- *   badge.ts       - 勋章系统
- *   culture.ts     - 文化探索
- *   activity.ts    - 活动 / 任务
+ * 核心类型直接定义于此文件，确保稳定性。
+ * 专用模块类型通过 re-export 引入。
  *
  * @module types
  * @version 2.0.0
  */
 
-// ─── 通用基础类型 ────────────────────────────────────────────
-export type {
-  ValidationMessage,
-  ValidationResult,
-  PaginationParams,
-  PaginatedResponse,
-  TimestampedEntity,
-  SortDirection,
-  OperationStatus,
-  DifficultyLevel,
-  TrendDirection,
-  MessageLevel,
-} from './common';
+// ═══════════════════════════════════════════════════════════════
+//  通用基础类型
+// ═══════════════════════════════════════════════════════════════
 
-// ─── 用户类型 ────────────────────────────────────────────────
-export type {
-  UserData,
-  Child,
-} from './user';
+/** 统一的带字段信息的验证消息 */
+export interface ValidationMessage {
+  field: string;
+  message: string;
+  code?: string;
+}
 
-// 向后兼容：User 是 UserData 的别名
-export { type UserData as User } from './user';
+/** 通用验证结果 */
+export interface ValidationResult {
+  isValid: boolean;
+  errors: ValidationMessage[];
+  warnings: ValidationMessage[];
+  suggestions: ValidationMessage[];
+}
 
-// ─── 角色系统类型 ────────────────────────────────────────────
-export type {
-  BirthdayInfo,
-  ThemeColors,
-  ThemeFontSize,
-  ThemeFontWeight,
-  ThemeTypography,
-  ThemeConfig,
-  ExpressionTrigger,
-  ExpressionConfig,
-  PersonalityTraits,
-  PersonalityConfig,
-  VoiceSettings,
-  CharacterImages,
-  CharacterConfig,
-} from './character';
+/** 通用操作状态 */
+export type OperationStatus = 'idle' | 'loading' | 'success' | 'error';
 
-// ─── 学习模块类型 ────────────────────────────────────────────
-export type {
-  Lesson,
-  LearningProgressData,
-  Recommendation,
-} from './learning';
+/** 通用消息级别 */
+export type MessageLevel = 'info' | 'success' | 'warning' | 'error';
 
-// ─── AI 系统类型 ─────────────────────────────────────────────
-export type {
-  ChatMessageType,
-  ChatRole,
-  ChatMessage,
-  AIInteractionData,
-  AIInteractionType,
-} from './ai';
+/** 通用难度级别 */
+export type DifficultyLevel = 'easy' | 'medium' | 'hard';
 
-// ─── 通知类型 ────────────────────────────────────────────────
-export type { Notification } from './notification';
+/** 通用趋势方向 */
+export type TrendDirection = 'up' | 'down' | 'stable';
 
-// ─── 导航类型 ────────────────────────────────────────────────
-export type {
-  AppPage,
-  NavigationData,
-  NavigationContextType,
-} from './navigation';
+// ═══════════════════════════════════════════════════════════════
+//  用户类型
+// ═══════════════════════════════════════════════════════════════
 
-// ─── 成长核心类型（直接定义以避免跨模块冲突） ───────────────
-/** 成长维度条目 */
+export interface User {
+  id: string;
+  name: string;
+  age: number;
+  avatar: string;
+  growthStage: string;
+}
+
+export interface UserData {
+  id: string;
+  name: string;
+  age: number;
+  avatar: string;
+  growthStage: string;
+}
+
+export interface Child {
+  id: string;
+  name: string;
+  gender: 'male' | 'female' | 'other';
+  birthday?: Date;
+  avatar?: string;
+  createdAt: Date;
+  updatedAt: Date;
+}
+
+// ═══════════════════════════════════════════════════════════════
+//  角色系统类型
+// ═══════════════════════════════════════════════════════════════
+
+export interface BirthdayInfo {
+  lunar: string;
+  solar: string;
+}
+
+export interface ThemeConfig {
+  id: string;
+  name: string;
+  description: string;
+  colors: {
+    primary: string;
+    secondary: string;
+    accent: string;
+    background: string;
+    surface: string;
+    text: string;
+    textSecondary: string;
+  };
+  typography: {
+    fontFamily: string;
+    fontSize: {
+      xs: string;
+      sm: string;
+      base: string;
+      lg: string;
+      xl: string;
+      '2xl': string;
+      '3xl': string;
+    };
+    fontWeight: {
+      normal: string;
+      medium: string;
+      semibold: string;
+      bold: string;
+    };
+  };
+}
+
+export type ExpressionTrigger =
+  | 'greeting'
+  | 'celebration'
+  | 'encouragement'
+  | 'comfort'
+  | 'thinking'
+  | 'listening';
+
+export interface ExpressionConfig {
+  id: string;
+  name: string;
+  trigger: ExpressionTrigger;
+  imagePath: string;
+  description: string;
+}
+
+export interface PersonalityConfig {
+  traits: {
+    friendliness: number;
+    curiosity: number;
+    empathy: number;
+    creativity: number;
+    patience: number;
+    playfulness: number;
+    [key: string]: number;
+  };
+  description: string;
+  preferences: string[];
+  dislikes: string[];
+}
+
+export interface VoiceSettings {
+  enabled: boolean;
+  voiceId: string;
+  pitch: number;
+  speed: number;
+  volume: number;
+  language: string;
+  accent: string;
+}
+
+export interface CharacterImages {
+  homePage: string;
+  growthRecord: string;
+  profileInfo: string;
+  settings: string;
+  aiAvatar: string;
+  jointAvatar: string;
+  additionalImages: string[];
+}
+
+export interface CharacterConfig {
+  id: string;
+  name: string;
+  defaultName: string;
+  gender: 'male' | 'female';
+  age: number;
+  birthday?: BirthdayInfo;
+  zodiac?: string;
+  themes: ThemeConfig[];
+  currentTheme?: string;
+  expressions: ExpressionConfig[];
+  personality: PersonalityConfig;
+  voiceSettings: VoiceSettings;
+  avatarPath: string;
+  images: CharacterImages;
+  createdAt: Date;
+  updatedAt: Date;
+}
+
+// ═══════════════════════════════════════════════════════════════
+//  成长核心类型
+// ═══════════════════════════════════════════════════════════════
+
 export interface GrowthItem {
   id: string;
   title: string;
@@ -96,14 +194,12 @@ export interface GrowthItem {
   date?: string;
 }
 
-/** 成长维度 */
 export interface GrowthDimension {
   name: string;
   progress: number;
   items: GrowthItem[];
 }
 
-/** 成就/徽章 */
 export interface Achievement {
   id: string;
   title: string;
@@ -111,7 +207,6 @@ export interface Achievement {
   earnedDate: string;
 }
 
-/** 成长记录（首页/卡片用） */
 export interface GrowthRecord {
   id: string;
   age: number;
@@ -121,7 +216,10 @@ export interface GrowthRecord {
   lastUpdated: string;
 }
 
-/** 文化条目（列表/轮播用） */
+// ═══════════════════════════════════════════════════════════════
+//  文化条目类型
+// ═══════════════════════════════════════════════════════════════
+
 export interface CultureItem {
   id: string;
   title: string;
@@ -131,7 +229,72 @@ export interface CultureItem {
   tags?: string[];
 }
 
-// ─── 成长树类型 ──────────────────────────────────────────────
+// ═══════════════════════════════════════════════════════════════
+//  学习模块类型
+// ═══════════════════════════════════════════════════════════════
+
+export interface Lesson {
+  id: string;
+  title: string;
+  duration: number;
+  completed: boolean;
+  locked: boolean;
+}
+
+export interface LearningProgressData {
+  subject: string;
+  progress: number;
+  lessons: Lesson[];
+  currentLesson?: Lesson;
+}
+
+export interface Recommendation {
+  id: string;
+  type: 'content' | 'action' | 'question';
+  title: string;
+  description: string;
+  image?: string;
+}
+
+// ═══════════════════════════════════════════════════════════════
+//  AI / 聊天类型
+// ═══════════════════════════════════════════════════════════════
+
+export interface ChatMessage {
+  id: string;
+  role: 'user' | 'assistant';
+  content: string;
+  timestamp: string;
+  type?: 'text' | 'voice' | 'image';
+}
+
+// ═══════════════════════════════════════════════════════════════
+//  通知类型
+// ═══════════════════════════════════════════════════════════════
+
+export interface Notification {
+  id: string;
+  type: 'info' | 'success' | 'warning' | 'error';
+  title: string;
+  message: string;
+  timestamp: string;
+  read: boolean;
+}
+
+// ═══════════════════════════════════════════════════════════════
+//  导航类型
+// ═══════════════════════════════════════════════════════════════
+
+export interface NavigationData {
+  cultureId?: string;
+  [key: string]: unknown;
+}
+
+// ═══════════════════════════════════════════════════════════════
+//  Re-exports: 专用模块类型
+// ═══════════════════════════════════════════════════════════════
+
+// 成长树类型
 export type {
   GrowthNode,
   GrowthContent,
@@ -150,10 +313,8 @@ export type {
   AIAssistantConfig,
 } from './growth';
 
-// ─── 沫语成长守护体系类型 ───────────────────────────────────
-export {
-  GrowthStage,
-} from './growth-system';
+// 沫语成长守护体系类型
+export { GrowthStage } from './growth-system';
 
 export type {
   DevelopmentDimension,
@@ -176,7 +337,7 @@ export type {
   SystemReport,
 } from './growth-system';
 
-// ─── 勋章系统类型 ───────────────────────────────────────────
+// 勋章系统类型
 export type {
   Badge,
   BadgeSeries,
@@ -194,7 +355,7 @@ export type {
   BadgeStats,
 } from './badge';
 
-// ─── 文化探索类型 ───────────────────────────────────────────
+// 文化探索类型
 export type {
   CultureType,
   InteractiveElement,
@@ -205,7 +366,7 @@ export type {
   CultureProgress,
 } from './culture';
 
-// ─── 活动/任务类型 ──────────────────────────────────────────
+// 活动/任务类型
 export type {
   Activity,
   ActivityType,

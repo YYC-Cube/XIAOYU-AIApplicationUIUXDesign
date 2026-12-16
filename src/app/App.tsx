@@ -1,6 +1,5 @@
 import React, { useEffect } from 'react';
 import { NavigationProvider, useNavigation } from './contexts/NavigationContext';
-import type { NavigationData } from '../types/navigation';
 import { Header } from './components/layout/Header';
 import { WelcomeSection } from './components/layout/WelcomeSection';
 import { SectionTitle } from './components/layout/SectionTitle';
@@ -42,10 +41,10 @@ const AppContent: React.FC = () => {
   const { currentPage, navigateTo, goBack, navigationData } = useNavigation();
   
   // 处理 selectedCultureId
-  const selectedCultureId = navigationData?.cultureId || 'culture-longmen';
+  const selectedCultureId = navigationData?.cultureId as string || 'culture-longmen';
 
   // 辅助导航函数，兼容之前的接口
-  const handleNavigate = (page: string, data?: NavigationData) => {
+  const handleNavigate = (page: string, data?: Record<string, unknown>) => {
     navigateTo(page, data);
   };
 

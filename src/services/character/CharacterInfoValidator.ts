@@ -6,8 +6,7 @@
  * @version 1.0.0
  */
 
-import type { CharacterConfig, Child, ThemeConfig, ExpressionConfig, PersonalityConfig, VoiceSettings, CharacterImages } from '../../types';
-import type { ValidationResult, ValidationMessage } from '../../types/common';
+import type { CharacterConfig, Child, ThemeConfig, ExpressionConfig, PersonalityConfig, VoiceSettings, CharacterImages, ValidationResult, ValidationMessage } from '../../types';
 
 // 保留向后兼容的类型别名
 export type ValidationError = ValidationMessage;
