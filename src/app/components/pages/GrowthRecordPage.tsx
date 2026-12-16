@@ -48,7 +48,7 @@ export const GrowthRecordPage: React.FC<{ onBack?: () => void }> = ({ onBack }) 
   const [loading, setLoading] = useState(true);
 
   // 获取当前角色
-  const currentCharacter = characterManager.getCurrentCharacter();
+  const currentCharacter = characterManager.getCurrentChild();
   const characterName = currentCharacter?.name || '小朋友';
 
   useEffect(() => {
