@@ -1,24 +1,16 @@
-import React, { createContext, useContext, useState, useEffect } from 'react';
-
-interface NavigationContextType {
-  currentPage: string;
-  navigateTo: (page: string, data?: any) => void;
-  goBack: () => void;
-  goHome: () => void;
-  canGoBack: boolean;
-  navigationData: any;
-}
+import React, { createContext, useContext, useState } from 'react';
+import type { NavigationData, NavigationContextType } from '../../types/navigation';
 
 const NavigationContext = createContext<NavigationContextType | undefined>(undefined);
 
 export const NavigationProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [history, setHistory] = useState<string[]>(['home']);
-  const [navigationData, setNavigationData] = useState<any>(null);
+  const [navigationData, setNavigationData] = useState<NavigationData | null>(null);
 
   const currentPage = history[history.length - 1] || 'home';
   const canGoBack = history.length > 1;
 
-  const navigateTo = (page: string, data?: any) => {
+  const navigateTo = (page: string, data?: NavigationData) => {
     setHistory(prev => [...prev, page]);
     if (data) {
       setNavigationData(data);

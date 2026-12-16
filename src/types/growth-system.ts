@@ -28,7 +28,7 @@ export type RoleType = 'recorder' | 'observer' | 'guide' | 'protector';
 /**
  * 文化元素
  */
-export interface CulturalElement {
+export interface GrowthCulturalElement {
   name: string;
   description: string;
   images?: string[];
@@ -63,7 +63,7 @@ export interface MilestoneRecord {
 /**
  * 成长记录
  */
-export interface GrowthRecord {
+export interface GrowthSystemRecord {
   id: string;
   title: string;
   date: string;
@@ -218,7 +218,7 @@ export interface RoleRecord {
 export interface SystemHealth {
   systemStatus: 'healthy' | 'degraded' | 'unhealthy';
   uptime: number;
-  memoryUsage: Record<string, any>;
+  memoryUsage: Record<string, number>;
   cacheHitRate: number;
   cacheSize: number;
   totalOperations: number;

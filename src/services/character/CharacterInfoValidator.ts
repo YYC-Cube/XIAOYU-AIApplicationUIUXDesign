@@ -7,28 +7,13 @@
  */
 
 import type { CharacterConfig, Child, ThemeConfig, ExpressionConfig, PersonalityConfig, VoiceSettings, CharacterImages } from '../../types';
+import type { ValidationResult, ValidationMessage } from '../../types/common';
 
-export interface ValidationError {
-  field: string;
-  message: string;
-}
-
-export interface ValidationWarning {
-  field: string;
-  message: string;
-}
-
-export interface ValidationSuggestion {
-  field: string;
-  message: string;
-}
-
-export interface ValidationResult {
-  isValid: boolean;
-  errors: ValidationError[];
-  warnings: ValidationWarning[];
-  suggestions: ValidationSuggestion[];
-}
+// 保留向后兼容的类型别名
+export type ValidationError = ValidationMessage;
+export type ValidationWarning = ValidationMessage;
+export type ValidationSuggestion = ValidationMessage;
+export type { ValidationResult };
 
 export class CharacterInfoValidator {
   private static instance: CharacterInfoValidator;

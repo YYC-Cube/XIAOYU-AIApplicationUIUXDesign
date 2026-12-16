@@ -1,4 +1,4 @@
-import { GrowthNode, GrowthTimeline, AIAnalysis, GrowthStatistics } from '../../types/growth';
+import { GrowthNode, GrowthTimeline, AIAnalysis, GrowthStatistics, CulturalElement } from '../../types/growth';
 import { storageService } from '../storage/storageService';
 import { aiService } from '../ai/aiService';
 import { cultureService } from '../culture/cultureService';
@@ -425,8 +425,8 @@ class GrowthService {
     return attachments;
   }
 
-  private generateCulturalElements(age: number): any[] {
-    const elements = [];
+  private generateCulturalElements(age: number): CulturalElement[] {
+    const elements: CulturalElement[] = [];
     
     if (age >= 3) {
       elements.push({

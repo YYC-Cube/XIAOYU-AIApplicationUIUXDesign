@@ -76,7 +76,7 @@ export interface GrowthMetadata {
 export interface AIAnalysis {
   summary: string;
   insights: Insight[];
-  recommendations: Recommendation[];
+  recommendations: GrowthRecommendation[];
   patterns: Pattern[];
   predictions: Prediction[];
 }
@@ -88,7 +88,7 @@ export interface Insight {
   evidence: string[];
 }
 
-export interface Recommendation {
+export interface GrowthRecommendation {
   type: 'immediate' | 'short-term' | 'long-term';
   category: string;
   action: string;

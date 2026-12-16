@@ -78,7 +78,7 @@ export interface Reward {
 export interface Requirement {
   type: 'age' | 'skill' | 'prerequisite' | 'equipment';
   description: string;
-  value: any;
+  value: string | number | boolean;
   isMet: boolean;
 }
 

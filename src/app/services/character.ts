@@ -1,4 +1,6 @@
-import { CharacterConfig } from '../types';
+import type { CharacterConfig } from '../types';
+import type { ValidationResult, ValidationMessage } from '../../types/common';
+import type { Child } from '../../types/user';
 
 // Mock Data
 const MOCK_CHARACTERS: Record<string, CharacterConfig> = {
@@ -8,7 +10,7 @@ const MOCK_CHARACTERS: Record<string, CharacterConfig> = {
     gender: 'female',
     age: 8,
     zodiac: '兔',
-    avatarPath: 'figma:asset/avatar_female.png', // Placeholder
+    avatarPath: 'figma:asset/avatar_female.png',
     birthday: { solar: '2016-03-15', lunar: '二月初七' },
     currentTheme: 'default',
     personality: {
@@ -25,7 +27,7 @@ const MOCK_CHARACTERS: Record<string, CharacterConfig> = {
     gender: 'male',
     age: 8,
     zodiac: '兔',
-    avatarPath: 'figma:asset/avatar_male.png', // Placeholder
+    avatarPath: 'figma:asset/avatar_male.png',
     birthday: { solar: '2016-03-15', lunar: '二月初七' },
     currentTheme: 'default',
     personality: {
@@ -39,16 +41,16 @@ const MOCK_CHARACTERS: Record<string, CharacterConfig> = {
 };
 
 export const characterManager = {
-  setCurrentChild: (child: any) => {
+  setCurrentChild: (child: Child | null) => {
     localStorage.setItem('currentChild', JSON.stringify(child));
   },
 
-  getCurrentChild: () => {
+  getCurrentChild: (): CharacterConfig => {
     const child = localStorage.getItem('currentChild');
-    return child ? JSON.parse(child) : MOCK_CHARACTERS.female; // Default to female if not set
+    return child ? JSON.parse(child) : MOCK_CHARACTERS.female;
   },
 
-  getCurrentCharacter: () => {
+  getCurrentCharacter: (): CharacterConfig => {
     return characterManager.getCurrentChild();
   },
 
@@ -58,10 +60,10 @@ export const characterManager = {
 };
 
 export const characterValidator = {
-  validateCharacterConfig: (config: CharacterConfig) => {
-    const errors: any[] = [];
-    const warnings: any[] = [];
-    const suggestions: any[] = [];
+  validateCharacterConfig: (config: CharacterConfig): ValidationResult => {
+    const errors: ValidationMessage[] = [];
+    const warnings: ValidationMessage[] = [];
+    const suggestions: ValidationMessage[] = [];
 
     if (!config.id) errors.push({ field: 'id', message: 'ID is missing' });
     if (!config.name) errors.push({ field: 'name', message: 'Name is missing' });
@@ -78,7 +80,6 @@ export const characterValidator = {
   autoFixCharacterConfig: (config: CharacterConfig): CharacterConfig => {
     return {
       ...config,
-      // Implement auto-fix logic if needed
     };
   }
 };

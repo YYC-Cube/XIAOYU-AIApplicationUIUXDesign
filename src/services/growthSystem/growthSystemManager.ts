@@ -5,7 +5,7 @@
  */
 
 import {
-  GrowthRecord,
+  GrowthSystemRecord,
   MilestoneRecord,
   AgeStageConfig,
   DimensionProgress,
@@ -29,7 +29,7 @@ import {
  */
 class GrowthSystemManager {
   private static instance: GrowthSystemManager;
-  private records: Map<string, GrowthRecord>;
+  private records: Map<string, GrowthSystemRecord>;
   private milestones: Map<string, MilestoneRecord>;
   private cache: Map<string, any>;
 
@@ -122,9 +122,9 @@ class GrowthSystemManager {
   /**
    * 添加成长记录
    */
-  public addGrowthRecord(record: Omit<GrowthRecord, 'id'>): GrowthRecord {
+  public addGrowthRecord(record: Omit<GrowthSystemRecord, 'id'>): GrowthSystemRecord {
     const id = `record_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`;
-    const fullRecord: GrowthRecord = {
+    const fullRecord: GrowthSystemRecord = {
       id,
       ...record
     };
@@ -140,7 +140,7 @@ class GrowthSystemManager {
     type?: DevelopmentDimension;
     startDate?: string;
     endDate?: string;
-  }): GrowthRecord[] {
+  }): GrowthSystemRecord[] {
     let records = Array.from(this.records.values());
 
     if (filters) {
@@ -279,7 +279,7 @@ class GrowthSystemManager {
   /**
    * 计算综合评分
    */
-  private calculateOverallScore(records: GrowthRecord[], milestones: MilestoneRecord[]): number {
+  private calculateOverallScore(records: GrowthSystemRecord[], milestones: MilestoneRecord[]): number {
     let score = 75; // 基础分
 
     if (records.length > 0) score += 5;

@@ -117,7 +117,7 @@ export interface SeriesMilestone {
 
 export interface BadgeReward {
   type: 'points' | 'badge' | 'title' | 'avatar' | 'privilege';
-  value: any;
+  value: string | number;
   description: string;
 }
 

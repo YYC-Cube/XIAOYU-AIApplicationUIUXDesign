@@ -4,7 +4,7 @@
  * 映射Python系统的配置数据
  */
 
-import { GrowthStage, AgeStageConfig, CulturalElement, DevelopmentDimension } from '../../types/growth-system';
+import { GrowthStage, AgeStageConfig, GrowthCulturalElement, DevelopmentDimension } from '../../types/growth-system';
 
 /**
  * 核心配置
@@ -27,7 +27,7 @@ export const SYSTEM_CONFIG = {
 /**
  * 文化元素配置
  */
-export const CULTURAL_ELEMENTS: Record<string, CulturalElement> = {
+export const CULTURAL_ELEMENTS: Record<string, GrowthCulturalElement> = {
   '牡丹国色': {
     name: '牡丹国色',
     description: '洛阳牡丹，国色天香，象征富贵吉祥',

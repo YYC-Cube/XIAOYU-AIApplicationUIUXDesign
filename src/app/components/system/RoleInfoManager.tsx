@@ -6,7 +6,8 @@ import { Badge } from '../ui/badge';
 import { ScrollArea } from '../ui/scroll-area';
 import { Alert, AlertDescription, AlertTitle } from '../ui/alert';
 import { characterManager, characterValidator } from '../../../services/character';
-import { CharacterConfig } from '../../../types';
+import type { CharacterConfig } from '../../../types/character';
+import type { ValidationResult, ValidationMessage } from '../../../types/common';
 import { CheckCircle2, AlertTriangle, XCircle, Wrench } from 'lucide-react';
 import xiaoyuHomeImage from 'figma:asset/4a906e3a628c931914b1098cb25edfc99fd533d8.png';
 import xiaoyuAvatarImage from 'figma:asset/756dfe314fb38126716f95a510053d8b3706a450.png';
@@ -14,7 +15,7 @@ import xiaoyuAvatarImage from 'figma:asset/756dfe314fb38126716f95a510053d8b3706a
 export const RoleInfoManager: React.FC = () => {
   const [selectedGender, setSelectedGender] = useState<'male' | 'female'>('female');
   const [characterConfig, setCharacterConfig] = useState<CharacterConfig | null>(null);
-  const [validationResult, setValidationResult] = useState<any>(null);
+  const [validationResult, setValidationResult] = useState<ValidationResult | null>(null);
   const [activeTab, setActiveTab] = useState('info');
 
   useEffect(() => {
@@ -184,7 +185,7 @@ export const RoleInfoManager: React.FC = () => {
                                             <XCircle size={18} /> 错误 ({validationResult.errors.length})
                                         </h4>
                                         <ul className="list-disc pl-6 space-y-1 text-red-700 bg-red-50 p-4 rounded-lg text-sm">
-                                            {validationResult.errors.map((err: any, i: number) => (
+                                            {validationResult.errors.map((err: ValidationMessage, i: number) => (
                                                 <li key={i}><span className="font-mono font-bold text-xs mr-2">[{err.field}]</span> {err.message}</li>
                                             ))}
                                         </ul>
@@ -197,7 +198,7 @@ export const RoleInfoManager: React.FC = () => {
                                             <AlertTriangle size={18} /> 警告 ({validationResult.warnings.length})
                                         </h4>
                                         <ul className="list-disc pl-6 space-y-1 text-amber-800 bg-amber-50 p-4 rounded-lg text-sm">
-                                            {validationResult.warnings.map((warn: any, i: number) => (
+                                            {validationResult.warnings.map((warn: ValidationMessage, i: number) => (
                                                 <li key={i}><span className="font-mono font-bold text-xs mr-2">[{warn.field}]</span> {warn.message}</li>
                                             ))}
                                         </ul>
@@ -210,7 +211,7 @@ export const RoleInfoManager: React.FC = () => {
                                             <CheckCircle2 size={18} /> 建议 ({validationResult.suggestions.length})
                                         </h4>
                                         <ul className="list-disc pl-6 space-y-1 text-blue-800 bg-blue-50 p-4 rounded-lg text-sm">
-                                            {validationResult.suggestions.map((sugg: any, i: number) => (
+                                            {validationResult.suggestions.map((sugg: ValidationMessage, i: number) => (
                                                 <li key={i}><span className="font-mono font-bold text-xs mr-2">[{sugg.field}]</span> {sugg.message}</li>
                                             ))}
                                         </ul>
