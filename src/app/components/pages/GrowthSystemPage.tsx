@@ -9,9 +9,9 @@ import { Badge } from '../foundation/Badge';
 import { Progress, CircularProgress } from '../foundation/Progress';
 import { Button } from '../foundation/Button';
 import { Card } from '../foundation/Card';
-import { growthSystemManager, DEVELOPMENT_DIMENSIONS, SYSTEM_CONFIG } from '@/services/growthSystem';
-import { characterManager } from '@/services/character';
-import type { DevelopmentDimension } from '@/types/growth-system';
+import { growthSystemManager, DEVELOPMENT_DIMENSIONS, SYSTEM_CONFIG } from '../../services/growthSystem';
+import { characterManager } from '../../services/character';
+import type { DevelopmentDimension } from '../../services/growthSystem';
 
 interface GrowthSystemPageProps {
   onBack?: () => void;

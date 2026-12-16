@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import type { CultureContent, CultureType } from '@/types/culture';
-import { cultureService } from '@/services/culture/cultureService';
+import type { CultureContent, CultureType } from '../../types/culture';
+import { cultureService } from '../../services/culture/cultureService';
 import { Card } from '../foundation/Card';
 import { Button } from '../foundation/Button';
 import { PageNavigation } from '../layout/PageNavigation';
