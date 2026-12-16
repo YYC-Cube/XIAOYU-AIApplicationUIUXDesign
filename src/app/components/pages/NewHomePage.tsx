@@ -56,7 +56,7 @@ export const NewHomePage: React.FC<NewHomePageProps> = ({ onNavigate }) => {
               className="px-3 py-1.5 bg-purple-50 text-purple-600 rounded-lg text-sm flex items-center gap-1 hover:bg-purple-100 transition-colors"
               onClick={() => onNavigate('public_class')}
             >
-              📖 公益课堂
+              📖 公��课堂
             </button>
           </div>
         </div>
@@ -214,6 +214,18 @@ export const NewHomePage: React.FC<NewHomePageProps> = ({ onNavigate }) => {
                   📊
                 </div>
                 <p className="text-sm font-medium text-gray-700">成长记录</p>
+              </Card>
+              
+              <Card 
+                hoverable 
+                className="text-center cursor-pointer border-2 border-purple-300" 
+                onClick={() => onNavigate('growth_system')}
+              >
+                <div className="bg-gradient-to-br from-purple-500 to-pink-500 rounded-lg p-4 mb-2 mx-auto w-16 h-16 flex items-center justify-center">
+                  <span className="text-white text-2xl">🌟</span>
+                </div>
+                <p className="text-sm font-medium bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent">沫语成长守护</p>
+                <p className="text-xs text-gray-500 mt-1">AI智能分析</p>
               </Card>
             </div>
           </div>

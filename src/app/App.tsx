@@ -19,6 +19,7 @@ import { AudioBookPage } from './components/pages/AudioBookPage';
 import { PublicWelfarePage } from './components/pages/PublicWelfarePage';
 import { PublicClassPage } from './components/pages/PublicClassPage';
 import { GrowthRecordPage } from './components/pages/GrowthRecordPage';
+import { GrowthSystemPage } from './components/pages/GrowthSystemPage';
 import { characterManager } from '@/services/character';
 import { 
   mockUserData, 
@@ -319,6 +320,14 @@ function App() {
       {currentPage === 'growth_record' && (
         <>
           <GrowthRecordPage onBack={() => handleNavigate('home')} />
+          <GlobalNavigation currentPage={currentPage} onNavigate={handleNavigate} />
+        </>
+      )}
+      
+      {/* 沫语成长守护体系 */}
+      {currentPage === 'growth_system' && (
+        <>
+          <GrowthSystemPage onBack={() => handleNavigate('home')} />
           <GlobalNavigation currentPage={currentPage} onNavigate={handleNavigate} />
         </>
       )}
