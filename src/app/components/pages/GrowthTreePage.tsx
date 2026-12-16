@@ -1,5 +1,4 @@
 import React, { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
 import {
   Row, Col, Card, Tree, Timeline, Progress, Statistic, 
   Button, Input, Select, Tag, Space, Modal, message
@@ -19,17 +18,15 @@ import './GrowthTreePage.css';
 const { Search } = Input;
 const { Option } = Select;
 
-const GrowthTreePage: React.FC<{ onNavigate?: (page: string, data?: any) => void }> = ({ onNavigate }) => {
-  // const navigate = useNavigate(); // Removed to use prop based navigation
+const GrowthTreePage: React.FC<{ onNavigate?: (page: string, data?: Record<string, unknown>) => void }> = ({ onNavigate }) => {
   const navigate = (path: string) => {
      // Map path to page key for App.tsx
      if (path.startsWith('/growth/record/')) {
-         // This is a detail page, we don't have it in App.tsx yet, maybe just log or alert
          console.log("Navigate to detail", path);
      } else if (path === '/growth/cultural') {
          onNavigate?.('culture');
      } else if (path === '/growth/milestones') {
-         onNavigate?.('badges'); // Assuming milestones map to badges or similar
+         onNavigate?.('badges');
      } else {
          console.log("Navigate to", path);
      }
@@ -176,7 +173,7 @@ const GrowthTreePage: React.FC<{ onNavigate?: (page: string, data?: any) => void
       await growthService.addGrowthRecord(record);
       message.success('成长记录添加成功');
       setShowRecordForm(false);
-      loadGrowthData(); // 刷新数据
+      loadGrowthData();
     } catch (error) {
       message.error('添加记录失败');
     }
@@ -265,7 +262,7 @@ const GrowthTreePage: React.FC<{ onNavigate?: (page: string, data?: any) => void
                   </p>
                   <div className="record-tags">
                     {node.content.smartTags?.slice(0, 3).map((tag: string, i: number) => (
-                      <Tag key={i} color="blue" size="small">
+                      <Tag key={i} color="blue">
                         {tag}
                       </Tag>
                     ))}
@@ -500,7 +497,7 @@ const GrowthTreePage: React.FC<{ onNavigate?: (page: string, data?: any) => void
       {/* 添加记录弹窗 */}
       <Modal
         title="添加成长记录"
-        visible={showRecordForm}
+        open={showRecordForm}
         onCancel={() => setShowRecordForm(false)}
         footer={null}
         width={800}

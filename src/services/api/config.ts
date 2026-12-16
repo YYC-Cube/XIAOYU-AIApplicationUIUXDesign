@@ -19,7 +19,7 @@ export const API_PATHS = {
   },
 };
 
-export const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL || 'http://localhost:3000';
+export const API_BASE_URL = 'http://localhost:3000';
 
 export const ERROR_CODES = {
   UNKNOWN_ERROR: 'UNKNOWN_ERROR',
